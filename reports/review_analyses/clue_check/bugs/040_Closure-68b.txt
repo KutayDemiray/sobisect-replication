@@ -1,0 +1,45 @@
+INDEX: 40
+BUG: Closure-68b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Cryptic error message on invalid "@type function" annotation
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+1.  test.js:
+
+    /**
+     * @type function
+     */
+    var callback;
+
+2. java -jar compiler.jar --js test.js 
+
+<b>What is the expected output? What do you see instead?</b>
+
+Warning reported is:
+
+test.js:3: WARNING - Parse error. Unexpected end of file
+ */
+  ^
+
+Expected to see the actual warning (e.g., &quot;expected '('&quot;, for the *previous* line)
+
+<b>What version of the product are you using? On what operating system?</b>
+
+compiler-20110502
+
+<b>Please provide any additional information below.</b>
+
+Simply adding &quot;()&quot; to it (&quot;@type function()&quot;) removes the warning, but it would be much more effective if it could communicate that properly.

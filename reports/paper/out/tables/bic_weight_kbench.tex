@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Percentage of normalized weight allocated to the BIC on the 356 Live-kBench bugs whose BIC is a candidate. Above uniform is the percentage of bugs with $w_k>1/N$. Percentiles use linear interpolation.}
+\label{tab:bic-weight-mass-kbench}
+\begin{tabular}{lrrrrr}
+\toprule
+Score & \shortstack{Mean\\(\%)} & \shortstack{Median\\(\%)} & \shortstack{p05\\(\%)} & \shortstack{p95\\(\%)} & \shortstack{Above\\uniform (\%)} \\
+\midrule
+Standard & 0.74 & 0.48 & 0.21 & 1.92 & 0.00 \\
+Recency & 5.27 & 1.12 & 0.07 & 18.58 & 57.58 \\
+StackVote & 4.87 & 3.11 & 0.43 & 15.26 & 93.26 \\
+\midrule
+Jev (direct) & 1.86 & 1.17 & 0.41 & 4.97 & 96.91 \\
+Clef (direct) & 1.27 & 0.78 & 0.22 & 3.68 & 82.30 \\
+\midrule
+Jev$^3/r$ & 18.31 & 7.03 & 0.16 & 67.05 & 89.33 \\
+Jev ln-scaled & 22.87 & 10.61 & 0.07 & 81.57 & 88.48 \\
+Jev RMS-scaled & \textbf{24.97} & 6.34 & 0.00 & 98.38 & 77.25 \\
+Jev + BM25 & 23.95 & 12.30 & 0.33 & 84.36 & 93.26 \\
+Jev $\times$ StackVote & 8.91 & 5.73 & 0.71 & 29.56 & 96.63 \\
+\bottomrule
+\end{tabular}
+\end{table}

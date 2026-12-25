@@ -1,0 +1,32 @@
+INDEX: 3
+BUG: Cli-24b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+infinite loop in the wrapping code of HelpFormatter
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+If there is not enough space to display a word on a single line, HelpFormatter goes into a infinite loops until the JVM crashes with an OutOfMemoryError.
+
+Test case:
+
+{code}
+Options options = new Options();
+options.addOption("h", "help", false, "This is a looooong description");
+
+HelpFormatter formatter = new HelpFormatter();
+formatter.setWidth(20);
+formatter.printHelp("app", options); // hang & crash
+{code}
+
+An helpful exception indicating the insufficient width would be more appropriate than an OutOfMemoryError.

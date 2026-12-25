@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Tests saved per bug relative to a reference on the 102 monotone held-out bugs (positive = fewer tests). 95\% percentile bootstrap intervals (10,000 resamples); W/T/L counts bugs; $p$ is the two-sided exact sign test with ties dropped. $^{\dagger}$Pre-registered primary comparisons.}
+\label{tab:kbench-paired}
+\begin{tabular}{llrrrr}
+\toprule
+Method & Reference & Saved & 95\% CI & W/T/L & $p$ \\
+\midrule
+Recency ($1/r$) & vs Fonte stack votes & -0.35 & [-0.78, +0.08] & 40/13/49 & 0.4 \\
+Fonte uniform votes & vs Fonte stack votes & -0.26 & [-0.41, -0.10] & 15/48/39 & 0.0015 \\
+Jev (direct) & vs Fonte stack votes & -0.41 & [-0.71, -0.10] & 21/31/50 & 0.00077 \\
+Jev$^3/r$$^{\dagger}$ & vs Fonte stack votes & +0.92 & [+0.55, +1.28] & 61/16/25 & 0.00013 \\
+Jev $\times$ stack votes$^{\dagger}$ & vs Fonte stack votes & +0.57 & [+0.45, +0.69] & 58/40/4 & 2.6e-13 \\
+\midrule
+Recency ($1/r$) & vs Standard & +0.54 & [+0.11, +0.95] & 48/12/42 & 0.6 \\
+Fonte stack votes & vs Standard & +0.89 & [+0.60, +1.17] & 69/20/13 & 2.3e-10 \\
+Jev (direct) & vs Standard & +0.48 & [+0.34, +0.63] & 52/41/9 & 1.8e-08 \\
+Jev$^3/r$ & vs Standard & +1.81 & [+1.44, +2.19] & 77/13/12 & 9e-13 \\
+Jev $\times$ stack votes & vs Standard & +1.46 & [+1.16, +1.75] & 77/18/7 & 5.1e-16 \\
+\bottomrule
+\end{tabular}
+\end{table*}

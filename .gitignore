@@ -1,0 +1,18 @@
+# Local environment, Python caches and replay outputs
+/.venv/
+__pycache__/
+*.py[cod]
+/reports/reproduced/
+/reports/reproduced-full/
+
+# Inputs unpacked from archives/
+/reports/jevbisect/benchmark_206_git_v2/bugs/
+/reports/jevbisect/benchmark_206_git_v2_ollama/clef-flash_9b-q8_0/bugs/
+/reports/kbench/full_top20/bugs/
+/reports/kbench/ollama/clef-flash_9b-q8_0_real/bugs/
+/reports/kbench/heldout_200/bugs/
+/reports/kbench/pilot_sample_100/bugs/
+/reports/review_analyses/rescore/no_bonus/
+/reports/review_analyses/rescore/repeat0/
+/reports/review_analyses/rescore/repeat1/
+/reports/review_analyses/rescore/repeat2/

@@ -1,0 +1,27 @@
+INDEX: 2
+BUG: Cli-18b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+PosixParser ignores unrecognized tokens starting with '-'
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+PosixParser doesn't handle properly unrecognized tokens starting with '-' when stopAtNonOption is enabled, the token is simply ignored.
+
+For example, if the option 'a' is defined, the following command line:
+
+{code}-z -a foo{code}
+
+is interpreted as:
+
+{code}-a foo{code}

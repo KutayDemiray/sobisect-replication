@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Weighted bisection on the commit graph for all 356 kernel bugs whose BIC is a candidate. Mean tests on the 259 bugs with a single transition in the linear order, on the other 97, and on all; tests saved per bug on all 356.}
+\label{tab:graph}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Mean tests} & \multicolumn{2}{c}{Saved [95\% CI]} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Rule & 259 & 97 & All 356 & vs StackVote & vs Control \\
+\midrule
+Standard & 7.41 & 7.78 & 7.51 & -- & -- \\
+Recency & 6.20 & 6.97 & 6.41 & -- & -- \\
+StackVote & 5.54 & 5.75 & 5.60 & -- & -- \\
+Control & 4.59 & 5.23 & 4.76 & -- & -- \\
+Jev (direct) & 6.61 & 6.88 & 6.68 & $-1.09$ [$-1.24$, $-0.93$] & $-1.92$ [$-2.22$, $-1.61$] \\
+Jev$^3/r$ & 4.60 & 5.09 & 4.74 & $+0.86$ [$+0.59$, $+1.13$] & $+0.03$ [$-0.17$, $+0.23$] \\
+Jev ln-scaled & 4.30 & 4.61 & 4.38 & $+1.21$ [$+0.94$, $+1.48$] & $+0.38$ [$+0.15$, $+0.62$] \\
+Jev RMS-scaled & 4.29 & 5.09 & 4.51 & $+1.09$ [$+0.69$, $+1.44$] & $+0.26$ [$-0.13$, $+0.60$] \\
+Jev + BM25 & 3.98 & 4.42 & 4.10 & $+1.49$ [$+1.26$, $+1.73$] & $+0.66$ [$+0.49$, $+0.85$] \\
+Jev $\times$ StackVote & 4.90 & 4.93 & 4.91 & $+0.69$ [$+0.60$, $+0.78$] & $-0.14$ [$-0.39$, $+0.10$] \\
+\bottomrule
+\end{tabular}
+\end{table*}

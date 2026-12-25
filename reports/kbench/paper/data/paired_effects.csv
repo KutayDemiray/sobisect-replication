@@ -1,0 +1,11 @@
+method,reference,primary,n,mean_saved,wins,ties,losses,sign_test_p,ci_low,ci_high
+recency,fonte_stack,False,102,-0.353,40,13,49,0.397,-0.784,0.078
+fonte_uniform,fonte_stack,False,102,-0.255,15,48,39,0.0015,-0.412,-0.098
+jev,fonte_stack,False,102,-0.412,21,31,50,0.000767,-0.706,-0.098
+jev_cubic_recency,fonte_stack,True,102,0.922,61,16,25,0.00013,0.549,1.284
+jev_x_stack,fonte_stack,True,102,0.569,58,40,4,2.59e-13,0.451,0.686
+recency,standard,False,102,0.539,48,12,42,0.598,0.108,0.951
+fonte_stack,standard,False,102,0.892,69,20,13,2.26e-10,0.598,1.167
+jev,standard,False,102,0.48,52,41,9,1.8e-08,0.343,0.627
+jev_cubic_recency,standard,False,102,1.814,77,13,12,9.04e-13,1.441,2.186
+jev_x_stack,standard,False,102,1.461,77,18,7,5.14e-16,1.157,1.755

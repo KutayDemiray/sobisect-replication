@@ -1,0 +1,23 @@
+INDEX: 125
+BUG: Jsoup-9b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Html entities containing digits are not unescaped correctly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Some html entities (such as sup1, sup2) are not unescaped correctly by Entities.unescape because they contain digits.
+
+The problem is the pattern Entities.unescapePattern. I changed it to '&(#(x|X)?([0-9a-fA-F]+)|[0-9a-zA-Z]+);?', and it worked fine for me. But there might be side effects ...
+
+You can see my changes here : https://github.com/clementdenis/jsoup/commit/d65387cb6763c4e6e9896917ce02ea623e30b04e

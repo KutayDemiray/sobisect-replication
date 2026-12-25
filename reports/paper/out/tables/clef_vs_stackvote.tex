@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Clef Flash rules on the 259 of 515 kernel bugs with exact counts. Saved is the mean number of tests saved per bug (positive = the rule needs fewer), W/T/L counts bugs, and $p_H$ is the sign test with Holm correction within each comparison block. The blocks of this table and of Table~\ref{tab:final-kbench-paired} share one correction.}
+\label{tab:clef-vs-stackvote}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{vs Standard} & \multicolumn{3}{c}{vs StackVote} & \multicolumn{3}{c}{vs Control} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Rule & Saved [95\% CI] & W/T/L & $p_H$ & Saved [95\% CI] & W/T/L & $p_H$ & Saved [95\% CI] & W/T/L & $p_H$ \\
+\midrule
+Clef (direct) & $+0.32$ [$+0.22$, $+0.42$] & 111/109/39 & $3{\cdot}10^{-9}$ & $-1.65$ [$-1.86$, $-1.44$] & 25/28/206 & $2{\cdot}10^{-35}$ & $-2.65$ [$-3.04$, $-2.27$] & 45/23/191 & $2{\cdot}10^{-21}$ \\
+Clef$^3/r$ & $+2.17$ [$+1.85$, $+2.49$] & 191/24/44 & $2{\cdot}10^{-22}$ & $+0.20$ [$-0.13$, $+0.54$] & 125/39/95 & 0.05 & $-0.80$ [$-1.06$, $-0.54$] & 60/55/144 & $4{\cdot}10^{-8}$ \\
+Clef ln-scaled & $+2.30$ [$+1.96$, $+2.63$] & 195/18/46 & $2{\cdot}10^{-22}$ & $+0.33$ [$-0.02$, $+0.67$] & 138/37/84 & 0.0011 & $-0.67$ [$-0.99$, $-0.36$] & 67/53/139 & $5{\cdot}10^{-6}$ \\
+Clef RMS-scaled & $+2.23$ [$+1.86$, $+2.59$] & 187/22/50 & $2{\cdot}10^{-19}$ & $+0.26$ [$-0.12$, $+0.63$] & 135/31/93 & 0.013 & $-0.74$ [$-1.12$, $-0.35$] & 76/52/131 & 0.0011 \\
+Clef + BM25 & $+3.00$ [$+2.70$, $+3.28$] & 216/21/22 & $2{\cdot}10^{-40}$ & $+1.03$ [$+0.73$, $+1.32$] & 165/33/61 & $2{\cdot}10^{-11}$ & $+0.03$ [$-0.24$, $+0.29$] & 86/79/94 & 1 \\
+Clef $\times$ StackVote & $+2.29$ [$+2.08$, $+2.50$] & 227/19/13 & $1{\cdot}10^{-50}$ & $+0.32$ [$+0.22$, $+0.42$] & 103/125/31 & $2{\cdot}10^{-9}$ & $-0.68$ [$-0.96$, $-0.39$] & 99/20/140 & 0.057 \\
+\bottomrule
+\end{tabular}
+\end{table*}

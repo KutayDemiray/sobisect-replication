@@ -1,0 +1,23 @@
+INDEX: 143
+BUG: Lang-45b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+WordUtils.abbreviate bug when lower is greater than str.length
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+In WordUtils.abbreviate, upper is adjusted to the length of the string, then to lower.
+But lower is never adjusted to the length of the string, so if lower is greater than str.lengt(), upper will be too...
+Then, str.substring(0, upper) throw a StringIndexOutOfBoundsException
+
+The fix is to adjust lower to the length of the string

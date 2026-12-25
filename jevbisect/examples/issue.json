@@ -1,0 +1,4 @@
+{
+  "title": "Trailing quote disappears from an argument",
+  "description": "An argument without an opening quote loses its final double quote. For example, input foo\" becomes foo, but the expected result is foo\". Quoted pairs should still have their outer quotes removed."
+}

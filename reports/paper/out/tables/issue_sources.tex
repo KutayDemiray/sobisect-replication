@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Earlier issue-aware methods as weight sources on the 206 Defects4J bugs: MRR of the BIC and total tests under the same rules. $x$ is the score of the source and $v$ the Fonte vote.}
+\label{tab:issue-sources}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Source & Reads issue & MRR & $x$ & $x^3/r$ & $x^{\ln N}/r$ & RMS-scaled & $x(1{+}\mathrm{BM25})/r$ & $x^3(1{+}\mathrm{BM25})/r$ & $x\,v$ \\
+\midrule
+Fonte (coverage) & no & 0.481 & 825 & 830 & 861 & 866 & 771 & 804 & -- \\
+Fonte-IRFL & yes & 0.452 & 879 & 932 & 989 & 979 & 852 & 912 & 821 \\
+Bug2Commit & yes & 0.330 & 1004 & 947 & 962 & 978 & 901 & 861 & 767 \\
+FBL-BERT & yes & 0.246 & 1082 & 1110 & 1109 & 1118 & 993 & 993 & 863 \\
+Jev & yes & 0.547 & 866 & 702 & 676 & 677 & 763 & 636 & 677 \\
+Clef Flash & yes & 0.478 & 991 & 877 & 831 & 817 & -- & 774 & 758 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,32 @@
+INDEX: 22
+BUG: Closure-131b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+unicode characters in property names result in invalid output
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+1. use unicode characters in a property name for an object, like this:
+var test={&quot;a\u0004b&quot;:&quot;c&quot;};
+
+2. compile
+
+<b>What is the expected output? What do you see instead?</b>
+Because unicode characters are not allowed in property names without quotes, the output should be the same as the input. However, the compiler converts the string \u0004 to the respective unicode character, and the output is: 
+var test={ab:&quot;c&quot;}; // unicode character between a and b can not be displayed here
+
+<b>What version of the product are you using? On what operating system?</b>
+newest current snapshot on multiple os (OSX/linux)
+
+<b>Please provide any additional information below.</b>

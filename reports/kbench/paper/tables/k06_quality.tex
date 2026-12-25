@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Discrimination and calibration of the Jev Noul score as a probability that a candidate is the BIC, pooled over the held-out bugs whose BIC is a candidate. The question asks whether the commit explains the reported symptom, so scores are not calibrated to the one-BIC-per-bug base rate.}
+\label{tab:kbench-quality}
+\begin{tabular}{lr}
+\toprule
+Measure & Value \\
+\midrule
+Candidate commits (bugs) & 7,110 (118) \\
+BIC base rate & 1.66\% \\
+Mean Noul, BIC / other & 0.469 / 0.233 \\
+Noul $\geq 0.5$, BIC / other & 37.3\% / 4.1\% \\
+Pooled AUC & 0.868 \\
+Brier score (base-rate reference) & 0.0786 (0.0163) \\
+Expected calibration error (10 bins) & 0.220 \\
+\bottomrule
+\end{tabular}
+\end{table}

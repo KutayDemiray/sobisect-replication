@@ -1,0 +1,19 @@
+INDEX: 146
+BUG: Lang-48b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+EqualsBuilder don't compare BigDecimals correctly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+When comparing a BigDecimal, the comparing is made using equals, not compareTo, which is more appropriate in the case of BigDecimal.

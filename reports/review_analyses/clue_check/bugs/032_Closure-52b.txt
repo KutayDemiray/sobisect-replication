@@ -1,0 +1,37 @@
+INDEX: 32
+BUG: Closure-52b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Converts string properties into numbers in literal object definitions
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+1. Minimize the following script:
+
+var lit = {&quot;0102&quot;:&quot;Zero One Zero Two&quot;};
+alert(lit[&quot;0102&quot;]);
+
+<b>What is the expected output? What do you see instead?</b>
+
+Expected:
+var lit={&quot;0102&quot;:&quot;Zero One Zero Two&quot;};alert(lit[&quot;0102&quot;]);
+
+Actual:
+var lit={102:&quot;Zero One Zero Two&quot;};alert(lit[&quot;0102&quot;]);
+
+<b>What version of the product are you using? On what operating system?</b>
+
+r1459
+
+<b>Please provide any additional information below.</b>

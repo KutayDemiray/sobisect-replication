@@ -1,0 +1,21 @@
+INDEX: 198
+BUG: Math-9b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Line.revert() is imprecise
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Line.revert() only maintains ~10 digits for the direction. This becomes an issue when the line's position is evaluated far from the origin. A simple fix would be to use Vector3D.negate() for the direction.
+
+Also, is there a reason why Line is not immutable? It is just comprised of two vectors.

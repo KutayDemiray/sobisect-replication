@@ -1,0 +1,12 @@
+{
+  "model": "clef-flash:9b-q8_0",
+  "bugs": 515,
+  "complete_bugs": 515,
+  "incomplete_bugs": 0,
+  "missing_answers": 0,
+  "incomplete": {},
+  "scored_pairs": 121732,
+  "latency_median_s": 0.9484461969987024,
+  "latency_total_s": 122823.51924865604,
+  "input_tokens": 324724266
+}

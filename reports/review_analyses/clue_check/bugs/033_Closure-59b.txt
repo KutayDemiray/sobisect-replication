@@ -1,0 +1,31 @@
+INDEX: 33
+BUG: Closure-59b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Cannot exclude globalThis checks through command line
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+1. Run command line utility
+2. Supply flags --warning_level VERBOSE --jscomp_off globalThis --jscomp_off nonStandardJsDocs
+
+<b>What is the expected output? What do you see instead?</b>
+I expect that globalThis and nonStandardJsDocs warnings will be ignored. Only nonStandardJsDocs warnings are ignored.
+
+<b>What version of the product are you using? On what operating system?</b>
+Version 1180
+Sun OS 5.10
+
+<b>Please provide any additional information below.</b>
+--jscomp_error also doesn't work with globalThis (works with nonStandardJSDocs).

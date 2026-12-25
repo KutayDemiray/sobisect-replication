@@ -1,0 +1,106 @@
+dataset,group,bugs,bic_in_set,monotone,score,weight,status,scores,mean_tests,median_tests,total_tests,mrr,top1,bic_mass_pct,found
+d4j,all,206,206,206,standard,1,baseline,real,5.2573,6.0,1083,,,9.75,206
+d4j,all,206,206,206,recency,1/r,control,real,5.2961,5.0,1091,0.2821,33,10.77,206
+d4j,all,206,206,206,fonte,v,baseline,real,4.0049,4.0,825,0.4814,66,19.02,206
+d4j,all,206,206,206,jev,J,main method,real,4.2039,4.0,866,0.5467,76,18.45,206
+d4j,all,206,206,206,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,3.4078,2.5,702,0.5705,80,33.92,206
+d4j,all,206,206,206,jev_ln,J^(ln N)/r,post hoc,real,3.2816,2.0,676,0.5812,80,33.7,206
+d4j,all,206,206,206,jev_rms,N^(J/RMS(J))/r,post hoc,real,3.2864,2.0,677,0.5763,83,35.19,206
+d4j,all,206,206,206,jev_bm25,J³/r·(1+BM25),exploratory,real,3.0874,2.0,636,0.627,98,38.07,206
+d4j,all,206,206,206,jev_x_fonte,J·v,pre-registered (kBench),real,3.2864,3.0,677,0.5817,83,29.16,206
+d4j,all,206,206,206,clef,J,second model (RQ3),real,4.8107,5.0,991,0.4777,67,13.19,206
+d4j,all,206,206,206,clef_cubic,J³/r,second model (RQ3),real,4.2573,4.0,877,0.4606,65,23.0,206
+d4j,all,206,206,206,clef_ln,J^(ln N)/r,second model (RQ3),real,4.034,3.0,831,0.46,62,23.16,206
+d4j,all,206,206,206,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,3.966,3.0,817,0.4732,66,26.47,206
+d4j,all,206,206,206,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,3.7573,3.0,774,0.5092,73,27.37,206
+d4j,all,206,206,206,clef_x_fonte,J·v,second model (RQ3),real,3.6796,3.0,758,0.5283,74,23.43,206
+d4j,new76,76,76,76,standard,1,baseline,real,6.5789,7.0,500,,,1.66,76
+d4j,new76,76,76,76,recency,1/r,control,real,6.7763,7.0,515,0.1155,3,2.63,76
+d4j,new76,76,76,76,fonte,v,baseline,real,4.8553,5.0,369,0.4022,19,9.83,76
+d4j,new76,76,76,76,jev,J,main method,real,5.3421,5.0,406,0.4856,24,5.99,76
+d4j,new76,76,76,76,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,4.3421,4.0,330,0.471,21,21.51,76
+d4j,new76,76,76,76,jev_ln,J^(ln N)/r,post hoc,real,4.1579,4.0,316,0.5187,26,26.27,76
+d4j,new76,76,76,76,jev_rms,N^(J/RMS(J))/r,post hoc,real,4.1053,3.0,312,0.5232,28,33.23,76
+d4j,new76,76,76,76,jev_bm25,J³/r·(1+BM25),exploratory,real,3.7632,3.0,286,0.5599,31,27.9,76
+d4j,new76,76,76,76,jev_x_fonte,J·v,pre-registered (kBench),real,3.9211,4.0,298,0.534,27,20.66,76
+d4j,new76,76,76,76,clef,J,second model (RQ3),real,5.9605,6.0,453,0.3939,18,2.94,76
+d4j,new76,76,76,76,clef_cubic,J³/r,second model (RQ3),real,5.3684,6.0,408,0.3395,16,10.71,76
+d4j,new76,76,76,76,clef_ln,J^(ln N)/r,second model (RQ3),real,4.8553,5.0,369,0.3731,17,15.69,76
+d4j,new76,76,76,76,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,4.75,4.5,361,0.4321,24,22.49,76
+d4j,new76,76,76,76,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,4.6447,5.0,353,0.4143,20,16.37,76
+d4j,new76,76,76,76,clef_x_fonte,J·v,second model (RQ3),real,4.3684,4.0,332,0.4743,24,14.76,76
+d4j,original130,130,130,130,standard,1,baseline,real,4.4846,3.0,583,,,14.48,130
+d4j,original130,130,130,130,recency,1/r,control,real,4.4308,4.0,576,0.3795,30,15.52,130
+d4j,original130,130,130,130,fonte,v,baseline,real,3.5077,3.0,456,0.5277,47,24.4,130
+d4j,original130,130,130,130,jev,J,main method,real,3.5385,3.0,460,0.5824,52,25.73,130
+d4j,original130,130,130,130,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,2.8615,2.0,372,0.6286,59,41.17,130
+d4j,original130,130,130,130,jev_ln,J^(ln N)/r,post hoc,real,2.7692,2.0,360,0.6177,54,38.05,130
+d4j,original130,130,130,130,jev_rms,N^(J/RMS(J))/r,post hoc,real,2.8077,2.0,365,0.6073,55,36.33,130
+d4j,original130,130,130,130,jev_bm25,J³/r·(1+BM25),exploratory,real,2.6923,2.0,350,0.6662,67,44.02,130
+d4j,original130,130,130,130,jev_x_fonte,J·v,pre-registered (kBench),real,2.9154,2.0,379,0.6096,56,34.13,130
+d4j,original130,130,130,130,clef,J,second model (RQ3),real,4.1385,3.0,538,0.5268,49,19.18,130
+d4j,original130,130,130,130,clef_cubic,J³/r,second model (RQ3),real,3.6077,3.0,469,0.5314,49,30.18,130
+d4j,original130,130,130,130,clef_ln,J^(ln N)/r,second model (RQ3),real,3.5538,3.0,462,0.5109,45,27.53,130
+d4j,original130,130,130,130,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,3.5077,3.0,456,0.4972,42,28.8,130
+d4j,original130,130,130,130,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,3.2385,2.5,421,0.5648,53,33.8,130
+d4j,original130,130,130,130,clef_x_fonte,J·v,second model (RQ3),real,3.2769,2.0,426,0.5599,50,28.5,130
+kbench,all,515,356,259,standard,1,baseline,real,7.3707,8,1909,,,0.74,291
+kbench,all,515,356,259,recency,1/r,control,real,6.1313,6,1588,0.2974,74,5.27,287
+kbench,all,515,356,259,fonte,v,baseline,real,5.4015,5,1399,0.3557,81,4.87,315
+kbench,all,515,356,259,jev,J,main method,real,6.5405,7,1694,0.3313,73,1.86,313
+kbench,all,515,356,259,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,4.417,4,1144,0.4749,125,18.31,316
+kbench,all,515,356,259,jev_ln,J^(ln N)/r,post hoc,real,4.1583,4,1077,0.5031,125,22.87,320
+kbench,all,515,356,259,jev_rms,N^(J/RMS(J))/r,post hoc,real,4.1467,4,1074,0.4685,107,24.97,319
+kbench,all,515,356,259,jev_bm25,J³/r·(1+BM25),exploratory,real,3.861,3,1000,0.5299,136,23.95,320
+kbench,all,515,356,259,jev_x_fonte,J·v,pre-registered (kBench),real,4.8147,5,1247,0.4469,106,8.91,320
+kbench,all,515,356,259,clef,J,second model (RQ3),real,7.0541,7,1827,0.282,60,1.27,302
+kbench,all,515,356,259,clef_cubic,J³/r,second model (RQ3),real,5.1969,5,1346,0.3685,88,11.97,309
+kbench,all,515,356,259,clef_ln,J^(ln N)/r,second model (RQ3),real,5.0734,5,1314,0.385,95,15.02,321
+kbench,all,515,356,259,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,5.1429,5,1332,0.3606,86,18.12,322
+kbench,all,515,356,259,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,4.3745,4,1133,0.4642,111,18.05,316
+kbench,all,515,356,259,clef_x_fonte,J·v,second model (RQ3),real,5.0811,5,1316,0.4106,94,7.52,319
+kbench,heldout200,200,141,106,standard,1,baseline,real,7.2925,7.0,773,,,0.77,119
+kbench,heldout200,200,141,106,recency,1/r,control,real,6.1415,6.0,651,0.3194,32,5.76,114
+kbench,heldout200,200,141,106,fonte,v,baseline,real,5.4623,5.0,579,0.3653,34,5.14,128
+kbench,heldout200,200,141,106,jev,J,main method,real,6.5472,7.0,694,0.3123,26,2.04,127
+kbench,heldout200,200,141,106,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,4.4623,4.0,473,0.497,54,19.22,124
+kbench,heldout200,200,141,106,jev_ln,J^(ln N)/r,post hoc,real,4.1981,4.0,445,0.5172,53,22.93,128
+kbench,heldout200,200,141,106,jev_rms,N^(J/RMS(J))/r,post hoc,real,4.1698,4.0,442,0.476,45,25.54,128
+kbench,heldout200,200,141,106,jev_bm25,J³/r·(1+BM25),exploratory,real,3.9811,4.0,422,0.5287,54,23.24,127
+kbench,heldout200,200,141,106,jev_x_fonte,J·v,pre-registered (kBench),real,4.9245,5.0,522,0.455,44,9.36,130
+kbench,heldout200,200,141,106,clef,J,second model (RQ3),real,7.0472,7.0,747,0.2784,25,1.3,122
+kbench,heldout200,200,141,106,clef_cubic,J³/r,second model (RQ3),real,5.1887,5.0,550,0.3816,35,12.27,128
+kbench,heldout200,200,141,106,clef_ln,J^(ln N)/r,second model (RQ3),real,5.1038,4.5,541,0.3835,36,14.69,130
+kbench,heldout200,200,141,106,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,5.1038,4.0,541,0.3567,32,16.91,131
+kbench,heldout200,200,141,106,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,4.5,4.0,477,0.4286,36,17.19,129
+kbench,heldout200,200,141,106,clef_x_fonte,J·v,second model (RQ3),real,5.1415,5.0,545,0.4199,40,8.02,129
+kbench,new215,215,152,111,standard,1,baseline,real,7.4595,8,828,,,0.75,124
+kbench,new215,215,152,111,recency,1/r,control,real,6.1532,6,683,0.2705,26,4.78,126
+kbench,new215,215,152,111,fonte,v,baseline,real,5.4234,5,602,0.3611,34,4.96,134
+kbench,new215,215,152,111,jev,J,main method,real,6.5766,7,730,0.3406,32,1.79,134
+kbench,new215,215,152,111,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,4.4955,4,499,0.4358,44,17.47,140
+kbench,new215,215,152,111,jev_ln,J^(ln N)/r,post hoc,real,4.2703,4,474,0.4959,52,22.53,138
+kbench,new215,215,152,111,jev_rms,N^(J/RMS(J))/r,post hoc,real,4.2342,4,470,0.4681,46,24.17,137
+kbench,new215,215,152,111,jev_bm25,J³/r·(1+BM25),exploratory,real,3.9279,4,436,0.5229,56,23.62,138
+kbench,new215,215,152,111,jev_x_fonte,J·v,pre-registered (kBench),real,4.8559,5,539,0.4695,50,9.03,138
+kbench,new215,215,152,111,clef,J,second model (RQ3),real,7.0631,7,784,0.2856,25,1.29,132
+kbench,new215,215,152,111,clef_cubic,J³/r,second model (RQ3),real,5.1982,5,577,0.3499,35,11.35,130
+kbench,new215,215,152,111,clef_ln,J^(ln N)/r,second model (RQ3),real,5.0901,5,565,0.3706,39,14.76,136
+kbench,new215,215,152,111,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,5.2432,5,582,0.3564,37,18.72,139
+kbench,new215,215,152,111,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,4.3243,4,480,0.474,50,18.08,134
+kbench,new215,215,152,111,clef_x_fonte,J·v,second model (RQ3),real,5.0811,5,564,0.4278,44,7.61,138
+kbench,pilot100,100,63,42,standard,1,baseline,real,7.3333,8.0,308,,,0.68,48
+kbench,pilot100,100,63,42,recency,1/r,control,real,6.0476,6.5,254,0.3133,16,5.39,47
+kbench,pilot100,100,63,42,fonte,v,baseline,real,5.1905,5.0,218,0.3213,13,4.06,53
+kbench,pilot100,100,63,42,jev,J,main method,real,6.4286,6.5,270,0.3513,15,1.61,52
+kbench,pilot100,100,63,42,jev_cubic,J³/r,exploratory (D4J); pre-registered (kBench),real,4.0952,3.5,172,0.5196,27,18.31,52
+kbench,pilot100,100,63,42,jev_ln,J^(ln N)/r,post hoc,real,3.7619,3.5,158,0.4888,20,23.59,54
+kbench,pilot100,100,63,42,jev_rms,N^(J/RMS(J))/r,post hoc,real,3.8571,3.0,162,0.4528,16,25.63,54
+kbench,pilot100,100,63,42,jev_bm25,J³/r·(1+BM25),exploratory,real,3.381,3.0,142,0.5492,26,26.36,55
+kbench,pilot100,100,63,42,jev_x_fonte,J·v,pre-registered (kBench),real,4.4286,4.0,186,0.374,12,7.6,52
+kbench,pilot100,100,63,42,clef,J,second model (RQ3),real,7.0476,7.0,296,0.2813,10,1.15,48
+kbench,pilot100,100,63,42,clef_cubic,J³/r,second model (RQ3),real,5.2143,4.5,219,0.3842,18,12.8,51
+kbench,pilot100,100,63,42,clef_ln,J^(ln N)/r,second model (RQ3),real,4.9524,4.0,208,0.4232,20,16.37,55
+kbench,pilot100,100,63,42,clef_rms,N^(J/RMS(J))/r,second model (RQ3),real,4.9762,4.0,209,0.3794,17,19.39,52
+kbench,pilot100,100,63,42,clef_bm25,J³/r·(1+BM25),second model (RQ3),real,4.1905,3.0,176,0.5202,25,19.93,53
+kbench,pilot100,100,63,42,clef_x_fonte,J·v,second model (RQ3),real,4.9286,5.0,207,0.3484,10,6.17,52

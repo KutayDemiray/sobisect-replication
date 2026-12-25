@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Jev scoring cost on the kernel runs (\texttt{jev-1.14.0}, input \$0.042/M tokens; no request failed). Latency is the measured time of one scoring call; calls ran concurrently.}
+\label{tab:kbench-cost}
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & Calls & Tokens/call & Cost & Cost/bug & \shortstack{Latency\\median (s)} & \shortstack{Latency\\p95 (s)} \\
+\midrule
+Pilot (100 bugs) & 5,771 & 2,786 & \$0.675 & \$0.0068 & 0.20 & 0.25 \\
+Held-out (200 bugs) & 12,229 & 2,696 & \$1.385 & \$0.0069 & 0.20 & 0.30 \\
+\midrule
+Total & 18,000 &  & \$2.060 &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table*}

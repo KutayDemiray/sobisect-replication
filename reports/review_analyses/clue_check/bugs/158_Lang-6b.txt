@@ -1,0 +1,43 @@
+INDEX: 158
+BUG: Lang-6b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+StringIndexOutOfBoundsException in CharSequenceTranslator
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+I found that there is bad surrogate pair handling in the CharSequenceTranslator
+
+This is a simple test case for this problem.
+\uD83D\uDE30 is a surrogate pair.
+
+{code:java}
+@Test
+public void testEscapeSurrogatePairs() throws Exception {
+    assertEquals("\uD83D\uDE30", StringEscapeUtils.escapeCsv("\uD83D\uDE30"));
+}
+{code}
+
+You'll get the exception as shown below.
+
+{code}
+java.lang.StringIndexOutOfBoundsException: String index out of range: 2
+	at java.lang.String.charAt(String.java:658)
+	at java.lang.Character.codePointAt(Character.java:4668)
+	at org.apache.commons.lang3.text.translate.CharSequenceTranslator.translate(CharSequenceTranslator.java:95)
+	at org.apache.commons.lang3.text.translate.CharSequenceTranslator.translate(CharSequenceTranslator.java:59)
+	at org.apache.commons.lang3.StringEscapeUtils.escapeCsv(StringEscapeUtils.java:556)
+{code}
+
+Patch attached, the method affected:
+# public final void translate(CharSequence input, Writer out) throws IOException

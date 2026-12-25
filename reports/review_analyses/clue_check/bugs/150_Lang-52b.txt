@@ -1,0 +1,28 @@
+INDEX: 150
+BUG: Lang-52b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+StringEscapeUtils.escapeJavaScript() method did not escape '/' into '\/', it will make IE render page uncorrectly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+If Javascripts including'/', IE will parse the scripts uncorrectly, actually '/' should be escaped to '\/'.
+For example, document.getElementById("test").value = '<script>alert(\'aaa\');</script>';this expression will make IE render page uncorrect, it should be document.getElementById("test").value = '<script>alert(\'aaa\');<\/script>';
+
+Btw, Spring's JavascriptEscape behavor is correct.
+Try  to run below codes, you will find the difference:
+  String s = "<script>alert('aaa');</script>";
+  String str = org.springframework.web.util.JavaScriptUtils.javaScriptEscape(s);
+  System.out.println("Spring JS Escape : "+str);
+  str = org.apache.commons.lang.StringEscapeUtils.escapeJavaScript(s);
+  System.out.println("Apache Common Lang JS Escape : "+ str);

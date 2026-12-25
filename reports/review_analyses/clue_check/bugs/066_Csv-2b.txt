@@ -1,0 +1,28 @@
+INDEX: 66
+BUG: Csv-2b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+CSVRecord does not verify that the length of the header mapping matches the number of values
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+CSVRecord does not verify that the size of the header mapping matches the number of values. The following test will produce a ArrayOutOfBoundsException:
+
+{code}
+@Test
+public void testInvalidHeaderTooLong() throws Exception {
+   final CSVParser parser = new CSVParser("a,b", CSVFormat.newBuilder().withHeader("A", "B", "C").build());
+   final CSVRecord record = parser.iterator().next();
+   record.get("C");
+}
+{code}

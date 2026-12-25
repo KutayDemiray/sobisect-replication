@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Percentage of normalized weight allocated to the BIC on the 118 held-out kernel bugs whose BIC is a candidate (top-5 stack-function histories, median 56 candidates). Above uniform is the share of bugs with $w_k>1/N$. MRR uses the expected rank under random tie breaking; AUC is the within-bug probability that the BIC outscores another candidate.}
+\label{tab:kbench-mass}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & \shortstack{Mean\\(\%)} & \shortstack{Median\\(\%)} & \shortstack{p05\\(\%)} & \shortstack{p95\\(\%)} & \shortstack{Above\\uniform (\%)} & MRR & AUC \\
+\midrule
+Standard (uniform halving) & 2.85 & 1.79 & 0.80 & 10.00 & 0.0 & 0.108 & 0.500 \\
+Recency ($1/r$) & 8.64 & 3.35 & 0.26 & 23.22 & 54.2 & 0.380 & 0.643 \\
+Fonte stack votes & 8.30 & 5.32 & 0.76 & 24.20 & 83.9 & 0.416 & 0.819 \\
+Fonte uniform votes & 6.09 & 3.74 & 0.78 & 17.81 & 83.1 & 0.380 & 0.817 \\
+Jev (direct) & 5.57 & 3.22 & 1.16 & 18.86 & 94.9 & 0.394 & 0.857 \\
+Jev$^3/r$ & \textbf{21.90} & 12.05 & 0.45 & 78.31 & 83.9 & \textbf{0.550} & 0.897 \\
+Jev $\times$ stack votes & 13.54 & 9.40 & 1.50 & 48.85 & 89.0 & 0.510 & 0.878 \\
+\bottomrule
+\end{tabular}
+\end{table*}

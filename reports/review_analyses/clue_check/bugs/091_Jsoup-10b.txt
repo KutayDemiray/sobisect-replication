@@ -1,0 +1,30 @@
+INDEX: 91
+BUG: Jsoup-10b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+attr("abs:href") , absUrl("href")
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Document doc = Jsoup.parse(new URL("http://www.oschina.net/bbs/thread/12975"), 5*1000);
+Elements es = doc.select("a[href]");
+for(Iterator<Element> it = es.iterator();it.hasNext();){
+    Element e = it.next();
+        System.out.println(e.absUrl("href"));
+}
+
+attr("abs:href")   ------  &lt;a href="?p=1"&gt;1&lt;/a&gt;
+result: -------------------   http://www.oschina.net/bbs/thread/?p=1
+
+I think it's a wrong result~.
+The correct results should be "http://www.oschina.net/bbs/thread/12975?p=1"

@@ -1,0 +1,49 @@
+INDEX: 96
+BUG: Jsoup-24b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+1.6.0 dropping a ' on a particular javascript string
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Loses a single quote when the javascript contains a partial tag, exampled pared from ad section of http://scienceblogs.com/pharyngula.  Note in the result that '&lt;/scr is missing closing ' :
+
+Input:
+
+<pre>
+&lt;HTML>
+&lt;body>
+ &lt;div>
+  &lt;script language="JavaScript1.1"> 
+    document.write('&lt;/scr' + 'ipt>');
+  &lt;/script>
+ &lt;/div>
+&lt;/body>
+&lt;/HTML>
+</pre>
+
+
+Result:
+
+<pre>
+&lt;html>
+ &lt;body> 
+  &lt;div> 
+   &lt;script language="JavaScript1.1"> 
+    document.write('&lt;/scr + 'ipt>');
+  
+   &lt;/script> 
+  &lt;/div>  
+ &lt;/body>
+&lt;/html>
+</pre>

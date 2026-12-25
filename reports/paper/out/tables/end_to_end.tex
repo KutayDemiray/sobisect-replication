@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{End-to-end results on all 515 kernel bugs. A search succeeds when it returns the labeled BIC. In parentheses: successes on orders without a single transition, and failures although the BIC is a candidate; the other 159 failures of each rule have no BIC among the candidates. Bad and good count the simulated verdicts.}
+\label{tab:end-to-end}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{BIC returned} & \multicolumn{3}{c}{Wrong commit returned} & \multicolumn{3}{c}{All 515 bugs} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Rule & Bugs & Tests & Mean & Bugs & Tests & Mean & Tests & Bad & Good \\
+\midrule
+Standard & 291 (32) & 2156 & 7.41 & 224 (65) & 1712 & 7.64 & 3868 & 1351 & 2517 \\
+Recency & 287 (28) & 1756 & 6.12 & 228 (69) & 1490 & 6.54 & 3246 & 1762 & 1484 \\
+StackVote & 315 (56) & 1711 & 5.43 & 200 (41) & 1394 & 6.97 & 3105 & 1215 & 1890 \\
+Control & 318 (59) & 1455 & 4.58 & 197 (38) & 1317 & 6.69 & 2772 & 1661 & 1111 \\
+\midrule
+Jev (direct) & 313 (54) & 2062 & 6.59 & 202 (43) & 1543 & 7.64 & 3605 & 1193 & 2412 \\
+Jev$^3/r$ & 316 (57) & 1420 & 4.49 & 199 (40) & 1323 & 6.65 & 2743 & 1546 & 1197 \\
+Jev ln-scaled & 320 (61) & 1332 & 4.16 & 195 (36) & 1401 & 7.18 & 2733 & 1435 & 1298 \\
+Jev RMS-scaled & 319 (60) & 1328 & 4.16 & 196 (37) & 1502 & 7.66 & 2830 & 1295 & 1535 \\
+Jev + BM25 & 320 (61) & 1252 & 3.91 & 195 (36) & 1333 & 6.84 & 2585 & 1381 & 1204 \\
+Jev $\times$ StackVote & 320 (61) & 1555 & 4.86 & 195 (36) & 1383 & 7.09 & 2938 & 1134 & 1804 \\
+\bottomrule
+\end{tabular}
+\end{table*}

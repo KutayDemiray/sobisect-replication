@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Paired comparisons on the 206 Defects4J bugs. Saved is the mean number of tests saved per bug (positive = the rule needs fewer), W/T/L counts bugs, and $p_H$ is the sign test with Holm correction within each comparison block.}
+\label{tab:final-d4j-paired}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{vs Standard} & \multicolumn{3}{c}{vs Fonte} & \multicolumn{3}{c}{vs Control} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Rule & Saved [95\% CI] & W/T/L & $p_H$ & Saved [95\% CI] & W/T/L & $p_H$ & Saved [95\% CI] & W/T/L & $p_H$ \\
+\midrule
+Jev (direct) & $+1.05$ [$+0.92$, $+1.18$] & 148/52/6 & $2{\cdot}10^{-35}$ & $-0.20$ [$-0.39$, $-0.01$] & 56/84/66 & 1 & $-0.46$ [$-0.73$, $-0.18$] & 63/54/89 & 0.21 \\
+Jev$^3/r$ & $+1.85$ [$+1.55$, $+2.15$] & 147/39/20 & $4{\cdot}10^{-24}$ & $+0.60$ [$+0.32$, $+0.87$] & 100/59/47 & $9{\cdot}10^{-5}$ & $+0.34$ [$+0.11$, $+0.56$] & 83/81/42 & 0.0025 \\
+Jev ln-scaled & $+1.98$ [$+1.66$, $+2.31$] & 144/41/21 & $7{\cdot}10^{-23}$ & $+0.72$ [$+0.44$, $+1.00$] & 101/61/44 & $2{\cdot}10^{-5}$ & $+0.46$ [$+0.21$, $+0.70$] & 84/87/35 & $8{\cdot}10^{-5}$ \\
+Jev RMS-scaled & $+1.97$ [$+1.63$, $+2.31$] & 141/43/22 & $1{\cdot}10^{-21}$ & $+0.72$ [$+0.41$, $+1.01$] & 108/52/46 & $5{\cdot}10^{-6}$ & $+0.46$ [$+0.17$, $+0.74$] & 86/74/46 & 0.0044 \\
+Jev + BM25 & $+2.17$ [$+1.87$, $+2.47$] & 159/33/14 & $3{\cdot}10^{-31}$ & $+0.92$ [$+0.66$, $+1.18$] & 112/59/35 & $1{\cdot}10^{-9}$ & $+0.66$ [$+0.45$, $+0.86$] & 100/82/24 & $4{\cdot}10^{-11}$ \\
+Jev $\times$ Fonte & $+1.97$ [$+1.71$, $+2.23$] & 159/34/13 & $5{\cdot}10^{-32}$ & $+0.72$ [$+0.60$, $+0.84$] & 112/85/9 & $1{\cdot}10^{-22}$ & $+0.46$ [$+0.24$, $+0.67$] & 91/69/46 & 0.0013 \\
+\bottomrule
+\end{tabular}
+\end{table*}

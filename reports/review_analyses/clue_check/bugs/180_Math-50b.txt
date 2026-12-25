@@ -1,0 +1,39 @@
+INDEX: 180
+BUG: Math-50b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+"RegulaFalsiSolver" failure
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The following unit test:
+{code}
+@Test
+public void testBug() {
+    final UnivariateRealFunction f = new UnivariateRealFunction() {
+            @Override
+            public double value(double x) {
+                return Math.exp(x) - Math.pow(Math.PI, 3.0);
+            }
+        };
+
+    UnivariateRealSolver solver = new RegulaFalsiSolver();
+    double root = solver.solve(100, f, 1, 10);
+}
+{code}
+fails with
+{noformat}
+illegal state: maximal count (100) exceeded: evaluations
+{noformat}
+
+Using "PegasusSolver", the answer is found after 17 evaluations.

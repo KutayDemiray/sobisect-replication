@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Tests saved per bug with intervals from a bootstrap over projects or subsystems, and the range of the mean when one cluster is left out.}
+\label{tab:clustered}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{vs votes} & \multicolumn{2}{c}{vs Control} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule & Clustered 95\% CI & Leave one out & Clustered 95\% CI & Leave one out \\
+\midrule
+\multicolumn{5}{l}{\emph{Defects4J, 16 projects}} \\
+Jev (direct) & $-0.20$ [$-0.57$, $+0.15$] & $-0.30$ to $-0.03$ & $-0.46$ [$-0.84$, $-0.02$] & $-0.56$ to $-0.32$ \\
+Jev$^3/r$ & $+0.60$ [$+0.35$, $+0.86$] & $+0.51$ to $+0.68$ & $+0.33$ [$+0.17$, $+0.59$] & $+0.28$ to $+0.40$ \\
+Jev ln-scaled & $+0.72$ [$+0.45$, $+0.99$] & $+0.66$ to $+0.79$ & $+0.46$ [$+0.32$, $+0.65$] & $+0.43$ to $+0.51$ \\
+Jev RMS-scaled & $+0.72$ [$+0.41$, $+1.04$] & $+0.64$ to $+0.78$ & $+0.46$ [$+0.32$, $+0.68$] & $+0.41$ to $+0.50$ \\
+Jev + BM25 & $+0.92$ [$+0.69$, $+1.16$] & $+0.87$ to $+0.99$ & $+0.66$ [$+0.48$, $+0.94$] & $+0.58$ to $+0.72$ \\
+Jev $\times$ Fonte & $+0.72$ [$+0.55$, $+0.87$] & $+0.68$ to $+0.78$ & $+0.46$ [$+0.24$, $+0.74$] & $+0.37$ to $+0.52$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Linux kernel, 60 subsystems}} \\
+Jev (direct) & $-1.14$ [$-1.35$, $-0.88$] & $-1.19$ to $-1.11$ & $-2.14$ [$-2.57$, $-1.53$] & $-2.26$ to $-1.98$ \\
+Jev$^3/r$ & $+0.98$ [$+0.47$, $+1.33$] & $+0.85$ to $+1.08$ & $-0.02$ [$-0.31$, $+0.27$] & $-0.07$ to $+0.05$ \\
+Jev ln-scaled & $+1.24$ [$+0.74$, $+1.59$] & $+1.09$ to $+1.35$ & $+0.24$ [$-0.11$, $+0.57$] & $+0.18$ to $+0.32$ \\
+Jev RMS-scaled & $+1.25$ [$+0.80$, $+1.58$] & $+1.14$ to $+1.35$ & $+0.25$ [$-0.11$, $+0.65$] & $+0.18$ to $+0.34$ \\
+Jev + BM25 & $+1.54$ [$+1.09$, $+1.84$] & $+1.39$ to $+1.63$ & $+0.54$ [$+0.26$, $+0.80$] & $+0.49$ to $+0.60$ \\
+Jev $\times$ StackVote & $+0.59$ [$+0.48$, $+0.67$] & $+0.57$ to $+0.60$ & $-0.41$ [$-0.73$, $+0.03$] & $-0.50$ to $-0.30$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

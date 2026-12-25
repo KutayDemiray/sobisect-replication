@@ -1,0 +1,33 @@
+INDEX: 31
+BUG: Closure-48b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Type checking error when replacing a function with a stub after calling.
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Given the following Javascript:
+
+  /** @constructor */
+  var myclass = function() {
+  }
+  
+  /** @param {boolean} success */
+  myclass.prototype.fn = function(success) { }
+  
+  myclass.prototype.test = function() {
+    this.fn();
+    this.fn = function() { };
+  }
+
+I would expect an error at both lines of test(). Instead, the second line causes the error in the first not to be reported.

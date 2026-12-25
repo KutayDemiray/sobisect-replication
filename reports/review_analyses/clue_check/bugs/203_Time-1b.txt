@@ -1,0 +1,27 @@
+INDEX: 203
+BUG: Time-1b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Partial.with fails with NPE
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+With the latest master:
+
+``` java
+new Partial(yearOfCentury(),  1).with(weekyear(), 1);
+// NullPointerException
+// org.joda.time.Partial.with (Partial.java:447)
+```
+
+Fails with yearOfCentury, year and yearOfEra. Probably because weekyear has a null range duration type.

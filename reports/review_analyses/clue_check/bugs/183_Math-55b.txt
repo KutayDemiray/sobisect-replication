@@ -1,0 +1,26 @@
+INDEX: 183
+BUG: Math-55b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Vector3D.crossProduct is sensitive to numerical cancellation
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Cross product implementation uses the naive formulas (y1 z2 - y2 z1, ...). These formulas fail when vectors are almost colinear, like in the following example:
+{code}
+Vector3D v1 = new Vector3D(9070467121.0, 4535233560.0, 1);
+Vector3D v2 = new Vector3D(9070467123.0, 4535233561.0, 1);
+System.out.println(Vector3D.crossProduct(v1, v2));
+{code}
+
+The previous code displays { -1, 2, 0 } instead of the correct answer { -1, 2, 1 }

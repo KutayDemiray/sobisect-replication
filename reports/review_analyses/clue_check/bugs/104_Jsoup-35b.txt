@@ -1,0 +1,55 @@
+INDEX: 104
+BUG: Jsoup-35b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+JSoup parsing unclosed tags
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Using JSoup inclusive the last release 1.7.2 there is a bug parsing HTML with unclosed tags.
+
+Example:
+
+``` java
+String tmp = "<a href='www.google.com'>Link<p>Error link</a>";
+Jsoup.parse(tmp);
+```
+
+The Document that generate is:
+
+``` html
+<html>
+ <head></head>
+ <body>
+  <a href="www.google.com">Link</a>
+  <p><a>Error link</a></p>
+ </body>
+</html>
+```
+
+The browsers would generate something as:
+
+``` html
+<html>
+ <head></head>
+ <body>
+  <a href="www.google.com">Link</a>
+  <p><a href="www.google.com">Error link</a></p>
+ </body>
+</html>
+```
+
+Jsoup should works as browsers or as source code.
+
+Also there is a question on stackoverflow:
+http://stackoverflow.com/questions/15813821/jsoup-parsing-unclosed-tags

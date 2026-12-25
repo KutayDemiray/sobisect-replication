@@ -1,0 +1,26 @@
+INDEX: 14
+BUG: Cli-5b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NullPointerException in Util.stripLeadingHyphens when passed a null argument
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+If you try to do a hasOption(null), you get a NPE:
+
+java.lang.NullPointerException
+	at org.apache.commons.cli.Util.stripLeadingHyphens(Util.java:39)
+	at org.apache.commons.cli.CommandLine.resolveOption(CommandLine.java:166)
+	at org.apache.commons.cli.CommandLine.hasOption(CommandLine.java:68)
+
+Either hasOption should reject the null argument, or the function should simply return false.  I think the latter makes more since, as this is how Java collections generally work.

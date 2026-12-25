@@ -1,0 +1,10 @@
+step,bugs,note
+Live-kBench bugs,1451,
+Fixed,899,
+Exactly one \texttt{Fixes:} tag,603,label = tagged commit
+Crash commit in the clone,526,77 missing (74 linux-next)
+Fix not already in the crash commit (valid),516,fix in crash commit: 10
+Top-5 candidate set of 2--150 commits,471,size filter (no labels)
+"Pilot bugs excluded, then sampled (held-out)",200,seed 20261221; 371 eligible
+BIC in the candidate set,118,evaluation only
+Single good-to-bad transition (monotone),102,simulation exact

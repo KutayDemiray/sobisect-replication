@@ -1,0 +1,59 @@
+INDEX: 39
+BUG: Closure-66b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+@enum does not type correctly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+
+1. create an enum with any syntax
+my example:
+/** 
+@type {Object}
+*/
+var NS = {};
+
+/**
+@enum {number}
+*/
+NS.keys = { 
+	a: 1, 
+	b: 2, 
+	c: 3
+};
+
+/**
+@enum
+*/
+window['gKEYS'] = NS.keys;
+
+
+2. complie with --compilation_level ADVANCED_OPTIMIZATIONS --summary_detail_level 3 --warning_level VERBOSE
+
+3. look at the % typed
+
+<b>What is the expected output? What do you see instead?</b>
+it shouldn't count the enum as un-typed; it does...
+
+<b>What version of the product are you using? On what operating system?</b>
+Version: 1043
+Built on: 2011/05/02 19:47
+
+<b>Please provide any additional information below.</b>
+
+i also tried to tersely coerce the type, eg:
+/** @type {number} */ a:  (/** @type {number} */(1)),
+
+which has no effect.

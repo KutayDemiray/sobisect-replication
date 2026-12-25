@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Defects4J (206 bugs): effect of the model. Each rule uses Jev or Clef Flash scores on the same candidates and requests. Saved is Jev tests minus Clef tests per bug (positive = Clef needs fewer), on the 206 bugs with exact test counts (positive = fewer tests). 95\% percentile bootstrap intervals; W/T/L counts bugs; $p$ is the two-sided exact sign test.}
+\label{tab:final-d4j-models}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Rule & Weight & \multicolumn{2}{c}{Mean tests} & \multicolumn{2}{c}{MRR} & \multicolumn{3}{c}{Clef vs Jev} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+ & & Jev & Clef & Jev & Clef & Saved [95\% CI] & W/T/L & $p$ \\
+\midrule
+Model (direct) & $J$ & 4.204 & 4.811 & 0.547 & 0.478 & -0.61 [-0.72, -0.49] & 12/84/110 & 5.5e-21 \\
+Model$^3/r$ & $J^3/r$ & 3.408 & 4.257 & 0.570 & 0.461 & -0.85 [-1.07, -0.62] & 24/74/108 & 6.4e-14 \\
+Model ln-scaled & $J^{\ln N}/r$ & 3.282 & 4.034 & 0.581 & 0.460 & -0.75 [-1.00, -0.50] & 32/75/99 & 3.7e-09 \\
+Model RMS-scaled & $N^{J/\mathrm{RMS}(J)}/r$ & 3.286 & 3.966 & 0.576 & 0.473 & -0.68 [-0.98, -0.39] & 42/74/90 & 3.6e-05 \\
+Model + BM25 & $J^3/r\,(1+\mathrm{BM25})$ & 3.087 & 3.757 & 0.627 & 0.509 & -0.67 [-0.85, -0.48] & 25/86/95 & 8.4e-11 \\
+Model $\times$ Fonte & $J\,v$ & 3.286 & 3.680 & 0.582 & 0.528 & -0.39 [-0.49, -0.29] & 10/122/74 & 3.3e-13 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Pre-registered test: tests saved per bug over StackVote on the 102 of 200 held-out kernel bugs with exact counts, with top-5 stack functions. A hypothesis is supported if $p<0.025$ and the mean is positive.}
+\label{tab:registered}
+\begin{tabular}{llrrrl}
+\toprule
+& Rule & Saved [95\% CI] & W/T/L & $p$ & Outcome \\
+\midrule
+H1 & Jev$^3/r$ & $+0.92$ [$+0.55$, $+1.28$] & 61/16/25 & $1{\cdot}10^{-4}$ & supported \\
+H2 & Jev $\times$ StackVote & $+0.57$ [$+0.45$, $+0.69$] & 58/40/4 & $3{\cdot}10^{-13}$ & supported \\
+\bottomrule
+\end{tabular}
+\end{table}

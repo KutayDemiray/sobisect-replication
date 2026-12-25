@@ -1,0 +1,9 @@
+{
+  "successful_api_calls": 104506,
+  "failed_or_unknown_usage_calls": 0,
+  "successful_input_tokens": 287827439,
+  "accounted_tokens": 287827439,
+  "estimated_success_cost_usd": 12.088752438,
+  "conservative_accounted_cost_usd": 12.088752438,
+  "budget_exhausted": false
+}

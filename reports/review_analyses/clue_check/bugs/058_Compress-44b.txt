@@ -1,0 +1,33 @@
+INDEX: 58
+BUG: Compress-44b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NullPointerException defect in ChecksumCalculatingInputStream#getValue()
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+NullPointerException defect in ChecksumCalculatingInputStream#getValue() detected as stated in pull request 33: https://github.com/apache/commons-compress/pull/33
+
+Furthermore the following test describes the problem:
+
+{code:java}
+    @Test(expected = NullPointerException.class) //I assume this behaviour to be a bug or at least a defect.
+    public void testGetValueThrowsNullPointerException() {
+
+        ChecksumCalculatingInputStream checksumCalculatingInputStream = new ChecksumCalculatingInputStream(null,null);
+
+        checksumCalculatingInputStream.getValue();
+
+
+    }
+{code}

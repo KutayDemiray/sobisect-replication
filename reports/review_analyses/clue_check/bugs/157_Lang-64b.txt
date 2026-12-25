@@ -1,0 +1,20 @@
+INDEX: 157
+BUG: Lang-64b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+ValuedEnum.compareTo(Object other) not typesafe - it easily could be...
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+int org.apache.commons.lang.enums.ValuedEnum.compareTo(Object other)
+ is not typesafe - if the int-values are the same, it will return "0" even for two totally different sub-classes of ValuedEnum

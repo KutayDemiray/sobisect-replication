@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Break-even inspection time in seconds: scoring time divided by tests saved. Scoring pays off in time when one build and test takes longer. Four concurrent requests; never = the rule saves no tests. The times of Clef Flash on the kernel are scaled to an RTX 3090 (Section~\ref{sec:cost}).}
+\label{tab:break-even}
+\begin{tabular}{lrlrrr}
+\toprule
+ & Scoring & & \multicolumn{3}{c}{Break-even against} \\
+\cmidrule(lr){4-6}
+Scorer & s/bug & Rule & Standard & Votes & Control \\
+\midrule
+Jev, Defects4J & 5.9 & + BM25 & 2.7 & 6.4 & 9.0 \\
+ &  & $\times$ votes & 3.0 & 8.2 & 12.9 \\
+Clef Flash, Defects4J & 62.2 & + BM25 & 41.5 & 251 & never \\
+ &  & $\times$ votes & 39.5 & 191 & 986 \\
+Jev, kernel & 12.0 & + BM25 & 3.4 & 7.8 & 22.1 \\
+ &  & $\times$ votes & 4.7 & 20.4 & never \\
+Clef Flash, kernel & 136.5 & + BM25 & 45.6 & 133 & 5052 \\
+ &  & $\times$ votes & 59.6 & 426 & never \\
+\bottomrule
+\end{tabular}
+\end{table}

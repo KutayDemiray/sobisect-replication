@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "order": "newest_first",
+  "score_source": "synthetic_handwritten_example_not_jev",
+  "commits": [
+    {"sha": "demo-newest", "score": 0.05},
+    {"sha": "demo-inducing", "score": 0.9},
+    {"sha": "demo-oldest", "score": 0.05}
+  ]
+}

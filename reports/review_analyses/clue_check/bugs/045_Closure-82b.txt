@@ -1,0 +1,27 @@
+INDEX: 45
+BUG: Closure-82b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+.indexOf fails to produce missing property warning
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The following code compiled with VERBOSE warnings or with the missingProperties check enabled fails to produce a warning or error:
+
+var s = new String(&quot;hello&quot;);
+alert(s.toLowerCase.indexOf(&quot;l&quot;));
+
+However, other string functions do properly produce the warning:
+
+var s = new String(&quot;hello&quot;);
+alert(s.toLowerCase.substr(0, 1));

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Number of simulated commit inspections (tests) on the 102 held-out kernel bugs whose BIC is a candidate and whose candidate order has a single good-to-bad transition. Endpoint checks are excluded. Found counts the bugs where the search returns the BIC: among the bugs with the BIC in the set (ancestry oracle, including non-monotone orders) and end to end over all 200 sampled bugs.}
+\label{tab:kbench-tests}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Method & Mean & Median & p95 & Max. & Total & \shortstack{Found\\(in set)} & \shortstack{Found\\(all)} \\
+\midrule
+Standard (uniform halving) & 5.500 & 6 & 7.00 & 7 & 561 & 107/118 & 107/200 \\
+Recency ($1/r$) & 4.961 & 5 & 9.00 & 9 & 506 & 106/118 & 106/200 \\
+Fonte stack votes & 4.608 & 4 & 7.00 & 12 & 470 & 110/118 & 110/200 \\
+Fonte uniform votes & 4.863 & 5 & 7.00 & 12 & 496 & 108/118 & 108/200 \\
+Jev (direct) & 5.020 & 5 & 7.00 & 7 & 512 & 106/118 & 106/200 \\
+Jev$^3/r$ & \textbf{3.686} & 4 & 7.00 & 9 & \textbf{376} & 106/118 & 106/200 \\
+Jev $\times$ stack votes & 4.039 & 4 & 6.00 & 11 & 412 & 110/118 & 110/200 \\
+\bottomrule
+\end{tabular}
+\end{table*}

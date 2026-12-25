@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Defects4J (206 bugs): tests saved per bug against Fonte and against Jev (direct), on the 206 bugs with exact test counts (positive = fewer tests). 95\% percentile bootstrap intervals; W/T/L counts bugs; $p$ is the two-sided exact sign test.}
+\label{tab:final-d4j-paired}
+\begin{tabular}{lrrrrrr}
+\toprule
+Score & \multicolumn{3}{c}{vs Fonte} & \multicolumn{3}{c}{vs Jev (direct)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Saved [95\% CI] & W/T/L & $p$ & Saved [95\% CI] & W/T/L & $p$ \\
+\midrule
+Recency & -1.29 [-1.60, -0.98] & 38/40/128 & 1.3e-12 & -1.09 [-1.35, -0.82] & 44/35/127 & 1.6e-10 \\
+Jev (direct) & -0.20 [-0.39, -0.01] & 56/84/66 & 0.41 & \multicolumn{3}{c}{--} \\
+Clef (direct) & -0.81 [-1.01, -0.60] & 28/72/106 & 7.1e-12 & -0.61 [-0.72, -0.49] & 12/84/110 & 5.5e-21 \\
+Jev$^3/r$ & +0.60 [+0.32, +0.87] & 100/59/47 & 1.5e-05 & +0.80 [+0.57, +1.02] & 99/76/31 & 1.8e-09 \\
+Jev ln-scaled & +0.72 [+0.44, +1.00] & 101/61/44 & 2.5e-06 & +0.92 [+0.67, +1.18] & 105/65/36 & 5.1e-09 \\
+Jev RMS-scaled & +0.72 [+0.41, +1.01] & 108/52/46 & 6.3e-07 & +0.92 [+0.65, +1.19] & 109/62/35 & 4.9e-10 \\
+Jev + BM25 & +0.92 [+0.66, +1.18] & 112/59/35 & 1.4e-10 & +1.12 [+0.89, +1.34] & 109/79/18 & 4.6e-17 \\
+Jev $\times$ Fonte & +0.72 [+0.60, +0.84] & 112/85/9 & 9.2e-24 & +0.92 [+0.72, +1.12] & 109/79/18 & 4.6e-17 \\
+\bottomrule
+\end{tabular}
+\end{table*}

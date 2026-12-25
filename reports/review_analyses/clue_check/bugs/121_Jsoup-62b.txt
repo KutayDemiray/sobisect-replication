@@ -1,0 +1,42 @@
+INDEX: 121
+BUG: Jsoup-62b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Wrong parsing of case sensitive HTML
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Executing : 
+
+            String xml="<r><X>A</X><y>B</y></r>";
+		Parser parser = Parser.htmlParser();
+		parser.settings(ParseSettings.preserveCase);
+		org.jsoup.nodes.Document _doc = parser.parseInput(xml, "/");
+
+
+Results in : 
+&lt;html&gt;
+ &lt;head&gt;&lt;/head&gt;
+ &lt;body&gt;
+  &lt;r&gt;
+   &lt;X&gt;
+    A
+    &lt;y&gt;
+     B
+    &lt;/y&gt;
+   &lt;/X&gt;
+  &lt;/r&gt;
+ &lt;/body&gt;
+&lt;/html&gt;
+
+Manual hacking : remove all .toLowerCase() invocations from Token.java (normalName=...)

@@ -1,0 +1,30 @@
+INDEX: 124
+BUG: Jsoup-85b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Attribute.java line 45 variable key scope error, it seems should be "this.key"
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+![image](https://user-images.githubusercontent.com/41705526/49982508-ca65db80-ff11-11e8-9833-1775ddcc8871.png)
+
+Attribute.java Line 45, it should be:
+```java
+Validate.notEmpty(this.key);
+```
+rather than
+```java
+Validate.notEmpty(key);
+```
+
+This issue only happens when **key** is blank or empty, in reality this would rarely happen, but in the syntax context it is still an issue, so better fix this.

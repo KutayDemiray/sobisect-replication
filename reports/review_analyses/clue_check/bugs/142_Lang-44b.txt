@@ -1,0 +1,19 @@
+INDEX: 142
+BUG: Lang-44b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NumberUtils createNumber thows a StringIndexOutOfBoundsException when only an "l" is passed in.
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Seems to be similar to LANG-300, except that if you don't place a digit in front of the "l" or "L" it throws a StringIndexOutOfBoundsException instead.

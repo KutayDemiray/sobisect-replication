@@ -1,0 +1,64 @@
+INDEX: 43
+BUG: Closure-76b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Assignments within conditions are sometimes incorrectly removed
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+<b>What steps will reproduce the problem?</b>
+
+1. See attachment.
+2. Run original.
+3. Run compiled.
+
+
+<b>What is the expected output? What do you see instead?</b>
+
+* Both should return &quot;true&quot;
+* Original does return &quot;true&quot;
+* Compiled returns &quot;undefined&quot;
+
+
+<b>What version of the product are you using? On what operating system?</b>
+
+Closure Compiler (http://code.google.com/closure/compiler)
+Version: 706
+Built on: 2011/01/19 19:53
+
+Mac OS X 10.6
+
+<b>Please provide any additional information below.</b>
+
+In the attached reduction if the &quot;echo&quot; functions aren't used then the entire body of the function is compiled away, they are there to demonstrate that the first assignment in the condition is removed.
+
+
+Original:
+
+function reduction()
+{
+    var a, b;
+    if (echo(b = true) || echo(b = false))
+        a = b;
+    else
+        a = null;
+    return a;
+}
+
+
+Compiled:
+
+function reduction() {
+    var a;
+    return echo(true) || echo(a = false) ? a: null
+}

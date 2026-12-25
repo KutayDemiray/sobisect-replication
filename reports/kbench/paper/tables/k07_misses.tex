@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Why 82 of 200 held-out BICs are outside the top-5 candidate set. Each BIC is placed in the first matching group. The first three groups are reachable with broader failure-only candidate sets; the last two are not reachable from stack locality.}
+\label{tab:kbench-misses}
+\begin{tabular}{lrrl}
+\toprule
+Group & BICs & Share & Typical cause \\
+\midrule
+In the history of a stack function ranked 6--20 & 23 & 28\% & Correct function, ranked too low \\
+Touches a top-5 stack file, outside those functions & 17 & 21\% & Structs, helpers, a feature's first commit \\
+Touches only a lower-ranked stack file & 5 & 6\% & As above, less suspicious file \\
+Touches no stack file, but a file the fix changed & 22 & 27\% & Cause in code the crash never ran through \\
+Touches neither a stack file nor a fixed file & 15 & 18\% & Config and enabling commits, old changes \\
+\midrule
+Total & 82 & 100\% &  \\
+\bottomrule
+\end{tabular}
+\end{table*}

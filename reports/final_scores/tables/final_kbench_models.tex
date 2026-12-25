@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Linux kernel, Live-kBench (515 bugs, top-20 stack functions): effect of the model. Each rule uses Jev or Clef Flash scores on the same candidates and requests (259 bugs with exact test counts). Saved is Jev tests minus Clef tests per bug (positive = Clef needs fewer).}
+\label{tab:final-kbench-models}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Rule & Weight & \multicolumn{2}{c}{Mean tests} & \multicolumn{2}{c}{MRR} & \multicolumn{3}{c}{Clef vs Jev} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+ & & Jev & Clef & Jev & Clef & Saved [95\% CI] & W/T/L & $p$ \\
+\midrule
+Model (direct) & $J$ & 6.541 & 7.054 & 0.331 & 0.282 & -0.51 [-0.61, -0.41] & 20/109/130 & 6e-21 \\
+Model$^3/r$ & $J^3/r$ & 4.417 & 5.197 & 0.475 & 0.369 & -0.78 [-0.98, -0.58] & 45/81/133 & 2.7e-11 \\
+Model ln-scaled & $J^{\ln N}/r$ & 4.158 & 5.073 & 0.503 & 0.385 & -0.92 [-1.19, -0.65] & 58/66/135 & 3e-08 \\
+Model RMS-scaled & $N^{J/\mathrm{RMS}(J)}/r$ & 4.147 & 5.143 & 0.469 & 0.361 & -1.00 [-1.32, -0.68] & 64/65/130 & 2.5e-06 \\
+Model + BM25 & $J^3/r\,(1+\mathrm{BM25})$ & 3.861 & 4.375 & 0.530 & 0.464 & -0.51 [-0.70, -0.33] & 58/87/114 & 2.3e-05 \\
+Model $\times$ StackVote & $J\,v$ & 4.815 & 5.081 & 0.447 & 0.411 & -0.27 [-0.37, -0.16] & 36/137/86 & 6.9e-06 \\
+\bottomrule
+\end{tabular}
+\end{table*}

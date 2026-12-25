@@ -1,0 +1,29 @@
+INDEX: 98
+BUG: Jsoup-26b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NullpointerException when applying Cleaner to a frameset
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+To reproduce:
+1. Create/find a html document of a frameset.
+2. Parse the html.
+3. Create a Cleaner instance and call the clean method with the document from step 2.
+4. NullPointerException
+
+Cause:
+In Cleaner.clean(Document) (https://github.com/jhy/jsoup/blob/master/src/main/java/org/jsoup/safety/Cleaner.java#L43) the copySafeNodes is called with the document.body(). However, this is null when handling a frameset document.
+
+Expected:
+An empty document or perhaps null returned. But not a nullpointerException.

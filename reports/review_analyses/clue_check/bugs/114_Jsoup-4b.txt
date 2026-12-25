@@ -1,0 +1,39 @@
+INDEX: 114
+BUG: Jsoup-4b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+uppercase umlauts get replaced by lowercase umlaut entities
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The line
+
+```
+System.out.println(Jsoup.clean("<h1>Überschrift</h1>", Whitelist.none()));
+```
+
+should print
+
+```
+&Uuml;berschrift
+```
+
+but prints
+
+```
+&uuml;berschrift
+```
+
+This used to work correctly in v0.3.1, but fails in v1.2.3.
+
+While _baseArray_ in _Entities.java_ distinguishes between lowercase and uppercase umlauts, the above call yields the wrong result.

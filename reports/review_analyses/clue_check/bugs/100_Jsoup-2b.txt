@@ -1,0 +1,45 @@
+INDEX: 100
+BUG: Jsoup-2b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Unadorned text following data-only tags doesn't parse properly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+This HTML, parsed and immediately printed out, results in:
+
+&lt;html&gt;
+&lt;body&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  var inside = true;
+&lt;/script&gt;
+this should be outside.
+&lt;/body&gt;
+&lt;/html&gt;
+
+Results:
+
+&lt;html&gt; 
+&lt;head&gt; 
+&lt;/head&gt; 
+&lt;body&gt; 
+ &lt;script type=&quot;text/javascript&quot;&gt; 
+  var inside = true;
+
+this should be outside.
+
+&lt;/script&gt; 
+&lt;/body&gt; 
+&lt;/html&gt;
+
+Note how "this should be outside" ends up inside the &lt;script&gt; tag, instead of following it.  From what I can tell, this only happens to data-only tags.

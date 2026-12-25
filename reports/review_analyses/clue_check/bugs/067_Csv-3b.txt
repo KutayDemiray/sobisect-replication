@@ -1,0 +1,30 @@
+INDEX: 67
+BUG: Csv-3b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Unescape handling needs rethinking
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The current escape parsing converts <esc><char> to plain <char> if the <char> is not one of the special characters to be escaped.
+
+This can affect unicode escapes if the <esc> character is backslash.
+
+One way round this is to specifically check for <char> == 'u', but it seems wrong to only do this for 'u'.
+
+Another solution would be to leave <esc><char> as is unless the <char> is one of the special characters.
+
+There are several possible ways to treat unrecognised escapes:
+- treat it as if the escape char had not been present (current behaviour)
+- leave the escape char as is
+- throw an exception

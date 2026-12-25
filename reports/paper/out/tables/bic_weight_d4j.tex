@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Percentage of normalized weight allocated to the BIC on the 206 Defects4J bugs. Above uniform is the percentage of bugs with $w_k>1/N$. Percentiles use linear interpolation.}
+\label{tab:bic-weight-mass-d4j}
+\begin{tabular}{lrrrrr}
+\toprule
+Score & \shortstack{Mean\\(\%)} & \shortstack{Median\\(\%)} & \shortstack{p05\\(\%)} & \shortstack{p95\\(\%)} & \shortstack{Above\\uniform (\%)} \\
+\midrule
+Standard & 9.75 & 1.71 & 0.21 & 33.33 & 0.00 \\
+Recency & 10.77 & 3.86 & 0.07 & 43.80 & 38.83 \\
+Fonte & 19.02 & 9.40 & 0.61 & 69.54 & 84.47 \\
+\midrule
+Jev (direct) & 18.45 & 6.36 & 0.57 & 69.88 & 92.23 \\
+Clef (direct) & 13.19 & 3.20 & 0.34 & 48.91 & 85.92 \\
+\midrule
+Jev$^3/r$ & 33.92 & 18.56 & 0.18 & 98.88 & 78.64 \\
+Jev ln-scaled & 33.70 & 24.03 & 0.05 & 91.86 & 77.18 \\
+Jev RMS-scaled & 35.19 & 22.44 & 0.00 & 99.82 & 62.62 \\
+Jev + BM25 & \textbf{38.07} & 27.94 & 0.19 & 99.10 & 80.58 \\
+Jev $\times$ Fonte & 29.16 & 18.42 & 0.73 & 95.21 & 87.38 \\
+\bottomrule
+\end{tabular}
+\end{table}

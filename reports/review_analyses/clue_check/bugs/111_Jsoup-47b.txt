@@ -1,0 +1,28 @@
+INDEX: 111
+BUG: Jsoup-47b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Jsoup not retaining &lt in data attributes
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Jsoup not retaining &lt in data attributes value if there is &lt;
+
+In the example below &amp;lt; is converted to < in the output after parsing. 
+Please let me know how to retain it. 
+Example:
+http://notes.io/Gww
+@uggedal 
+@krystiangor 
+@tc 
+@bbeck

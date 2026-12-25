@@ -1,0 +1,22 @@
+INDEX: 185
+BUG: Math-63b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NaN in "equals" methods
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+In "MathUtils", some "equals" methods will return true if both argument are NaN.
+Unless I'm mistaken, this contradicts the IEEE standard.
+
+If nobody objects, I'm going to make the changes.

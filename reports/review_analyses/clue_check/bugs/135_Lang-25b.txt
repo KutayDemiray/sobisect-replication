@@ -1,0 +1,44 @@
+INDEX: 135
+BUG: Lang-25b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Some Entitys like &Ouml; are not matched properly against its ISO8859-1 representation
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+In EntityArrays 
+
+In
+ private static final String[][] ISO8859_1_ESCAPE 
+some matching is wrong, for example
+       
+{noformat} 
+        {"\u00D7", "&Ouml;"}, // Ö - uppercase O, umlaut
+        {"\u00D8", "&times;"}, // multiplication sign
+{noformat} 
+
+but this must be   
+
+{noformat} 
+       {"\u00D6", "&Ouml;"}, // Ö - uppercase O, umlaut
+        {"\u00D7", "&times;"}, // multiplication sign
+{noformat} 
+
+according to http://www.fileformat.info/info/unicode/block/latin_supplement/list.htm
+
+First look:
+
+u00CA is missing in the array and all following entries are matched wrong by an offset of 1.
+
+
+Found on http://stackoverflow.com/questions/4172784/bug-in-apache-commons-stringescapeutil/4172915#4172915

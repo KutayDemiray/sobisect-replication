@@ -1,0 +1,30 @@
+INDEX: 188
+BUG: Math-75b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+In stat.Frequency, getPct(Object) uses getCumPct(Comparable) instead of getPct(Comparable)
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Drop in Replacement of 1.2 with 2.0 not possible because all getPct calls will be cummulative without code change
+
+Frequency.java
+
+   /**
+      * Returns the percentage of values that are equal to v
+     * @deprecated replaced by {@link #getPct(Comparable)} as of 2.0
+     */
+    @Deprecated
+    public double getPct(Object v) {
+        return getCumPct((Comparable<?>) v);
+    }

@@ -1,0 +1,5 @@
+# Preserve bytes for the SHA-256 checks, including CRLF in exported CSV files.
+* -text
+*.tar.gz binary
+*.pdf binary
+*.png binary

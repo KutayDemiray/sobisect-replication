@@ -1,0 +1,45 @@
+INDEX: 138
+BUG: Lang-31b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+StringUtils methods do not handle Unicode 2.0+ supplementary characters correctly.
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+StringUtils.containsAny methods incorrectly matches Unicode 2.0+ supplementary characters.
+
+For example, define a test fixture to be the Unicode character U+20000 where U+20000 is written in Java source as "\uD840\uDC00"
+
+	private static final String CharU20000 = "\uD840\uDC00";
+	private static final String CharU20001 = "\uD840\uDC01";
+
+You can see Unicode supplementary characters correctly implemented in the JRE call:
+
+	assertEquals(-1, CharU20000.indexOf(CharU20001));
+
+But this is broken:
+
+	assertEquals(false, StringUtils.containsAny(CharU20000, CharU20001));
+	assertEquals(false, StringUtils.containsAny(CharU20001, CharU20000));
+
+This is fine:
+
+	assertEquals(true, StringUtils.contains(CharU20000 + CharU20001, CharU20000));
+	assertEquals(true, StringUtils.contains(CharU20000 + CharU20001, CharU20001));
+	assertEquals(true, StringUtils.contains(CharU20000, CharU20000));
+	assertEquals(false, StringUtils.contains(CharU20000, CharU20001));
+
+because the method calls the JRE to perform the match.
+
+More than you want to know:
+- http://java.sun.com/developer/technicalArticles/Intl/Supplementary/

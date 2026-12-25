@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Defects4J (206 bugs). Every bug has its BIC in the candidate set and a single transition. Mean, median and total count simulated tests; MRR and Top-1 use the worst rank on ties; BIC mass is the mean normalized weight on the BIC. $J$ is the model score, $r$ the position (1 = newest), $N$ the candidate count, $v$ the Fonte vote.}
+\label{tab:final-d4j}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Score & Weight & Mean & Median & Total & MRR & Top-1 & BIC mass (\%) & Found \\
+\midrule
+Standard & $1$ & 5.257 & 6 & 1083 & -- & -- & 9.8 & 206/206 \\
+Recency & $1/r$ & 5.296 & 5 & 1091 & 0.282 & 33 & 10.8 & 206/206 \\
+Fonte & $v$ & 4.005 & 4 & 825 & 0.481 & 66 & 19.0 & 206/206 \\
+\midrule
+Jev (direct) & $J$ & 4.204 & 4 & 866 & 0.547 & 76 & 18.4 & 206/206 \\
+Clef (direct) & $J$ & 4.811 & 5 & 991 & 0.478 & 67 & 13.2 & 206/206 \\
+\midrule
+Jev$^3/r$ & $J^3/r$ & 3.408 & 2.5 & 702 & 0.570 & 80 & 33.9 & 206/206 \\
+Jev ln-scaled & $J^{\ln N}/r$ & 3.282 & 2 & 676 & 0.581 & 80 & 33.7 & 206/206 \\
+Jev RMS-scaled & $N^{J/\mathrm{RMS}(J)}/r$ & 3.286 & 2 & 677 & 0.576 & 83 & 35.2 & 206/206 \\
+Jev + BM25 & $J^3/r\,(1+\mathrm{BM25})$ & \textbf{3.087} & 2 & 636 & \textbf{0.627} & 98 & 38.1 & 206/206 \\
+Jev $\times$ Fonte & $J\,v$ & 3.286 & 3 & 677 & 0.582 & 83 & 29.2 & 206/206 \\
+\bottomrule
+\end{tabular}
+\end{table*}

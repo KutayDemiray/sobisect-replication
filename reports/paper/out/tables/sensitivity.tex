@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Sensitivity to the parameters of StackVote on the kernel: MRR (356 bugs), total tests (259 bugs) and tests saved per bug. Jev + BM25 does not use the votes and needs 1000 tests in every row.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Total tests} & \multicolumn{3}{c}{Saved per bug [95\% CI]} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+StackVote variant & MRR & StackVote & Control & Jev $\times$ SV & Jev + BM25 vs SV & Jev + BM25 vs Control & Jev $\times$ SV vs SV \\
+\midrule
+as used ($\lambda=0.1$) & 0.356 & 1399 & 1140 & 1247 & $+1.54$ [$+1.26$, $+1.81$] & $+0.54$ [$+0.33$, $+0.75$] & $+0.59$ [$+0.49$, $+0.68$] \\
+$\lambda=$ 0 & 0.276 & 1596 & 1108 & 1405 & $+2.30$ [$+1.95$, $+2.64$] & $+0.42$ [$+0.23$, $+0.61$] & $+0.74$ [$+0.64$, $+0.84$] \\
+$\lambda=$ 0.05 & 0.353 & 1459 & 1127 & 1286 & $+1.77$ [$+1.47$, $+2.06$] & $+0.49$ [$+0.29$, $+0.69$] & $+0.67$ [$+0.57$, $+0.76$] \\
+$\lambda=$ 0.2 & 0.356 & 1371 & 1203 & 1223 & $+1.43$ [$+1.17$, $+1.69$] & $+0.78$ [$+0.54$, $+1.04$] & $+0.57$ [$+0.47$, $+0.67$] \\
+$\lambda=$ 0.3 & 0.347 & 1373 & 1278 & 1213 & $+1.44$ [$+1.18$, $+1.70$] & $+1.07$ [$+0.77$, $+1.39$] & $+0.62$ [$+0.52$, $+0.71$] \\
+every function votes 1 & 0.257 & 1595 & 1275 & 1401 & $+2.30$ [$+2.01$, $+2.56$] & $+1.06$ [$+0.86$, $+1.27$] & $+0.75$ [$+0.65$, $+0.85$] \\
+equal section weights & 0.350 & 1404 & 1152 & 1254 & $+1.56$ [$+1.28$, $+1.83$] & $+0.59$ [$+0.38$, $+0.80$] & $+0.58$ [$+0.49$, $+0.67$] \\
+shared code factor 0.01 & 0.355 & 1401 & 1140 & 1233 & $+1.55$ [$+1.27$, $+1.82$] & $+0.54$ [$+0.32$, $+0.76$] & $+0.65$ [$+0.55$, $+0.74$] \\
+shared code factor 0.5 & 0.339 & 1438 & 1185 & 1268 & $+1.69$ [$+1.41$, $+1.96$] & $+0.71$ [$+0.51$, $+0.93$] & $+0.66$ [$+0.56$, $+0.75$] \\
+shared code factor 1 & 0.305 & 1470 & 1206 & 1296 & $+1.81$ [$+1.53$, $+2.09$] & $+0.80$ [$+0.59$, $+1.01$] & $+0.67$ [$+0.57$, $+0.77$] \\
+\bottomrule
+\end{tabular}
+\end{table*}

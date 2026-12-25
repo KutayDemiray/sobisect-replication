@@ -1,0 +1,45 @@
+INDEX: 187
+BUG: Math-70b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+BisectionSolver.solve(final UnivariateRealFunction f, double min, double max, double initial) throws NullPointerException
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Method 
+
+    BisectionSolver.solve(final UnivariateRealFunction f, double min, double max, double initial)  
+
+invokes 
+
+    BisectionSolver.solve(double min, double max) 
+
+which throws NullPointerException, as member variable
+
+    UnivariateRealSolverImpl.f 
+
+is null.
+
+Instead the method:
+
+    BisectionSolver.solve(final UnivariateRealFunction f, double min, double max)
+
+should be called.
+
+Steps to reproduce:
+
+invoke:
+
+     new BisectionSolver().solve(someUnivariateFunctionImpl, 0.0, 1.0, 0.5);
+
+NullPointerException will be thrown.

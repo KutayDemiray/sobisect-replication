@@ -1,0 +1,49 @@
+INDEX: 153
+BUG: Lang-55b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+StopWatch: suspend() acts as split(), if followed by stop()
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+In my opinion, it is a bug that suspend() acts as split(), if followed by stop(); see below:
+
+        StopWatch sw = new StopWatch();
+
+        sw.start();
+        Thread.sleep(1000);
+        sw.suspend();
+        // Time 1 (ok)
+        System.out.println(sw.getTime());
+
+        Thread.sleep(2000);
+        // Time 1 (again, ok)
+        System.out.println(sw.getTime());
+
+        sw.resume();
+        Thread.sleep(3000);
+        sw.suspend();
+        // Time 2 (ok)
+        System.out.println(sw.getTime());
+
+        Thread.sleep(4000);
+        // Time 2 (again, ok)
+        System.out.println(sw.getTime());
+
+        Thread.sleep(5000);
+        sw.stop();
+        // Time 2 (should be, but is Time 3 => NOT ok)
+        System.out.println(sw.getTime());
+
+
+suspend/resume is like a pause, where time counter doesn't continue. So a following stop()-call shouldn't increase the time counter, should it?

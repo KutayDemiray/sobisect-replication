@@ -1,0 +1,62 @@
+{
+  "tables/k01_funnel.tex": {
+    "label": "tab:kbench-funnel",
+    "caption": "Linux kernel bugs from Live-kBench (syzbot). Each step keeps the bugs that pass it. Labels are used only as declared validity checks and for evaluation."
+  },
+  "tables/k02_recall.tex": {
+    "label": "tab:kbench-recall",
+    "caption": "BIC recall and candidate-set size by the number of stack functions whose \\texttt{git log -L} histories form the candidate set (516 valid bugs, before the size filter). Cost is the Jev input cost to score every candidate, at the held-out rate per call. The full evaluation uses the top 20."
+  },
+  "tables/k03_mass.tex": {
+    "label": "tab:kbench-mass",
+    "caption": "Percentage of normalized weight allocated to the BIC on the 118 held-out kernel bugs whose BIC is a candidate (top-5 stack-function histories, median 56 candidates). Above uniform is the share of bugs with $w_k>1/N$. MRR uses the expected rank under random tie breaking; AUC is the within-bug probability that the BIC outscores another candidate."
+  },
+  "tables/k04_tests.tex": {
+    "label": "tab:kbench-tests",
+    "caption": "Number of simulated commit inspections (tests) on the 102 held-out kernel bugs whose BIC is a candidate and whose candidate order has a single good-to-bad transition. Endpoint checks are excluded. Found counts the bugs where the search returns the BIC: among the bugs with the BIC in the set (ancestry oracle, including non-monotone orders) and end to end over all 200 sampled bugs."
+  },
+  "tables/k05_paired.tex": {
+    "label": "tab:kbench-paired",
+    "caption": "Tests saved per bug relative to a reference on the 102 monotone held-out bugs (positive = fewer tests). 95\\% percentile bootstrap intervals (10,000 resamples); W/T/L counts bugs; $p$ is the two-sided exact sign test with ties dropped. $^{\\dagger}$Pre-registered primary comparisons."
+  },
+  "tables/k06_quality.tex": {
+    "label": "tab:kbench-quality",
+    "caption": "Discrimination and calibration of the Jev Noul score as a probability that a candidate is the BIC, pooled over the held-out bugs whose BIC is a candidate. The question asks whether the commit explains the reported symptom, so scores are not calibrated to the one-BIC-per-bug base rate."
+  },
+  "tables/k07_misses.tex": {
+    "label": "tab:kbench-misses",
+    "caption": "Why 82 of 200 held-out BICs are outside the top-5 candidate set. Each BIC is placed in the first matching group. The first three groups are reachable with broader failure-only candidate sets; the last two are not reachable from stack locality."
+  },
+  "tables/k08_cost.tex": {
+    "label": "tab:kbench-cost",
+    "caption": "Jev scoring cost on the kernel runs (\\texttt{jev-1.14.0}, input \\$0.042/M tokens; no request failed). Latency is the measured time of one scoring call; calls ran concurrently."
+  },
+  "figures/k01_tests_histogram.pdf": {
+    "label": "fig:kbench-tests",
+    "caption": "Distribution of simulated tests on the 102 monotone held-out kernel bugs. All methods search the same top-5 stack-function candidates."
+  },
+  "figures/k02_paired_effects.pdf": {
+    "label": "fig:kbench-paired",
+    "caption": "Mean tests saved per bug with 95% bootstrap intervals on the monotone held-out kernel bugs. Positive values mean fewer tests than the reference. Diamonds (\u2020) mark the pre-registered primary comparisons."
+  },
+  "figures/k03_example_scores.pdf": {
+    "label": "fig:kbench-example",
+    "caption": "Scores for the syzbot bug ``KASAN: slab-use-after-free Read in mgmt_remove_adv_monitor_complete'' on its 30 candidates, newest first. Red marks the BIC (index 11, ``Bluetooth: advmon offload MSFT remove monitor''). Standard bisection needs 5 tests."
+  },
+  "figures/k04_recall_vs_size.pdf": {
+    "label": "fig:kbench-recall",
+    "caption": "BIC recall against mean candidate-set size as more stack functions contribute their histories (516 valid bugs). The red diamond is the top-5 setting used in the study."
+  },
+  "figures/k05_bic_rank_cdf.pdf": {
+    "label": "fig:kbench-ranks",
+    "caption": "Cumulative distribution of the BIC rank on the 118 held-out kernel bugs whose BIC is a candidate."
+  },
+  "figures/k06_jev_score_quality.pdf": {
+    "label": "fig:kbench-quality",
+    "caption": "Jev Noul scores for BICs and other candidates (left) and reliability by score decile (right; marker area grows with the number of candidates) on the held-out kernel bugs whose BIC is a candidate."
+  },
+  "figures/k07_missed_bics.pdf": {
+    "label": "fig:kbench-misses",
+    "caption": "Why held-out BICs are outside the candidate set. Teal groups are reachable with broader failure-only candidate sets; orange and red groups are not reachable from stack locality."
+  }
+}

@@ -1,0 +1,23 @@
+INDEX: 154
+BUG: Lang-57b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NullPointerException in isAvailableLocale(Locale)
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+FindBugs pointed out:
+
+   UwF: Field not initialized in constructor: org.apache.commons.lang.LocaleUtils.cAvailableLocaleSet
+
+cAvailableSet is used directly once in the source - and if availableLocaleSet() hasn't been called it will cause a NullPointerException.

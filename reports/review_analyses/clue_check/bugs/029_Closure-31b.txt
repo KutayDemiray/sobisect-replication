@@ -1,0 +1,23 @@
+INDEX: 29
+BUG: Closure-31b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Add support for --manage_closure_dependencies and --only_closure_dependencies with compilation level WHITESPACE_ONLY
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The compiler options --manage_closure_dependencies and --only_closure_dependencies are currently ignored with compilation level WHITESPACE_ONLY. It would be helpful for testing, if dependency management were supported for WHITESPACE_ONLY in addition to SIMPLE_OPTIMIZATIONS and ADVANCED_OPTIMIZATIONS. For example, both Closure Builder and plovr automatically manage dependencies for all compilation levels.
+
+The proposed change (see attached diff) does not automatically manage dependencies, but it enables dependency management if either --manage_closure_dependencies or --only_closure_dependencies is specified, or if at least one --closure_entry_point is specified.
+
+The attached diff passed the JUnit tests: ant test

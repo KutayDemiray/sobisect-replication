@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Linux kernel, Live-kBench (515 bugs, top-20 stack functions): tests saved per bug against StackVote and against Jev (direct), on the 259 bugs with exact test counts (positive = fewer tests). 95\% percentile bootstrap intervals; W/T/L counts bugs; $p$ is the two-sided exact sign test.}
+\label{tab:final-kbench-paired}
+\begin{tabular}{lrrrrrr}
+\toprule
+Score & \multicolumn{3}{c}{vs StackVote} & \multicolumn{3}{c}{vs Jev (direct)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Saved [95\% CI] & W/T/L & $p$ & Saved [95\% CI] & W/T/L & $p$ \\
+\midrule
+Recency & -0.73 [-1.09, -0.39] & 102/24/133 & 0.05 & +0.41 [+0.04, +0.78] & 128/15/116 & 0.48 \\
+Jev (direct) & -1.14 [-1.33, -0.95] & 32/49/178 & 9.5e-26 & \multicolumn{3}{c}{--} \\
+Clef (direct) & -1.65 [-1.86, -1.44] & 25/28/206 & 1.4e-36 & -0.51 [-0.61, -0.41] & 20/109/130 & 6e-21 \\
+Jev$^3/r$ & +0.98 [+0.66, +1.29] & 145/39/75 & 2.7e-06 & +2.12 [+1.80, +2.44] & 179/30/50 & 3.2e-18 \\
+Jev ln-scaled & +1.24 [+0.92, +1.55] & 169/34/56 & 2.3e-14 & +2.38 [+2.07, +2.68] & 200/19/40 & 8.9e-27 \\
+Jev RMS-scaled & +1.25 [+0.93, +1.57] & 169/34/56 & 2.3e-14 & +2.39 [+2.09, +2.68] & 205/24/30 & 3.1e-33 \\
+Jev + BM25 & +1.54 [+1.26, +1.81] & 181/35/43 & 2.5e-21 & +2.68 [+2.39, +2.96] & 201/34/24 & 5.4e-36 \\
+Jev $\times$ StackVote & +0.59 [+0.49, +0.68] & 141/105/13 & 2.5e-28 & +1.73 [+1.53, +1.91] & 218/22/19 & 5.1e-44 \\
+\bottomrule
+\end{tabular}
+\end{table*}

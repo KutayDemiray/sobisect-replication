@@ -1,0 +1,50 @@
+INDEX: 115
+BUG: Jsoup-51b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Problem in reading XML file containing Japanese tag names
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Hello,
+I have XML file containing Japanese tag names and values.
+JSOUP is not parsing this Japanese tags.
+I am using JSOUP library (version: 1.8.3).
+Please help me to solve this issue.
+
+---
+
+e.g. ( XML File to reproduce problem )
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<進捗推移グラフ>
+    <開始予定凡例名 表示状態="0" 線色="00CED1">&amp;#9312;&amp;#35373;&amp;#35336; &amp;#38283;&amp;#22987;&amp;#20104;&amp;#23450;</開始予定凡例名>
+## </進捗推移グラフ>
+
+//// ***\*  Source Code  ******
+Document doc = Jsoup.parse(XMLString.toString(),"UTF-8",Parser.xmlParser());
+Elements objElementCollection = doc.getAllElements();
+
+int iElementsSize=objElementCollection.size();
+
+for(Element objCurrent : objElementCollection)
+{
+        String szTag=objCurrent.tagName();
+
+```
+    for (TextNode tnTextNode : objCurrent.textNodes()) 
+    {
+        String szVal=tnTextNode.text();
+    }
+```
+
+}

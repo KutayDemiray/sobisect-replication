@@ -1,0 +1,21 @@
+INDEX: 93
+BUG: Jsoup-17b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Cleaning a fragment with just "0" returns an empty string (1.6.0)
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+When using JSoup to sanitize some fragments that are inserted into another document, I noticed if a text node contains just the "0", it ends up cleaning it as just 0.
+
+The root of this seems to come from TreeBuilderState's methods, in such places like InBody and InSelect; when it checks for type Character, it seems to cause the "0" token to equal the nullstring; this shouldn't be the case, as character 0 is not the same as a "null" character.

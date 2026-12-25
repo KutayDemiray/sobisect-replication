@@ -1,0 +1,65 @@
+INDEX: 24
+BUG: Closure-17b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+@const dumps type cast information
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The following code compiles fine:
+
+/**
+* Class defining an interface with two numbers.
+* @interface
+*/
+function TwoNumbers() {}
+
+/** @type number */
+TwoNumbers.prototype.first;
+
+/** @type number */
+TwoNumbers.prototype.second;
+
+var SOME_DEFAULT =
+  /** @type {TwoNumbers} */ ({first: 1, second: 2});
+
+/**
+ * Class with a two number member.
+ * @constructor
+ */
+function HasTwoNumbers() {
+  /** @type {TwoNumbers} */
+  this.twoNumbers = this.getTwoNumbers();
+}
+
+/**
+ * Get the default two numbers.
+ * @return {TwoNumbers}
+ */
+HasTwoNumbers.prototype.getTwoNumbers = function() {
+  return SOME_DEFAULT;
+};
+
+Now realizing that SOME_DEFAULTS is actually a preset constant which should not change I would like to say for that line (just adding an @const)
+
+/** @const */ var SOME_DEFAULT =
+  /** @type {TwoNumbers} */ ({first: 1, second: 2});
+
+However that starts throwing warnings as adding the @const makes the compiler dump the type. (Does the value get inlined without the typecast?)
+
+Expected:
+Compiles fine.
+
+Error can be reproduced on:
+http://closure-compiler.appspot.com/home
+copy-past the attached file in there, it throws a warning and does not compile.

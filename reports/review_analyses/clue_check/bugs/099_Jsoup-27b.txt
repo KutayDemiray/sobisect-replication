@@ -1,0 +1,38 @@
+INDEX: 99
+BUG: Jsoup-27b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Invalid HTTP-Response header leads to exception
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+In particular case a HTTP-Webpage responses with a invalid HTTP-Charset field (delivered UFT8 instead of UTF8).
+This leads to an UnsupportedCharsetException in org.jsoup.helper.DataUtil at around Line 93(?) where :
+
+``` Java
+  Validate.notEmpty(charsetName, "Must set charset arg to character set of file to parse. Set to null to attempt to detect from HTML");
+  docData = Charset.forName(charsetName).decode(byteData).toString();
+```
+
+I fixed it by wrapping a try catch statement around these two lines such that:
+
+``` Java
+try{
+  Validate.notEmpty(charsetName, "Must set charset arg to character set of file to parse. Set to null to attempt to detect from HTML");
+  docData = Charset.forName(charsetName).decode(byteData).toString();
+} catch(UnsupportedCharsetException e){
+  return parseByteData(byteData,(String)null,baseUri,parser);
+}
+```
+
+It now falls back to the none charset argument assigned clause, and tries to detect the character set via HTML.

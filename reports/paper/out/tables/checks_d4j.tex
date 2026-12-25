@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Simulated tests on the 206 Defects4J bugs. Control is the Fonte vote with the recency factor and the title match, without a model score.}
+\label{tab:commit-checks-d4j}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Mean & Median & p95 & Max.\ & Total \\
+\midrule
+Standard & 5.257 & 6 & 9.0 & 10 & 1083 \\
+Recency & 5.296 & 5 & 11.0 & 12 & 1091 \\
+Fonte & 4.005 & 4 & 8.0 & 10 & 825 \\
+Control & 3.743 & 3 & 9.0 & 12 & 771 \\
+\midrule
+Jev (direct) & 4.204 & 4 & 8.0 & 9 & 866 \\
+Clef (direct) & 4.811 & 5 & 8.0 & 10 & 991 \\
+\midrule
+Jev$^3/r$ & 3.408 & 2.5 & 8.8 & 12 & 702 \\
+Jev ln-scaled & 3.282 & 2 & 9.0 & 13 & 676 \\
+Jev RMS-scaled & 3.286 & 2 & 8.8 & 14 & 677 \\
+Jev + BM25 & \textbf{3.087} & 2 & 7.0 & 12 & \textbf{636} \\
+Jev $\times$ Fonte & 3.286 & 3 & 7.0 & 11 & 677 \\
+\bottomrule
+\end{tabular}
+\end{table}

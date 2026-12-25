@@ -1,0 +1,32 @@
+INDEX: 129
+BUG: JxPath-5b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Cannot compare pointers that do not belong to the same tree
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+For XPath "$var | /MAIN/A" exception is thrown:
+
+org.apache.commons.jxpath.JXPathException: Cannot compare pointers that do not belong to the same tree: '$var' and ''
+	at org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:665)
+	at org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:649)
+	at org.apache.commons.jxpath.ri.model.NodePointer.compareNodePointers(NodePointer.java:649)
+	at org.apache.commons.jxpath.ri.model.NodePointer.compareTo(NodePointer.java:639)
+	at java.util.Arrays.mergeSort(Arrays.java:1152)
+	at java.util.Arrays.sort(Arrays.java:1079)
+	at java.util.Collections.sort(Collections.java:113)
+	at org.apache.commons.jxpath.ri.EvalContext.constructIterator(EvalContext.java:176)
+	at org.apache.commons.jxpath.ri.EvalContext.hasNext(EvalContext.java:100)
+	at org.apache.commons.jxpath.JXPathContext.selectNodes(JXPathContext.java:648)
+	at org.apache.commons.jxpath.ri.model.VariablePointerTestCase.testUnionOfVariableAndNode(VariablePointerTestCase.java:76)

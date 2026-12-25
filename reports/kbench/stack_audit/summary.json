@@ -1,0 +1,81 @@
+{
+  "bugs": 603,
+  "status": {
+    "anchor missing": 77,
+    "bic outside candidates": 160,
+    "fix already in crash commit": 10,
+    "ok": 356
+  },
+  "bic_ancestor_of_anchor": "526/526",
+  "valid_bugs": 516,
+  "recall_by_top": {
+    "1": "153/516",
+    "3": "259/516",
+    "5": "309/516",
+    "10": "343/516",
+    "20": "356/516"
+  },
+  "median_candidates_by_top": {
+    "1": 5.0,
+    "3": 26.0,
+    "5": 59.0,
+    "10": 131.0,
+    "20": 218.5
+  },
+  "total_candidates_all_valid_by_top": {
+    "1": 5987,
+    "3": 19979,
+    "5": 38379,
+    "10": 76678,
+    "20": 121732
+  },
+  "fix_files_in_stack": "417/516",
+  "recall_when_fix_file_in_stack": "338/417",
+  "recall_when_fix_file_not_in_stack": "18/99",
+  "syzbot_cause_matches_fixes": "97/155",
+  "monotone": "259/356",
+  "median_bic_vote_rank": 6.0,
+  "bic_vote_rank_1": "82/356",
+  "bic_vote_rank_le5": "172/356",
+  "bic_newest_candidate": "74/356",
+  "mean_tests_standard": 7.469,
+  "found_standard": "291/356",
+  "mean_tests_recency": 6.331,
+  "found_recency": "287/356",
+  "mean_tests_fonte_stack": 5.562,
+  "found_fonte_stack": "315/356",
+  "mean_tests_fonte_uniform": 6.303,
+  "found_fonte_uniform": "305/356",
+  "bic_newest_candidate_monotone": "72/259",
+  "mean_tests_standard_monotone": 7.371,
+  "mean_tests_recency_monotone": 6.131,
+  "mean_tests_fonte_stack_monotone": 5.402,
+  "mean_tests_fonte_uniform_monotone": 6.158,
+  "paired_recency_vs_standard_monotone": {
+    "n": 259,
+    "mean_saved": 1.239,
+    "wins": 142,
+    "ties": 23,
+    "losses": 94
+  },
+  "paired_fonte_stack_vs_standard_monotone": {
+    "n": 259,
+    "mean_saved": 1.969,
+    "wins": 222,
+    "ties": 22,
+    "losses": 15
+  },
+  "paired_fonte_uniform_vs_standard_monotone": {
+    "n": 259,
+    "mean_saved": 1.212,
+    "wins": 201,
+    "ties": 41,
+    "losses": 17
+  },
+  "median_candidates_ok": 207.0,
+  "candidate_requests_ok": 82543,
+  "function_errors": {
+    "function not found": 34
+  },
+  "bugs_with_function_errors": 34
+}

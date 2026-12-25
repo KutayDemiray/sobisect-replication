@@ -1,0 +1,37 @@
+INDEX: 126
+BUG: JxPath-10b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Binary operators behaviour involving node-sets is incorrect
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+According to XPath specification:
+"If both objects to be compared are node-sets, then the comparison will be true if and only if there is a node in the first node-set and a node in the second node-set such that the result of performing the comparison on the string-values of the two nodes is true. If one object to be compared is a node-set and the other is a number, then the comparison will be true if and only if there is a node in the node-set such that the result of performing the comparison on the number to be compared and on the result of converting the string-value of that node to a number using the number function is true."
+
+But following example illustrates, that this is not a JXPath behaviour:
+
+
+        JXPathContext pathContext = JXPathContext
+                .newContext(DocumentBuilderFactory.newInstance()
+                        .newDocumentBuilder().parse(
+                                new InputSource(new StringReader(
+                                        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n"
+                                                + "<doc/>"))));
+        Boolean result = (Boolean) pathContext.getValue("2.0 > child1",
+                Boolean.class);
+        assertFalse(result.booleanValue());
+
+"child1" is not found - right operand node set is empty, but result is TRUE, instead of FALSE.
+
+Please, check greaterThan(), lesserThan(), etc methods of org.apache.xpath.objects.XObject for possible solution :)

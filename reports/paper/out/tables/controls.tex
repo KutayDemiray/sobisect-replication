@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Matched controls: total tests when the same shaping is applied to no score ($x=1$), to the votes ($v$) and to the Jev score ($s$). The votes are Fonte on Defects4J (206 bugs) and StackVote on the kernel (259 of 515 bugs). The last column of each block gives the tests saved per bug by Jev over the votes with the same shaping. The control rule is $v\,(1+\mathrm{BM25})/r$.}
+\label{tab:controls}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{Defects4J} & \multicolumn{4}{c}{Linux kernel} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Shaping & $x=1$ & $v$ & $s$ & Saved, $s$ vs $v$ [95\% CI] & $x=1$ & $v$ & $s$ & Saved, $s$ vs $v$ [95\% CI] \\
+\midrule
+$x$ & 1083 & 825 & 866 & $-0.20$ [$-0.39$, $-0.01$] & 1909 & 1399 & 1694 & $-1.14$ [$-1.33$, $-0.95$] \\
+$x^2$ & -- & 805 & 759 & $+0.22$ [$-0.04$, $+0.48$] & -- & 1293 & 1529 & $-0.91$ [$-1.22$, $-0.60$] \\
+$x^3$ & -- & 827 & 715 & $+0.54$ [$+0.26$, $+0.84$] & -- & 1288 & 1431 & $-0.55$ [$-0.93$, $-0.17$] \\
+$x/r$ & 1091 & 845 & 865 & $-0.10$ [$-0.28$, $+0.08$] & 1588 & 1320 & 1385 & $-0.25$ [$-0.42$, $-0.07$] \\
+$x^3/r$ & -- & 830 & 702 & $+0.62$ [$+0.33$, $+0.92$] & -- & 1258 & 1144 & $+0.44$ [$+0.09$, $+0.80$] \\
+$x^{\ln N}/r$ & -- & 861 & 676 & $+0.90$ [$+0.56$, $+1.24$] & -- & 1336 & 1077 & $+1.00$ [$+0.56$, $+1.45$] \\
+$N^{x/\mathrm{RMS}(x)}/r$ & -- & 866 & 677 & $+0.92$ [$+0.56$, $+1.29$] & -- & 1353 & 1074 & $+1.08$ [$+0.61$, $+1.55$] \\
+$x\,(1+\mathrm{BM25})$ & 955 & 772 & 765 & $+0.03$ [$-0.15$, $+0.21$] & 1612 & 1248 & 1398 & $-0.58$ [$-0.76$, $-0.39$] \\
+$x\,(1+\mathrm{BM25})/r$ & 965 & 771 & 763 & $+0.04$ [$-0.14$, $+0.22$] & 1317 & 1140 & 1146 & $-0.02$ [$-0.20$, $+0.16$] \\
+$x^3(1+\mathrm{BM25})/r$ & -- & 804 & 636 & $+0.82$ [$+0.55$, $+1.10$] & -- & 1173 & 1000 & $+0.67$ [$+0.35$, $+1.00$] \\
+\bottomrule
+\end{tabular}
+\end{table*}

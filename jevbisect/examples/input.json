@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "order": "newest_first",
+  "source": {"kind": "synthetic_example"},
+  "issue": {
+    "title": "Trailing quote disappears from an argument",
+    "description": "An argument without an opening quote loses its final double quote. Input foo\" becomes foo, but should remain foo\". Quoted pairs should still have their outer quotes removed."
+  },
+  "commits": [
+    {
+      "sha": "demo-newest",
+      "message": "Update help text",
+      "diff": "--- a/help.txt\n+++ b/help.txt\n-Usage: app [args]\n+Usage: app [options] [args]"
+    },
+    {
+      "sha": "demo-inducing",
+      "message": "Handle leading and trailing quotes separately",
+      "diff": "--- a/Arguments.java\n+++ b/Arguments.java\n-if (s.startsWith(QUOTE) && s.endsWith(QUOTE)) {\n-    return s.substring(1, s.length() - 1);\n-}\n+if (s.startsWith(QUOTE)) s = s.substring(1);\n+if (s.endsWith(QUOTE)) s = s.substring(0, s.length() - 1);\n return s;"
+    },
+    {
+      "sha": "demo-oldest",
+      "message": "Change the default output directory",
+      "diff": "--- a/Options.java\n+++ b/Options.java\n-String output = \"out\";\n+String output = \"build\";"
+    }
+  ]
+}

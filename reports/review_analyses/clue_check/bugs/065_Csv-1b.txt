@@ -1,0 +1,25 @@
+INDEX: 65
+BUG: Csv-1b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+ExtendedBufferReader does not handle EOL consistently
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+ExtendedBufferReader checks for '\n' (LF) in the read() methods, incrementing linecount when found.
+
+However, the readLine() method calls BufferedReader.readLine() which treats CR, LF and CRLF equally (and drops them).
+
+If the code is to be flexible in what it accepts, the class should also allow for CR alone as a line terminator.
+
+It should work if the code increments the line counter for CR, and for LF if the previous character was not CR.

@@ -1,0 +1,63 @@
+INDEX: 193
+BUG: Math-92b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+MathUtils.binomialCoefficient(n,k) fails for large results
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Probably due to rounding errors, MathUtils.binomialCoefficient(n,k) fails for results near Long.MAX_VALUE.
+
+The existence of failures can be demonstrated by testing the recursive property:
+
+{noformat}
+         assertEquals(MathUtils.binomialCoefficient(65,32) + MathUtils.binomialCoefficient(65,33),
+                 MathUtils.binomialCoefficient(66,33));
+{noformat}
+
+Or by directly using the (externally calculated and hopefully correct) expected value:
+
+{noformat}
+         assertEquals(7219428434016265740L, MathUtils.binomialCoefficient(66,33));
+{noformat}
+
+I suggest a nonrecursive test implementation along the lines of
+
+{code:title=MathUtilsTest.java|borderStyle=solid}
+    /**
+     * Exact implementation using BigInteger and the explicit formula
+     * (n, k) == ((k-1)*...*n) / (1*...*(n-k))
+     */
+	public static long binomialCoefficient(int n, int k) {
+		if (k == 0 || k == n)
+			return 1;
+		BigInteger result = BigInteger.ONE;
+		for (int i = k + 1; i <= n; i++) {
+			result = result.multiply(BigInteger.valueOf(i));
+		}
+		for (int i = 1; i <= n - k; i++) {
+			result = result.divide(BigInteger.valueOf(i));
+		}
+		if (result.compareTo(BigInteger.valueOf(Long.MAX_VALUE)) > 0) {
+			throw new ArithmeticException(
+                                "Binomial coefficient overflow: " + n + ", " + k);
+		}
+		return result.longValue();
+	}
+{code} 
+
+Which would allow you to test the expected values directly:
+
+{noformat}
+         assertEquals(binomialCoefficient(66,33), MathUtils.binomialCoefficient(66,33));
+{noformat}

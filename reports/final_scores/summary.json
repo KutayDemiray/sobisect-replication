@@ -1,0 +1,4973 @@
+{
+  "d4j": {
+    "all": {
+      "bugs": 206,
+      "bic_in_set": 206,
+      "monotone": 206,
+      "median_N": 58.5,
+      "methods": {
+        "standard": {
+          "mean_tests": 5.257281553398058,
+          "median_tests": 6.0,
+          "total_tests": 1083,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 9.753931992844185,
+          "found": 206
+        },
+        "recency": {
+          "mean_tests": 5.296116504854369,
+          "median_tests": 5.0,
+          "total_tests": 1091,
+          "mrr": 0.2821022467408025,
+          "top1": 33,
+          "bic_mass_pct": 10.765642679474718,
+          "found": 206
+        },
+        "fonte": {
+          "mean_tests": 4.004854368932039,
+          "median_tests": 4.0,
+          "total_tests": 825,
+          "mrr": 0.4814181708497097,
+          "top1": 66,
+          "bic_mass_pct": 19.022429925628177,
+          "found": 206
+        },
+        "jev": {
+          "mean_tests": 4.203883495145631,
+          "median_tests": 4.0,
+          "total_tests": 866,
+          "mrr": 0.5467201442549738,
+          "top1": 76,
+          "bic_mass_pct": 18.447571321180206,
+          "found": 206
+        },
+        "jev_cubic": {
+          "mean_tests": 3.407766990291262,
+          "median_tests": 2.5,
+          "total_tests": 702,
+          "mrr": 0.5704537935086791,
+          "top1": 80,
+          "bic_mass_pct": 33.916511951173824,
+          "found": 206
+        },
+        "jev_ln": {
+          "mean_tests": 3.2815533980582523,
+          "median_tests": 2.0,
+          "total_tests": 676,
+          "mrr": 0.5811753242556995,
+          "top1": 80,
+          "bic_mass_pct": 33.70122160778889,
+          "found": 206
+        },
+        "jev_rms": {
+          "mean_tests": 3.2864077669902914,
+          "median_tests": 2.0,
+          "total_tests": 677,
+          "mrr": 0.576267169819097,
+          "top1": 83,
+          "bic_mass_pct": 35.18771285648017,
+          "found": 206
+        },
+        "jev_bm25": {
+          "mean_tests": 3.087378640776699,
+          "median_tests": 2.0,
+          "total_tests": 636,
+          "mrr": 0.6269696292513425,
+          "top1": 98,
+          "bic_mass_pct": 38.07031155721757,
+          "found": 206
+        },
+        "jev_x_fonte": {
+          "mean_tests": 3.2864077669902914,
+          "median_tests": 3.0,
+          "total_tests": 677,
+          "mrr": 0.5817126795875311,
+          "top1": 83,
+          "bic_mass_pct": 29.161518663313768,
+          "found": 206
+        },
+        "clef": {
+          "mean_tests": 4.810679611650485,
+          "median_tests": 5.0,
+          "total_tests": 991,
+          "mrr": 0.4777459421697383,
+          "top1": 67,
+          "bic_mass_pct": 13.18746201353578,
+          "found": 206
+        },
+        "clef_cubic": {
+          "mean_tests": 4.257281553398058,
+          "median_tests": 4.0,
+          "total_tests": 877,
+          "mrr": 0.46060656371923037,
+          "top1": 65,
+          "bic_mass_pct": 22.997143145774803,
+          "found": 206
+        },
+        "clef_ln": {
+          "mean_tests": 4.033980582524272,
+          "median_tests": 3.0,
+          "total_tests": 831,
+          "mrr": 0.4600281133225795,
+          "top1": 62,
+          "bic_mass_pct": 23.16018631915061,
+          "found": 206
+        },
+        "clef_rms": {
+          "mean_tests": 3.966019417475728,
+          "median_tests": 3.0,
+          "total_tests": 817,
+          "mrr": 0.4731774135487735,
+          "top1": 66,
+          "bic_mass_pct": 26.471065584384657,
+          "found": 206
+        },
+        "clef_bm25": {
+          "mean_tests": 3.7572815533980584,
+          "median_tests": 3.0,
+          "total_tests": 774,
+          "mrr": 0.5092495827366034,
+          "top1": 73,
+          "bic_mass_pct": 27.370553192617265,
+          "found": 206
+        },
+        "clef_x_fonte": {
+          "mean_tests": 3.679611650485437,
+          "median_tests": 3.0,
+          "total_tests": 758,
+          "mrr": 0.5283185226853393,
+          "top1": 74,
+          "bic_mass_pct": 23.429624403811843,
+          "found": 206
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 206,
+          "mean_saved": -1.252,
+          "ci95": [
+            -1.466,
+            -1.039
+          ],
+          "wins": 17,
+          "ties": 56,
+          "losses": 133,
+          "sign_test_p": 1.73e-23
+        },
+        "standard vs jev": {
+          "n": 206,
+          "mean_saved": -1.053,
+          "ci95": [
+            -1.18,
+            -0.922
+          ],
+          "wins": 6,
+          "ties": 52,
+          "losses": 148,
+          "sign_test_p": 1.53e-36
+        },
+        "recency vs fonte": {
+          "n": 206,
+          "mean_saved": -1.291,
+          "ci95": [
+            -1.597,
+            -0.985
+          ],
+          "wins": 38,
+          "ties": 40,
+          "losses": 128,
+          "sign_test_p": 1.35e-12
+        },
+        "recency vs jev": {
+          "n": 206,
+          "mean_saved": -1.092,
+          "ci95": [
+            -1.35,
+            -0.82
+          ],
+          "wins": 44,
+          "ties": 35,
+          "losses": 127,
+          "sign_test_p": 1.57e-10
+        },
+        "recency vs standard": {
+          "n": 206,
+          "mean_saved": -0.039,
+          "ci95": [
+            -0.277,
+            0.214
+          ],
+          "wins": 61,
+          "ties": 45,
+          "losses": 100,
+          "sign_test_p": 0.00263
+        },
+        "fonte vs jev": {
+          "n": 206,
+          "mean_saved": 0.199,
+          "ci95": [
+            0.01,
+            0.393
+          ],
+          "wins": 66,
+          "ties": 84,
+          "losses": 56,
+          "sign_test_p": 0.415
+        },
+        "fonte vs standard": {
+          "n": 206,
+          "mean_saved": 1.252,
+          "ci95": [
+            1.039,
+            1.466
+          ],
+          "wins": 133,
+          "ties": 56,
+          "losses": 17,
+          "sign_test_p": 1.73e-23
+        },
+        "jev vs fonte": {
+          "n": 206,
+          "mean_saved": -0.199,
+          "ci95": [
+            -0.393,
+            -0.01
+          ],
+          "wins": 56,
+          "ties": 84,
+          "losses": 66,
+          "sign_test_p": 0.415
+        },
+        "jev vs standard": {
+          "n": 206,
+          "mean_saved": 1.053,
+          "ci95": [
+            0.922,
+            1.18
+          ],
+          "wins": 148,
+          "ties": 52,
+          "losses": 6,
+          "sign_test_p": 1.53e-36
+        },
+        "jev_cubic vs fonte": {
+          "n": 206,
+          "mean_saved": 0.597,
+          "ci95": [
+            0.32,
+            0.869
+          ],
+          "wins": 100,
+          "ties": 59,
+          "losses": 47,
+          "sign_test_p": 1.47e-05
+        },
+        "jev_cubic vs jev": {
+          "n": 206,
+          "mean_saved": 0.796,
+          "ci95": [
+            0.573,
+            1.024
+          ],
+          "wins": 99,
+          "ties": 76,
+          "losses": 31,
+          "sign_test_p": 1.78e-09
+        },
+        "jev_cubic vs standard": {
+          "n": 206,
+          "mean_saved": 1.85,
+          "ci95": [
+            1.553,
+            2.146
+          ],
+          "wins": 147,
+          "ties": 39,
+          "losses": 20,
+          "sign_test_p": 4.42e-25
+        },
+        "jev_ln vs fonte": {
+          "n": 206,
+          "mean_saved": 0.723,
+          "ci95": [
+            0.437,
+            1.005
+          ],
+          "wins": 101,
+          "ties": 61,
+          "losses": 44,
+          "sign_test_p": 2.49e-06
+        },
+        "jev_ln vs jev": {
+          "n": 206,
+          "mean_saved": 0.922,
+          "ci95": [
+            0.67,
+            1.18
+          ],
+          "wins": 105,
+          "ties": 65,
+          "losses": 36,
+          "sign_test_p": 5.08e-09
+        },
+        "jev_ln vs standard": {
+          "n": 206,
+          "mean_saved": 1.976,
+          "ci95": [
+            1.655,
+            2.306
+          ],
+          "wins": 144,
+          "ties": 41,
+          "losses": 21,
+          "sign_test_p": 9.55e-24
+        },
+        "jev_rms vs fonte": {
+          "n": 206,
+          "mean_saved": 0.718,
+          "ci95": [
+            0.413,
+            1.015
+          ],
+          "wins": 108,
+          "ties": 52,
+          "losses": 46,
+          "sign_test_p": 6.33e-07
+        },
+        "jev_rms vs jev": {
+          "n": 206,
+          "mean_saved": 0.917,
+          "ci95": [
+            0.65,
+            1.189
+          ],
+          "wins": 109,
+          "ties": 62,
+          "losses": 35,
+          "sign_test_p": 4.86e-10
+        },
+        "jev_rms vs standard": {
+          "n": 206,
+          "mean_saved": 1.971,
+          "ci95": [
+            1.631,
+            2.311
+          ],
+          "wins": 141,
+          "ties": 43,
+          "losses": 22,
+          "sign_test_p": 1.9e-22
+        },
+        "jev_bm25 vs fonte": {
+          "n": 206,
+          "mean_saved": 0.917,
+          "ci95": [
+            0.66,
+            1.175
+          ],
+          "wins": 112,
+          "ties": 59,
+          "losses": 35,
+          "sign_test_p": 1.37e-10
+        },
+        "jev_bm25 vs jev": {
+          "n": 206,
+          "mean_saved": 1.117,
+          "ci95": [
+            0.893,
+            1.345
+          ],
+          "wins": 109,
+          "ties": 79,
+          "losses": 18,
+          "sign_test_p": 4.57e-17
+        },
+        "jev_bm25 vs standard": {
+          "n": 206,
+          "mean_saved": 2.17,
+          "ci95": [
+            1.874,
+            2.466
+          ],
+          "wins": 159,
+          "ties": 33,
+          "losses": 14,
+          "sign_test_p": 2.63e-32
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 206,
+          "mean_saved": 0.718,
+          "ci95": [
+            0.597,
+            0.84
+          ],
+          "wins": 112,
+          "ties": 85,
+          "losses": 9,
+          "sign_test_p": 9.23e-24
+        },
+        "jev_x_fonte vs jev": {
+          "n": 206,
+          "mean_saved": 0.917,
+          "ci95": [
+            0.718,
+            1.117
+          ],
+          "wins": 109,
+          "ties": 79,
+          "losses": 18,
+          "sign_test_p": 4.57e-17
+        },
+        "jev_x_fonte vs standard": {
+          "n": 206,
+          "mean_saved": 1.971,
+          "ci95": [
+            1.714,
+            2.228
+          ],
+          "wins": 159,
+          "ties": 34,
+          "losses": 13,
+          "sign_test_p": 4.23e-33
+        },
+        "clef vs fonte": {
+          "n": 206,
+          "mean_saved": -0.806,
+          "ci95": [
+            -1.01,
+            -0.602
+          ],
+          "wins": 28,
+          "ties": 72,
+          "losses": 106,
+          "sign_test_p": 7.06e-12
+        },
+        "clef vs jev": {
+          "n": 206,
+          "mean_saved": -0.607,
+          "ci95": [
+            -0.718,
+            -0.495
+          ],
+          "wins": 12,
+          "ties": 84,
+          "losses": 110,
+          "sign_test_p": 5.47e-21
+        },
+        "clef vs standard": {
+          "n": 206,
+          "mean_saved": 0.447,
+          "ci95": [
+            0.345,
+            0.544
+          ],
+          "wins": 93,
+          "ties": 98,
+          "losses": 15,
+          "sign_test_p": 6.4e-15
+        },
+        "clef_cubic vs fonte": {
+          "n": 206,
+          "mean_saved": -0.252,
+          "ci95": [
+            -0.549,
+            0.029
+          ],
+          "wins": 71,
+          "ties": 49,
+          "losses": 86,
+          "sign_test_p": 0.264
+        },
+        "clef_cubic vs jev": {
+          "n": 206,
+          "mean_saved": -0.053,
+          "ci95": [
+            -0.316,
+            0.204
+          ],
+          "wins": 69,
+          "ties": 48,
+          "losses": 89,
+          "sign_test_p": 0.13
+        },
+        "clef_cubic vs standard": {
+          "n": 206,
+          "mean_saved": 1.0,
+          "ci95": [
+            0.723,
+            1.277
+          ],
+          "wins": 108,
+          "ties": 58,
+          "losses": 40,
+          "sign_test_p": 2.07e-08
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 206,
+          "mean_saved": -0.85,
+          "ci95": [
+            -1.073,
+            -0.617
+          ],
+          "wins": 24,
+          "ties": 74,
+          "losses": 108,
+          "sign_test_p": 6.38e-14
+        },
+        "clef_ln vs fonte": {
+          "n": 206,
+          "mean_saved": -0.029,
+          "ci95": [
+            -0.33,
+            0.262
+          ],
+          "wins": 77,
+          "ties": 48,
+          "losses": 81,
+          "sign_test_p": 0.811
+        },
+        "clef_ln vs jev": {
+          "n": 206,
+          "mean_saved": 0.17,
+          "ci95": [
+            -0.102,
+            0.432
+          ],
+          "wins": 79,
+          "ties": 49,
+          "losses": 78,
+          "sign_test_p": 1.0
+        },
+        "clef_ln vs standard": {
+          "n": 206,
+          "mean_saved": 1.223,
+          "ci95": [
+            0.922,
+            1.524
+          ],
+          "wins": 118,
+          "ties": 48,
+          "losses": 40,
+          "sign_test_p": 3.97e-10
+        },
+        "clef_ln vs jev_ln": {
+          "n": 206,
+          "mean_saved": -0.752,
+          "ci95": [
+            -1.005,
+            -0.5
+          ],
+          "wins": 32,
+          "ties": 75,
+          "losses": 99,
+          "sign_test_p": 3.7e-09
+        },
+        "clef_rms vs fonte": {
+          "n": 206,
+          "mean_saved": 0.039,
+          "ci95": [
+            -0.277,
+            0.354
+          ],
+          "wins": 79,
+          "ties": 45,
+          "losses": 82,
+          "sign_test_p": 0.875
+        },
+        "clef_rms vs jev": {
+          "n": 206,
+          "mean_saved": 0.238,
+          "ci95": [
+            -0.049,
+            0.519
+          ],
+          "wins": 84,
+          "ties": 47,
+          "losses": 75,
+          "sign_test_p": 0.526
+        },
+        "clef_rms vs standard": {
+          "n": 206,
+          "mean_saved": 1.291,
+          "ci95": [
+            0.971,
+            1.617
+          ],
+          "wins": 115,
+          "ties": 49,
+          "losses": 42,
+          "sign_test_p": 4.85e-09
+        },
+        "clef_rms vs jev_rms": {
+          "n": 206,
+          "mean_saved": -0.68,
+          "ci95": [
+            -0.981,
+            -0.388
+          ],
+          "wins": 42,
+          "ties": 74,
+          "losses": 90,
+          "sign_test_p": 3.57e-05
+        },
+        "clef_bm25 vs fonte": {
+          "n": 206,
+          "mean_saved": 0.248,
+          "ci95": [
+            -0.019,
+            0.51
+          ],
+          "wins": 79,
+          "ties": 62,
+          "losses": 65,
+          "sign_test_p": 0.279
+        },
+        "clef_bm25 vs jev": {
+          "n": 206,
+          "mean_saved": 0.447,
+          "ci95": [
+            0.209,
+            0.684
+          ],
+          "wins": 83,
+          "ties": 63,
+          "losses": 60,
+          "sign_test_p": 0.0654
+        },
+        "clef_bm25 vs standard": {
+          "n": 206,
+          "mean_saved": 1.5,
+          "ci95": [
+            1.233,
+            1.772
+          ],
+          "wins": 136,
+          "ties": 49,
+          "losses": 21,
+          "sign_test_p": 8.1e-22
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 206,
+          "mean_saved": -0.67,
+          "ci95": [
+            -0.854,
+            -0.485
+          ],
+          "wins": 25,
+          "ties": 86,
+          "losses": 95,
+          "sign_test_p": 8.44e-11
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 206,
+          "mean_saved": 0.325,
+          "ci95": [
+            0.233,
+            0.417
+          ],
+          "wins": 74,
+          "ties": 117,
+          "losses": 15,
+          "sign_test_p": 1.53e-10
+        },
+        "clef_x_fonte vs jev": {
+          "n": 206,
+          "mean_saved": 0.524,
+          "ci95": [
+            0.325,
+            0.733
+          ],
+          "wins": 86,
+          "ties": 83,
+          "losses": 37,
+          "sign_test_p": 1.17e-05
+        },
+        "clef_x_fonte vs standard": {
+          "n": 206,
+          "mean_saved": 1.578,
+          "ci95": [
+            1.345,
+            1.816
+          ],
+          "wins": 151,
+          "ties": 36,
+          "losses": 19,
+          "sign_test_p": 1.05e-26
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 206,
+          "mean_saved": -0.393,
+          "ci95": [
+            -0.495,
+            -0.291
+          ],
+          "wins": 10,
+          "ties": 122,
+          "losses": 74,
+          "sign_test_p": 3.29e-13
+        }
+      }
+    },
+    "new76": {
+      "bugs": 76,
+      "bic_in_set": 76,
+      "monotone": 76,
+      "median_N": 113.5,
+      "methods": {
+        "standard": {
+          "mean_tests": 6.578947368421052,
+          "median_tests": 7.0,
+          "total_tests": 500,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 1.6615007793108136,
+          "found": 76
+        },
+        "recency": {
+          "mean_tests": 6.776315789473684,
+          "median_tests": 7.0,
+          "total_tests": 515,
+          "mrr": 0.11553681473863192,
+          "top1": 3,
+          "bic_mass_pct": 2.627982584304071,
+          "found": 76
+        },
+        "fonte": {
+          "mean_tests": 4.855263157894737,
+          "median_tests": 5.0,
+          "total_tests": 369,
+          "mrr": 0.4022413573956591,
+          "top1": 19,
+          "bic_mass_pct": 9.831908943107308,
+          "found": 76
+        },
+        "jev": {
+          "mean_tests": 5.342105263157895,
+          "median_tests": 5.0,
+          "total_tests": 406,
+          "mrr": 0.4856337914515871,
+          "top1": 24,
+          "bic_mass_pct": 5.990802910951019,
+          "found": 76
+        },
+        "jev_cubic": {
+          "mean_tests": 4.342105263157895,
+          "median_tests": 4.0,
+          "total_tests": 330,
+          "mrr": 0.47101877874489106,
+          "top1": 21,
+          "bic_mass_pct": 21.50659217991225,
+          "found": 76
+        },
+        "jev_ln": {
+          "mean_tests": 4.157894736842105,
+          "median_tests": 4.0,
+          "total_tests": 316,
+          "mrr": 0.5186531664802421,
+          "top1": 26,
+          "bic_mass_pct": 26.269809395301145,
+          "found": 76
+        },
+        "jev_rms": {
+          "mean_tests": 4.105263157894737,
+          "median_tests": 3.0,
+          "total_tests": 312,
+          "mrr": 0.5232385902428005,
+          "top1": 28,
+          "bic_mass_pct": 33.23398971248744,
+          "found": 76
+        },
+        "jev_bm25": {
+          "mean_tests": 3.763157894736842,
+          "median_tests": 3.0,
+          "total_tests": 286,
+          "mrr": 0.5599495898838004,
+          "top1": 31,
+          "bic_mass_pct": 27.898980753428148,
+          "found": 76
+        },
+        "jev_x_fonte": {
+          "mean_tests": 3.9210526315789473,
+          "median_tests": 4.0,
+          "total_tests": 298,
+          "mrr": 0.5339941138168669,
+          "top1": 27,
+          "bic_mass_pct": 20.658298993054434,
+          "found": 76
+        },
+        "clef": {
+          "mean_tests": 5.9605263157894735,
+          "median_tests": 6.0,
+          "total_tests": 453,
+          "mrr": 0.393867227191169,
+          "top1": 18,
+          "bic_mass_pct": 2.944041519377662,
+          "found": 76
+        },
+        "clef_cubic": {
+          "mean_tests": 5.368421052631579,
+          "median_tests": 6.0,
+          "total_tests": 408,
+          "mrr": 0.33949227390072606,
+          "top1": 16,
+          "bic_mass_pct": 10.711047738952747,
+          "found": 76
+        },
+        "clef_ln": {
+          "mean_tests": 4.855263157894737,
+          "median_tests": 5.0,
+          "total_tests": 369,
+          "mrr": 0.3730821916919053,
+          "top1": 17,
+          "bic_mass_pct": 15.689802739152833,
+          "found": 76
+        },
+        "clef_rms": {
+          "mean_tests": 4.75,
+          "median_tests": 4.5,
+          "total_tests": 361,
+          "mrr": 0.4321377205026334,
+          "top1": 24,
+          "bic_mass_pct": 22.491372506605437,
+          "found": 76
+        },
+        "clef_bm25": {
+          "mean_tests": 4.644736842105263,
+          "median_tests": 5.0,
+          "total_tests": 353,
+          "mrr": 0.41429467402701836,
+          "top1": 20,
+          "bic_mass_pct": 16.36791724937895,
+          "found": 76
+        },
+        "clef_x_fonte": {
+          "mean_tests": 4.368421052631579,
+          "median_tests": 4.0,
+          "total_tests": 332,
+          "mrr": 0.47433998908712693,
+          "top1": 24,
+          "bic_mass_pct": 14.758723734117533,
+          "found": 76
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 76,
+          "mean_saved": -1.724,
+          "ci95": [
+            -2.118,
+            -1.342
+          ],
+          "wins": 8,
+          "ties": 13,
+          "losses": 55,
+          "sign_test_p": 9.76e-10
+        },
+        "standard vs jev": {
+          "n": 76,
+          "mean_saved": -1.237,
+          "ci95": [
+            -1.447,
+            -1.026
+          ],
+          "wins": 2,
+          "ties": 14,
+          "losses": 60,
+          "sign_test_p": 8.47e-16
+        },
+        "recency vs fonte": {
+          "n": 76,
+          "mean_saved": -1.921,
+          "ci95": [
+            -2.421,
+            -1.421
+          ],
+          "wins": 9,
+          "ties": 8,
+          "losses": 59,
+          "sign_test_p": 3.91e-10
+        },
+        "recency vs jev": {
+          "n": 76,
+          "mean_saved": -1.434,
+          "ci95": [
+            -1.868,
+            -0.974
+          ],
+          "wins": 13,
+          "ties": 8,
+          "losses": 55,
+          "sign_test_p": 2.75e-07
+        },
+        "recency vs standard": {
+          "n": 76,
+          "mean_saved": -0.197,
+          "ci95": [
+            -0.579,
+            0.197
+          ],
+          "wins": 22,
+          "ties": 14,
+          "losses": 40,
+          "sign_test_p": 0.03
+        },
+        "fonte vs jev": {
+          "n": 76,
+          "mean_saved": 0.487,
+          "ci95": [
+            0.092,
+            0.895
+          ],
+          "wins": 33,
+          "ties": 18,
+          "losses": 25,
+          "sign_test_p": 0.358
+        },
+        "fonte vs standard": {
+          "n": 76,
+          "mean_saved": 1.724,
+          "ci95": [
+            1.342,
+            2.118
+          ],
+          "wins": 55,
+          "ties": 13,
+          "losses": 8,
+          "sign_test_p": 9.76e-10
+        },
+        "jev vs fonte": {
+          "n": 76,
+          "mean_saved": -0.487,
+          "ci95": [
+            -0.895,
+            -0.092
+          ],
+          "wins": 25,
+          "ties": 18,
+          "losses": 33,
+          "sign_test_p": 0.358
+        },
+        "jev vs standard": {
+          "n": 76,
+          "mean_saved": 1.237,
+          "ci95": [
+            1.026,
+            1.447
+          ],
+          "wins": 60,
+          "ties": 14,
+          "losses": 2,
+          "sign_test_p": 8.47e-16
+        },
+        "jev_cubic vs fonte": {
+          "n": 76,
+          "mean_saved": 0.513,
+          "ci95": [
+            0.0,
+            1.013
+          ],
+          "wins": 41,
+          "ties": 13,
+          "losses": 22,
+          "sign_test_p": 0.0226
+        },
+        "jev_cubic vs jev": {
+          "n": 76,
+          "mean_saved": 1.0,
+          "ci95": [
+            0.605,
+            1.382
+          ],
+          "wins": 47,
+          "ties": 14,
+          "losses": 15,
+          "sign_test_p": 5.78e-05
+        },
+        "jev_cubic vs standard": {
+          "n": 76,
+          "mean_saved": 2.237,
+          "ci95": [
+            1.75,
+            2.724
+          ],
+          "wins": 58,
+          "ties": 10,
+          "losses": 8,
+          "sign_test_p": 1.8e-10
+        },
+        "jev_ln vs fonte": {
+          "n": 76,
+          "mean_saved": 0.697,
+          "ci95": [
+            0.145,
+            1.224
+          ],
+          "wins": 43,
+          "ties": 12,
+          "losses": 21,
+          "sign_test_p": 0.00815
+        },
+        "jev_ln vs jev": {
+          "n": 76,
+          "mean_saved": 1.184,
+          "ci95": [
+            0.711,
+            1.632
+          ],
+          "wins": 49,
+          "ties": 11,
+          "losses": 16,
+          "sign_test_p": 5.08e-05
+        },
+        "jev_ln vs standard": {
+          "n": 76,
+          "mean_saved": 2.421,
+          "ci95": [
+            1.842,
+            2.974
+          ],
+          "wins": 57,
+          "ties": 9,
+          "losses": 10,
+          "sign_test_p": 4.04e-09
+        },
+        "jev_rms vs fonte": {
+          "n": 76,
+          "mean_saved": 0.75,
+          "ci95": [
+            0.132,
+            1.342
+          ],
+          "wins": 46,
+          "ties": 10,
+          "losses": 20,
+          "sign_test_p": 0.00186
+        },
+        "jev_rms vs jev": {
+          "n": 76,
+          "mean_saved": 1.237,
+          "ci95": [
+            0.737,
+            1.711
+          ],
+          "wins": 53,
+          "ties": 11,
+          "losses": 12,
+          "sign_test_p": 2.79e-07
+        },
+        "jev_rms vs standard": {
+          "n": 76,
+          "mean_saved": 2.474,
+          "ci95": [
+            1.855,
+            3.066
+          ],
+          "wins": 59,
+          "ties": 7,
+          "losses": 10,
+          "sign_test_p": 1.38e-09
+        },
+        "jev_bm25 vs fonte": {
+          "n": 76,
+          "mean_saved": 1.092,
+          "ci95": [
+            0.618,
+            1.553
+          ],
+          "wins": 50,
+          "ties": 11,
+          "losses": 15,
+          "sign_test_p": 1.57e-05
+        },
+        "jev_bm25 vs jev": {
+          "n": 76,
+          "mean_saved": 1.579,
+          "ci95": [
+            1.197,
+            1.961
+          ],
+          "wins": 51,
+          "ties": 16,
+          "losses": 9,
+          "sign_test_p": 3.09e-08
+        },
+        "jev_bm25 vs standard": {
+          "n": 76,
+          "mean_saved": 2.816,
+          "ci95": [
+            2.342,
+            3.289
+          ],
+          "wins": 63,
+          "ties": 9,
+          "losses": 4,
+          "sign_test_p": 1.11e-14
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 76,
+          "mean_saved": 0.934,
+          "ci95": [
+            0.711,
+            1.158
+          ],
+          "wins": 49,
+          "ties": 24,
+          "losses": 3,
+          "sign_test_p": 1.04e-11
+        },
+        "jev_x_fonte vs jev": {
+          "n": 76,
+          "mean_saved": 1.421,
+          "ci95": [
+            1.026,
+            1.803
+          ],
+          "wins": 53,
+          "ties": 14,
+          "losses": 9,
+          "sign_test_p": 1.05e-08
+        },
+        "jev_x_fonte vs standard": {
+          "n": 76,
+          "mean_saved": 2.658,
+          "ci95": [
+            2.224,
+            3.079
+          ],
+          "wins": 66,
+          "ties": 5,
+          "losses": 5,
+          "sign_test_p": 1.19e-14
+        },
+        "clef vs fonte": {
+          "n": 76,
+          "mean_saved": -1.105,
+          "ci95": [
+            -1.5,
+            -0.711
+          ],
+          "wins": 13,
+          "ties": 18,
+          "losses": 45,
+          "sign_test_p": 3.01e-05
+        },
+        "clef vs jev": {
+          "n": 76,
+          "mean_saved": -0.618,
+          "ci95": [
+            -0.829,
+            -0.434
+          ],
+          "wins": 5,
+          "ties": 30,
+          "losses": 41,
+          "sign_test_p": 4.41e-08
+        },
+        "clef vs standard": {
+          "n": 76,
+          "mean_saved": 0.618,
+          "ci95": [
+            0.447,
+            0.789
+          ],
+          "wins": 40,
+          "ties": 33,
+          "losses": 3,
+          "sign_test_p": 3.02e-09
+        },
+        "clef_cubic vs fonte": {
+          "n": 76,
+          "mean_saved": -0.513,
+          "ci95": [
+            -0.974,
+            -0.066
+          ],
+          "wins": 27,
+          "ties": 12,
+          "losses": 37,
+          "sign_test_p": 0.26
+        },
+        "clef_cubic vs jev": {
+          "n": 76,
+          "mean_saved": -0.026,
+          "ci95": [
+            -0.461,
+            0.447
+          ],
+          "wins": 27,
+          "ties": 13,
+          "losses": 36,
+          "sign_test_p": 0.314
+        },
+        "clef_cubic vs standard": {
+          "n": 76,
+          "mean_saved": 1.211,
+          "ci95": [
+            0.789,
+            1.645
+          ],
+          "wins": 44,
+          "ties": 18,
+          "losses": 14,
+          "sign_test_p": 0.0001
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 76,
+          "mean_saved": -1.026,
+          "ci95": [
+            -1.474,
+            -0.566
+          ],
+          "wins": 14,
+          "ties": 14,
+          "losses": 48,
+          "sign_test_p": 1.74e-05
+        },
+        "clef_ln vs fonte": {
+          "n": 76,
+          "mean_saved": 0.0,
+          "ci95": [
+            -0.513,
+            0.487
+          ],
+          "wins": 33,
+          "ties": 14,
+          "losses": 29,
+          "sign_test_p": 0.704
+        },
+        "clef_ln vs jev": {
+          "n": 76,
+          "mean_saved": 0.487,
+          "ci95": [
+            0.026,
+            0.961
+          ],
+          "wins": 36,
+          "ties": 13,
+          "losses": 27,
+          "sign_test_p": 0.314
+        },
+        "clef_ln vs standard": {
+          "n": 76,
+          "mean_saved": 1.724,
+          "ci95": [
+            1.25,
+            2.211
+          ],
+          "wins": 53,
+          "ties": 10,
+          "losses": 13,
+          "sign_test_p": 7.24e-07
+        },
+        "clef_ln vs jev_ln": {
+          "n": 76,
+          "mean_saved": -0.697,
+          "ci95": [
+            -1.197,
+            -0.197
+          ],
+          "wins": 19,
+          "ties": 18,
+          "losses": 39,
+          "sign_test_p": 0.0119
+        },
+        "clef_rms vs fonte": {
+          "n": 76,
+          "mean_saved": 0.105,
+          "ci95": [
+            -0.487,
+            0.684
+          ],
+          "wins": 33,
+          "ties": 14,
+          "losses": 29,
+          "sign_test_p": 0.704
+        },
+        "clef_rms vs jev": {
+          "n": 76,
+          "mean_saved": 0.592,
+          "ci95": [
+            0.053,
+            1.132
+          ],
+          "wins": 40,
+          "ties": 11,
+          "losses": 25,
+          "sign_test_p": 0.0817
+        },
+        "clef_rms vs standard": {
+          "n": 76,
+          "mean_saved": 1.829,
+          "ci95": [
+            1.276,
+            2.395
+          ],
+          "wins": 52,
+          "ties": 10,
+          "losses": 14,
+          "sign_test_p": 2.82e-06
+        },
+        "clef_rms vs jev_rms": {
+          "n": 76,
+          "mean_saved": -0.645,
+          "ci95": [
+            -1.25,
+            -0.039
+          ],
+          "wins": 21,
+          "ties": 18,
+          "losses": 37,
+          "sign_test_p": 0.0479
+        },
+        "clef_bm25 vs fonte": {
+          "n": 76,
+          "mean_saved": 0.211,
+          "ci95": [
+            -0.224,
+            0.632
+          ],
+          "wins": 34,
+          "ties": 14,
+          "losses": 28,
+          "sign_test_p": 0.526
+        },
+        "clef_bm25 vs jev": {
+          "n": 76,
+          "mean_saved": 0.697,
+          "ci95": [
+            0.276,
+            1.118
+          ],
+          "wins": 37,
+          "ties": 16,
+          "losses": 23,
+          "sign_test_p": 0.0925
+        },
+        "clef_bm25 vs standard": {
+          "n": 76,
+          "mean_saved": 1.934,
+          "ci95": [
+            1.5,
+            2.355
+          ],
+          "wins": 59,
+          "ties": 10,
+          "losses": 7,
+          "sign_test_p": 2.38e-11
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 76,
+          "mean_saved": -0.882,
+          "ci95": [
+            -1.224,
+            -0.539
+          ],
+          "wins": 14,
+          "ties": 18,
+          "losses": 44,
+          "sign_test_p": 0.0001
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 76,
+          "mean_saved": 0.487,
+          "ci95": [
+            0.316,
+            0.671
+          ],
+          "wins": 35,
+          "ties": 35,
+          "losses": 6,
+          "sign_test_p": 4.87e-06
+        },
+        "clef_x_fonte vs jev": {
+          "n": 76,
+          "mean_saved": 0.974,
+          "ci95": [
+            0.566,
+            1.382
+          ],
+          "wins": 44,
+          "ties": 16,
+          "losses": 16,
+          "sign_test_p": 0.000394
+        },
+        "clef_x_fonte vs standard": {
+          "n": 76,
+          "mean_saved": 2.211,
+          "ci95": [
+            1.789,
+            2.632
+          ],
+          "wins": 63,
+          "ties": 6,
+          "losses": 7,
+          "sign_test_p": 2.28e-12
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 76,
+          "mean_saved": -0.447,
+          "ci95": [
+            -0.632,
+            -0.263
+          ],
+          "wins": 4,
+          "ties": 43,
+          "losses": 29,
+          "sign_test_p": 1.09e-05
+        }
+      }
+    },
+    "original130": {
+      "bugs": 130,
+      "bic_in_set": 130,
+      "monotone": 130,
+      "median_N": 9.5,
+      "methods": {
+        "standard": {
+          "mean_tests": 4.484615384615385,
+          "median_tests": 3.0,
+          "total_tests": 583,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 14.48489177921754,
+          "found": 130
+        },
+        "recency": {
+          "mean_tests": 4.430769230769231,
+          "median_tests": 4.0,
+          "total_tests": 576,
+          "mrr": 0.37947896083437915,
+          "top1": 30,
+          "bic_mass_pct": 15.523043965882177,
+          "found": 130
+        },
+        "fonte": {
+          "mean_tests": 3.5076923076923077,
+          "median_tests": 3.0,
+          "total_tests": 456,
+          "mrr": 0.5277061540997701,
+          "top1": 47,
+          "bic_mass_pct": 24.395349884640385,
+          "found": 130
+        },
+        "jev": {
+          "mean_tests": 3.5384615384615383,
+          "median_tests": 3.0,
+          "total_tests": 460,
+          "mrr": 0.5824321658938768,
+          "top1": 52,
+          "bic_mass_pct": 25.729989776391122,
+          "found": 130
+        },
+        "jev_cubic": {
+          "mean_tests": 2.8615384615384616,
+          "median_tests": 2.0,
+          "total_tests": 372,
+          "mrr": 0.6285850329090475,
+          "top1": 59,
+          "bic_mass_pct": 41.17154197129597,
+          "found": 130
+        },
+        "jev_ln": {
+          "mean_tests": 2.769230769230769,
+          "median_tests": 2.0,
+          "total_tests": 360,
+          "mrr": 0.6177267395705822,
+          "top1": 54,
+          "bic_mass_pct": 38.045739516627876,
+          "found": 130
+        },
+        "jev_rms": {
+          "mean_tests": 2.8076923076923075,
+          "median_tests": 2.0,
+          "total_tests": 365,
+          "mrr": 0.6072684932637011,
+          "top1": 55,
+          "bic_mass_pct": 36.32988946373746,
+          "found": 130
+        },
+        "jev_bm25": {
+          "mean_tests": 2.6923076923076925,
+          "median_tests": 2.0,
+          "total_tests": 350,
+          "mrr": 0.6661505753431363,
+          "top1": 67,
+          "bic_mass_pct": 44.016628027125236,
+          "found": 130
+        },
+        "jev_x_fonte": {
+          "mean_tests": 2.9153846153846152,
+          "median_tests": 2.0,
+          "total_tests": 379,
+          "mrr": 0.6096096872688425,
+          "top1": 56,
+          "bic_mass_pct": 34.132631701311524,
+          "found": 130
+        },
+        "clef": {
+          "mean_tests": 4.138461538461539,
+          "median_tests": 3.0,
+          "total_tests": 538,
+          "mrr": 0.5267827293879788,
+          "top1": 49,
+          "bic_mass_pct": 19.17592322550514,
+          "found": 130
+        },
+        "clef_cubic": {
+          "mean_tests": 3.6076923076923078,
+          "median_tests": 3.0,
+          "total_tests": 469,
+          "mrr": 0.5314118408438944,
+          "top1": 49,
+          "bic_mass_pct": 30.17978353745539,
+          "found": 130
+        },
+        "clef_ln": {
+          "mean_tests": 3.5538461538461537,
+          "median_tests": 3.0,
+          "total_tests": 462,
+          "mrr": 0.5108580367374351,
+          "top1": 45,
+          "bic_mass_pct": 27.52748748899546,
+          "found": 130
+        },
+        "clef_rms": {
+          "mean_tests": 3.5076923076923077,
+          "median_tests": 3.0,
+          "total_tests": 456,
+          "mrr": 0.4971698494834401,
+          "top1": 42,
+          "bic_mass_pct": 28.79765538370174,
+          "found": 130
+        },
+        "clef_bm25": {
+          "mean_tests": 3.2384615384615385,
+          "median_tests": 2.5,
+          "total_tests": 421,
+          "mrr": 0.5647616832129762,
+          "top1": 53,
+          "bic_mass_pct": 33.80286343635658,
+          "found": 130
+        },
+        "clef_x_fonte": {
+          "mean_tests": 3.276923076923077,
+          "median_tests": 2.0,
+          "total_tests": 426,
+          "mrr": 0.5598752038658328,
+          "top1": 50,
+          "bic_mass_pct": 28.498766333786985,
+          "found": 130
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 130,
+          "mean_saved": -0.977,
+          "ci95": [
+            -1.215,
+            -0.746
+          ],
+          "wins": 9,
+          "ties": 43,
+          "losses": 78,
+          "sign_test_p": 7.47e-15
+        },
+        "standard vs jev": {
+          "n": 130,
+          "mean_saved": -0.946,
+          "ci95": [
+            -1.108,
+            -0.785
+          ],
+          "wins": 4,
+          "ties": 38,
+          "losses": 88,
+          "sign_test_p": 1.18e-21
+        },
+        "recency vs fonte": {
+          "n": 130,
+          "mean_saved": -0.923,
+          "ci95": [
+            -1.292,
+            -0.554
+          ],
+          "wins": 29,
+          "ties": 32,
+          "losses": 69,
+          "sign_test_p": 6.57e-05
+        },
+        "recency vs jev": {
+          "n": 130,
+          "mean_saved": -0.892,
+          "ci95": [
+            -1.2,
+            -0.577
+          ],
+          "wins": 31,
+          "ties": 27,
+          "losses": 72,
+          "sign_test_p": 6.6e-05
+        },
+        "recency vs standard": {
+          "n": 130,
+          "mean_saved": 0.054,
+          "ci95": [
+            -0.246,
+            0.369
+          ],
+          "wins": 39,
+          "ties": 31,
+          "losses": 60,
+          "sign_test_p": 0.0439
+        },
+        "fonte vs jev": {
+          "n": 130,
+          "mean_saved": 0.031,
+          "ci95": [
+            -0.154,
+            0.223
+          ],
+          "wins": 33,
+          "ties": 66,
+          "losses": 31,
+          "sign_test_p": 0.901
+        },
+        "fonte vs standard": {
+          "n": 130,
+          "mean_saved": 0.977,
+          "ci95": [
+            0.746,
+            1.215
+          ],
+          "wins": 78,
+          "ties": 43,
+          "losses": 9,
+          "sign_test_p": 7.47e-15
+        },
+        "jev vs fonte": {
+          "n": 130,
+          "mean_saved": -0.031,
+          "ci95": [
+            -0.223,
+            0.154
+          ],
+          "wins": 31,
+          "ties": 66,
+          "losses": 33,
+          "sign_test_p": 0.901
+        },
+        "jev vs standard": {
+          "n": 130,
+          "mean_saved": 0.946,
+          "ci95": [
+            0.785,
+            1.108
+          ],
+          "wins": 88,
+          "ties": 38,
+          "losses": 4,
+          "sign_test_p": 1.18e-21
+        },
+        "jev_cubic vs fonte": {
+          "n": 130,
+          "mean_saved": 0.646,
+          "ci95": [
+            0.338,
+            0.954
+          ],
+          "wins": 59,
+          "ties": 46,
+          "losses": 25,
+          "sign_test_p": 0.000266
+        },
+        "jev_cubic vs jev": {
+          "n": 130,
+          "mean_saved": 0.677,
+          "ci95": [
+            0.415,
+            0.938
+          ],
+          "wins": 52,
+          "ties": 62,
+          "losses": 16,
+          "sign_test_p": 1.41e-05
+        },
+        "jev_cubic vs standard": {
+          "n": 130,
+          "mean_saved": 1.623,
+          "ci95": [
+            1.262,
+            1.977
+          ],
+          "wins": 89,
+          "ties": 29,
+          "losses": 12,
+          "sign_test_p": 1.08e-15
+        },
+        "jev_ln vs fonte": {
+          "n": 130,
+          "mean_saved": 0.738,
+          "ci95": [
+            0.423,
+            1.046
+          ],
+          "wins": 58,
+          "ties": 49,
+          "losses": 23,
+          "sign_test_p": 0.000127
+        },
+        "jev_ln vs jev": {
+          "n": 130,
+          "mean_saved": 0.769,
+          "ci95": [
+            0.477,
+            1.062
+          ],
+          "wins": 56,
+          "ties": 54,
+          "losses": 20,
+          "sign_test_p": 4.37e-05
+        },
+        "jev_ln vs standard": {
+          "n": 130,
+          "mean_saved": 1.715,
+          "ci95": [
+            1.323,
+            2.1
+          ],
+          "wins": 87,
+          "ties": 32,
+          "losses": 11,
+          "sign_test_p": 8.07e-16
+        },
+        "jev_rms vs fonte": {
+          "n": 130,
+          "mean_saved": 0.7,
+          "ci95": [
+            0.385,
+            1.008
+          ],
+          "wins": 62,
+          "ties": 42,
+          "losses": 26,
+          "sign_test_p": 0.000157
+        },
+        "jev_rms vs jev": {
+          "n": 130,
+          "mean_saved": 0.731,
+          "ci95": [
+            0.423,
+            1.038
+          ],
+          "wins": 56,
+          "ties": 51,
+          "losses": 23,
+          "sign_test_p": 0.000264
+        },
+        "jev_rms vs standard": {
+          "n": 130,
+          "mean_saved": 1.677,
+          "ci95": [
+            1.277,
+            2.077
+          ],
+          "wins": 82,
+          "ties": 36,
+          "losses": 12,
+          "sign_test_p": 5.62e-14
+        },
+        "jev_bm25 vs fonte": {
+          "n": 130,
+          "mean_saved": 0.815,
+          "ci95": [
+            0.523,
+            1.1
+          ],
+          "wins": 62,
+          "ties": 48,
+          "losses": 20,
+          "sign_test_p": 3.71e-06
+        },
+        "jev_bm25 vs jev": {
+          "n": 130,
+          "mean_saved": 0.846,
+          "ci95": [
+            0.585,
+            1.108
+          ],
+          "wins": 58,
+          "ties": 63,
+          "losses": 9,
+          "sign_test_p": 6.81e-10
+        },
+        "jev_bm25 vs standard": {
+          "n": 130,
+          "mean_saved": 1.792,
+          "ci95": [
+            1.431,
+            2.146
+          ],
+          "wins": 96,
+          "ties": 24,
+          "losses": 10,
+          "sign_test_p": 8.74e-19
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 130,
+          "mean_saved": 0.592,
+          "ci95": [
+            0.454,
+            0.731
+          ],
+          "wins": 63,
+          "ties": 61,
+          "losses": 6,
+          "sign_test_p": 4.47e-13
+        },
+        "jev_x_fonte vs jev": {
+          "n": 130,
+          "mean_saved": 0.623,
+          "ci95": [
+            0.408,
+            0.838
+          ],
+          "wins": 56,
+          "ties": 65,
+          "losses": 9,
+          "sign_test_p": 2.05e-09
+        },
+        "jev_x_fonte vs standard": {
+          "n": 130,
+          "mean_saved": 1.569,
+          "ci95": [
+            1.269,
+            1.877
+          ],
+          "wins": 93,
+          "ties": 29,
+          "losses": 8,
+          "sign_test_p": 1.74e-19
+        },
+        "clef vs fonte": {
+          "n": 130,
+          "mean_saved": -0.631,
+          "ci95": [
+            -0.854,
+            -0.408
+          ],
+          "wins": 15,
+          "ties": 54,
+          "losses": 61,
+          "sign_test_p": 9.84e-08
+        },
+        "clef vs jev": {
+          "n": 130,
+          "mean_saved": -0.6,
+          "ci95": [
+            -0.731,
+            -0.469
+          ],
+          "wins": 7,
+          "ties": 54,
+          "losses": 69,
+          "sign_test_p": 6.42e-14
+        },
+        "clef vs standard": {
+          "n": 130,
+          "mean_saved": 0.346,
+          "ci95": [
+            0.223,
+            0.462
+          ],
+          "wins": 53,
+          "ties": 65,
+          "losses": 12,
+          "sign_test_p": 2.79e-07
+        },
+        "clef_cubic vs fonte": {
+          "n": 130,
+          "mean_saved": -0.1,
+          "ci95": [
+            -0.469,
+            0.262
+          ],
+          "wins": 44,
+          "ties": 37,
+          "losses": 49,
+          "sign_test_p": 0.679
+        },
+        "clef_cubic vs jev": {
+          "n": 130,
+          "mean_saved": -0.069,
+          "ci95": [
+            -0.377,
+            0.238
+          ],
+          "wins": 42,
+          "ties": 35,
+          "losses": 53,
+          "sign_test_p": 0.305
+        },
+        "clef_cubic vs standard": {
+          "n": 130,
+          "mean_saved": 0.877,
+          "ci95": [
+            0.531,
+            1.223
+          ],
+          "wins": 64,
+          "ties": 40,
+          "losses": 26,
+          "sign_test_p": 7.66e-05
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 130,
+          "mean_saved": -0.746,
+          "ci95": [
+            -0.992,
+            -0.515
+          ],
+          "wins": 10,
+          "ties": 60,
+          "losses": 60,
+          "sign_test_p": 8e-10
+        },
+        "clef_ln vs fonte": {
+          "n": 130,
+          "mean_saved": -0.046,
+          "ci95": [
+            -0.415,
+            0.323
+          ],
+          "wins": 44,
+          "ties": 34,
+          "losses": 52,
+          "sign_test_p": 0.475
+        },
+        "clef_ln vs jev": {
+          "n": 130,
+          "mean_saved": -0.015,
+          "ci95": [
+            -0.331,
+            0.3
+          ],
+          "wins": 43,
+          "ties": 36,
+          "losses": 51,
+          "sign_test_p": 0.47
+        },
+        "clef_ln vs standard": {
+          "n": 130,
+          "mean_saved": 0.931,
+          "ci95": [
+            0.562,
+            1.3
+          ],
+          "wins": 65,
+          "ties": 38,
+          "losses": 27,
+          "sign_test_p": 9.26e-05
+        },
+        "clef_ln vs jev_ln": {
+          "n": 130,
+          "mean_saved": -0.785,
+          "ci95": [
+            -1.054,
+            -0.523
+          ],
+          "wins": 13,
+          "ties": 57,
+          "losses": 60,
+          "sign_test_p": 2.31e-08
+        },
+        "clef_rms vs fonte": {
+          "n": 130,
+          "mean_saved": 0.0,
+          "ci95": [
+            -0.369,
+            0.362
+          ],
+          "wins": 46,
+          "ties": 31,
+          "losses": 53,
+          "sign_test_p": 0.547
+        },
+        "clef_rms vs jev": {
+          "n": 130,
+          "mean_saved": 0.031,
+          "ci95": [
+            -0.292,
+            0.346
+          ],
+          "wins": 44,
+          "ties": 36,
+          "losses": 50,
+          "sign_test_p": 0.606
+        },
+        "clef_rms vs standard": {
+          "n": 130,
+          "mean_saved": 0.977,
+          "ci95": [
+            0.592,
+            1.354
+          ],
+          "wins": 63,
+          "ties": 39,
+          "losses": 28,
+          "sign_test_p": 0.000313
+        },
+        "clef_rms vs jev_rms": {
+          "n": 130,
+          "mean_saved": -0.7,
+          "ci95": [
+            -1.023,
+            -0.385
+          ],
+          "wins": 21,
+          "ties": 56,
+          "losses": 53,
+          "sign_test_p": 0.000256
+        },
+        "clef_bm25 vs fonte": {
+          "n": 130,
+          "mean_saved": 0.269,
+          "ci95": [
+            -0.054,
+            0.592
+          ],
+          "wins": 45,
+          "ties": 48,
+          "losses": 37,
+          "sign_test_p": 0.44
+        },
+        "clef_bm25 vs jev": {
+          "n": 130,
+          "mean_saved": 0.3,
+          "ci95": [
+            0.023,
+            0.569
+          ],
+          "wins": 46,
+          "ties": 47,
+          "losses": 37,
+          "sign_test_p": 0.38
+        },
+        "clef_bm25 vs standard": {
+          "n": 130,
+          "mean_saved": 1.246,
+          "ci95": [
+            0.915,
+            1.585
+          ],
+          "wins": 77,
+          "ties": 39,
+          "losses": 14,
+          "sign_test_p": 1.05e-11
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 130,
+          "mean_saved": -0.546,
+          "ci95": [
+            -0.754,
+            -0.338
+          ],
+          "wins": 11,
+          "ties": 68,
+          "losses": 51,
+          "sign_test_p": 2.78e-07
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 130,
+          "mean_saved": 0.231,
+          "ci95": [
+            0.123,
+            0.331
+          ],
+          "wins": 39,
+          "ties": 82,
+          "losses": 9,
+          "sign_test_p": 1.52e-05
+        },
+        "clef_x_fonte vs jev": {
+          "n": 130,
+          "mean_saved": 0.262,
+          "ci95": [
+            0.062,
+            0.469
+          ],
+          "wins": 42,
+          "ties": 67,
+          "losses": 21,
+          "sign_test_p": 0.0111
+        },
+        "clef_x_fonte vs standard": {
+          "n": 130,
+          "mean_saved": 1.208,
+          "ci95": [
+            0.946,
+            1.469
+          ],
+          "wins": 88,
+          "ties": 30,
+          "losses": 12,
+          "sign_test_p": 1.91e-15
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 130,
+          "mean_saved": -0.362,
+          "ci95": [
+            -0.485,
+            -0.246
+          ],
+          "wins": 6,
+          "ties": 79,
+          "losses": 45,
+          "sign_test_p": 1.83e-08
+        }
+      }
+    }
+  },
+  "kbench": {
+    "all": {
+      "bugs": 515,
+      "bic_in_set": 356,
+      "monotone": 259,
+      "median_N": 219,
+      "methods": {
+        "standard": {
+          "mean_tests": 7.370656370656371,
+          "median_tests": 8,
+          "total_tests": 1909,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 0.7423859088532166,
+          "found": 291
+        },
+        "recency": {
+          "mean_tests": 6.1312741312741315,
+          "median_tests": 6,
+          "total_tests": 1588,
+          "mrr": 0.29743366495827595,
+          "top1": 74,
+          "bic_mass_pct": 5.274515738922475,
+          "found": 287
+        },
+        "fonte": {
+          "mean_tests": 5.401544401544402,
+          "median_tests": 5,
+          "total_tests": 1399,
+          "mrr": 0.355716559177805,
+          "top1": 81,
+          "bic_mass_pct": 4.8723134480507015,
+          "found": 315
+        },
+        "jev": {
+          "mean_tests": 6.54054054054054,
+          "median_tests": 7,
+          "total_tests": 1694,
+          "mrr": 0.33128337609224767,
+          "top1": 73,
+          "bic_mass_pct": 1.855780495317457,
+          "found": 313
+        },
+        "jev_cubic": {
+          "mean_tests": 4.416988416988417,
+          "median_tests": 4,
+          "total_tests": 1144,
+          "mrr": 0.47487013535253036,
+          "top1": 125,
+          "bic_mass_pct": 18.311978252607215,
+          "found": 316
+        },
+        "jev_ln": {
+          "mean_tests": 4.158301158301159,
+          "median_tests": 4,
+          "total_tests": 1077,
+          "mrr": 0.5030854089225515,
+          "top1": 125,
+          "bic_mass_pct": 22.87441752927176,
+          "found": 320
+        },
+        "jev_rms": {
+          "mean_tests": 4.146718146718147,
+          "median_tests": 4,
+          "total_tests": 1074,
+          "mrr": 0.46853850985926265,
+          "top1": 107,
+          "bic_mass_pct": 24.972264176493013,
+          "found": 319
+        },
+        "jev_bm25": {
+          "mean_tests": 3.861003861003861,
+          "median_tests": 3,
+          "total_tests": 1000,
+          "mrr": 0.5298760785178315,
+          "top1": 136,
+          "bic_mass_pct": 23.953456437653163,
+          "found": 320
+        },
+        "jev_x_fonte": {
+          "mean_tests": 4.814671814671815,
+          "median_tests": 5,
+          "total_tests": 1247,
+          "mrr": 0.4468601905106336,
+          "top1": 106,
+          "bic_mass_pct": 8.90890443103047,
+          "found": 320
+        },
+        "clef": {
+          "mean_tests": 7.054054054054054,
+          "median_tests": 7,
+          "total_tests": 1827,
+          "mrr": 0.2819956329562068,
+          "top1": 60,
+          "bic_mass_pct": 1.2710890758129967,
+          "found": 302
+        },
+        "clef_cubic": {
+          "mean_tests": 5.196911196911197,
+          "median_tests": 5,
+          "total_tests": 1346,
+          "mrr": 0.36854391613917337,
+          "top1": 88,
+          "bic_mass_pct": 11.969837718528856,
+          "found": 309
+        },
+        "clef_ln": {
+          "mean_tests": 5.073359073359073,
+          "median_tests": 5,
+          "total_tests": 1314,
+          "mrr": 0.3850115280895768,
+          "top1": 95,
+          "bic_mass_pct": 15.016841757891012,
+          "found": 321
+        },
+        "clef_rms": {
+          "mean_tests": 5.142857142857143,
+          "median_tests": 5,
+          "total_tests": 1332,
+          "mrr": 0.36060951952417003,
+          "top1": 86,
+          "bic_mass_pct": 18.123582450508856,
+          "found": 322
+        },
+        "clef_bm25": {
+          "mean_tests": 4.374517374517374,
+          "median_tests": 4,
+          "total_tests": 1133,
+          "mrr": 0.46418320170241784,
+          "top1": 111,
+          "bic_mass_pct": 18.053917291843124,
+          "found": 316
+        },
+        "clef_x_fonte": {
+          "mean_tests": 5.081081081081081,
+          "median_tests": 5,
+          "total_tests": 1316,
+          "mrr": 0.410616644660069,
+          "top1": 94,
+          "bic_mass_pct": 7.517073585734904,
+          "found": 319
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 259,
+          "mean_saved": -1.969,
+          "ci95": [
+            -2.158,
+            -1.776
+          ],
+          "wins": 15,
+          "ties": 22,
+          "losses": 222,
+          "sign_test_p": 1.97e-48
+        },
+        "standard vs jev": {
+          "n": 259,
+          "mean_saved": -0.83,
+          "ci95": [
+            -0.927,
+            -0.734
+          ],
+          "wins": 14,
+          "ties": 63,
+          "losses": 182,
+          "sign_test_p": 1.9e-38
+        },
+        "recency vs fonte": {
+          "n": 259,
+          "mean_saved": -0.73,
+          "ci95": [
+            -1.093,
+            -0.39
+          ],
+          "wins": 102,
+          "ties": 24,
+          "losses": 133,
+          "sign_test_p": 0.0501
+        },
+        "recency vs jev": {
+          "n": 259,
+          "mean_saved": 0.409,
+          "ci95": [
+            0.035,
+            0.78
+          ],
+          "wins": 128,
+          "ties": 15,
+          "losses": 116,
+          "sign_test_p": 0.481
+        },
+        "recency vs standard": {
+          "n": 259,
+          "mean_saved": 1.239,
+          "ci95": [
+            0.903,
+            1.579
+          ],
+          "wins": 142,
+          "ties": 23,
+          "losses": 94,
+          "sign_test_p": 0.00215
+        },
+        "fonte vs jev": {
+          "n": 259,
+          "mean_saved": 1.139,
+          "ci95": [
+            0.946,
+            1.332
+          ],
+          "wins": 178,
+          "ties": 49,
+          "losses": 32,
+          "sign_test_p": 9.53e-26
+        },
+        "fonte vs standard": {
+          "n": 259,
+          "mean_saved": 1.969,
+          "ci95": [
+            1.776,
+            2.158
+          ],
+          "wins": 222,
+          "ties": 22,
+          "losses": 15,
+          "sign_test_p": 1.97e-48
+        },
+        "jev vs fonte": {
+          "n": 259,
+          "mean_saved": -1.139,
+          "ci95": [
+            -1.332,
+            -0.946
+          ],
+          "wins": 32,
+          "ties": 49,
+          "losses": 178,
+          "sign_test_p": 9.53e-26
+        },
+        "jev vs standard": {
+          "n": 259,
+          "mean_saved": 0.83,
+          "ci95": [
+            0.734,
+            0.927
+          ],
+          "wins": 182,
+          "ties": 63,
+          "losses": 14,
+          "sign_test_p": 1.9e-38
+        },
+        "jev_cubic vs fonte": {
+          "n": 259,
+          "mean_saved": 0.985,
+          "ci95": [
+            0.66,
+            1.293
+          ],
+          "wins": 145,
+          "ties": 39,
+          "losses": 75,
+          "sign_test_p": 2.74e-06
+        },
+        "jev_cubic vs jev": {
+          "n": 259,
+          "mean_saved": 2.124,
+          "ci95": [
+            1.799,
+            2.444
+          ],
+          "wins": 179,
+          "ties": 30,
+          "losses": 50,
+          "sign_test_p": 3.18e-18
+        },
+        "jev_cubic vs standard": {
+          "n": 259,
+          "mean_saved": 2.954,
+          "ci95": [
+            2.641,
+            3.263
+          ],
+          "wins": 211,
+          "ties": 29,
+          "losses": 19,
+          "sign_test_p": 3.63e-42
+        },
+        "jev_ln vs fonte": {
+          "n": 259,
+          "mean_saved": 1.243,
+          "ci95": [
+            0.923,
+            1.548
+          ],
+          "wins": 169,
+          "ties": 34,
+          "losses": 56,
+          "sign_test_p": 2.28e-14
+        },
+        "jev_ln vs jev": {
+          "n": 259,
+          "mean_saved": 2.382,
+          "ci95": [
+            2.069,
+            2.683
+          ],
+          "wins": 200,
+          "ties": 19,
+          "losses": 40,
+          "sign_test_p": 8.92e-27
+        },
+        "jev_ln vs standard": {
+          "n": 259,
+          "mean_saved": 3.212,
+          "ci95": [
+            2.892,
+            3.521
+          ],
+          "wins": 218,
+          "ties": 19,
+          "losses": 22,
+          "sign_test_p": 9.6e-42
+        },
+        "jev_rms vs fonte": {
+          "n": 259,
+          "mean_saved": 1.255,
+          "ci95": [
+            0.931,
+            1.571
+          ],
+          "wins": 169,
+          "ties": 34,
+          "losses": 56,
+          "sign_test_p": 2.28e-14
+        },
+        "jev_rms vs jev": {
+          "n": 259,
+          "mean_saved": 2.394,
+          "ci95": [
+            2.093,
+            2.683
+          ],
+          "wins": 205,
+          "ties": 24,
+          "losses": 30,
+          "sign_test_p": 3.13e-33
+        },
+        "jev_rms vs standard": {
+          "n": 259,
+          "mean_saved": 3.224,
+          "ci95": [
+            2.903,
+            3.537
+          ],
+          "wins": 224,
+          "ties": 13,
+          "losses": 22,
+          "sign_test_p": 2.64e-43
+        },
+        "jev_bm25 vs fonte": {
+          "n": 259,
+          "mean_saved": 1.541,
+          "ci95": [
+            1.259,
+            1.811
+          ],
+          "wins": 181,
+          "ties": 35,
+          "losses": 43,
+          "sign_test_p": 2.47e-21
+        },
+        "jev_bm25 vs jev": {
+          "n": 259,
+          "mean_saved": 2.68,
+          "ci95": [
+            2.386,
+            2.965
+          ],
+          "wins": 201,
+          "ties": 34,
+          "losses": 24,
+          "sign_test_p": 5.39e-36
+        },
+        "jev_bm25 vs standard": {
+          "n": 259,
+          "mean_saved": 3.51,
+          "ci95": [
+            3.224,
+            3.792
+          ],
+          "wins": 235,
+          "ties": 11,
+          "losses": 13,
+          "sign_test_p": 7.32e-54
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 259,
+          "mean_saved": 0.587,
+          "ci95": [
+            0.494,
+            0.68
+          ],
+          "wins": 141,
+          "ties": 105,
+          "losses": 13,
+          "sign_test_p": 2.52e-28
+        },
+        "jev_x_fonte vs jev": {
+          "n": 259,
+          "mean_saved": 1.726,
+          "ci95": [
+            1.533,
+            1.911
+          ],
+          "wins": 218,
+          "ties": 22,
+          "losses": 19,
+          "sign_test_p": 5.12e-44
+        },
+        "jev_x_fonte vs standard": {
+          "n": 259,
+          "mean_saved": 2.556,
+          "ci95": [
+            2.347,
+            2.761
+          ],
+          "wins": 237,
+          "ties": 12,
+          "losses": 10,
+          "sign_test_p": 1.79e-57
+        },
+        "clef vs fonte": {
+          "n": 259,
+          "mean_saved": -1.653,
+          "ci95": [
+            -1.857,
+            -1.444
+          ],
+          "wins": 25,
+          "ties": 28,
+          "losses": 206,
+          "sign_test_p": 1.36e-36
+        },
+        "clef vs jev": {
+          "n": 259,
+          "mean_saved": -0.514,
+          "ci95": [
+            -0.61,
+            -0.413
+          ],
+          "wins": 20,
+          "ties": 109,
+          "losses": 130,
+          "sign_test_p": 5.99e-21
+        },
+        "clef vs standard": {
+          "n": 259,
+          "mean_saved": 0.317,
+          "ci95": [
+            0.216,
+            0.417
+          ],
+          "wins": 111,
+          "ties": 109,
+          "losses": 39,
+          "sign_test_p": 3.38e-09
+        },
+        "clef_cubic vs fonte": {
+          "n": 259,
+          "mean_saved": 0.205,
+          "ci95": [
+            -0.127,
+            0.537
+          ],
+          "wins": 125,
+          "ties": 39,
+          "losses": 95,
+          "sign_test_p": 0.0503
+        },
+        "clef_cubic vs jev": {
+          "n": 259,
+          "mean_saved": 1.344,
+          "ci95": [
+            1.004,
+            1.687
+          ],
+          "wins": 147,
+          "ties": 43,
+          "losses": 69,
+          "sign_test_p": 1.19e-07
+        },
+        "clef_cubic vs standard": {
+          "n": 259,
+          "mean_saved": 2.174,
+          "ci95": [
+            1.853,
+            2.494
+          ],
+          "wins": 191,
+          "ties": 24,
+          "losses": 44,
+          "sign_test_p": 5.08e-23
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 259,
+          "mean_saved": -0.78,
+          "ci95": [
+            -0.977,
+            -0.583
+          ],
+          "wins": 45,
+          "ties": 81,
+          "losses": 133,
+          "sign_test_p": 2.73e-11
+        },
+        "clef_ln vs fonte": {
+          "n": 259,
+          "mean_saved": 0.328,
+          "ci95": [
+            -0.023,
+            0.668
+          ],
+          "wins": 138,
+          "ties": 37,
+          "losses": 84,
+          "sign_test_p": 0.000353
+        },
+        "clef_ln vs jev": {
+          "n": 259,
+          "mean_saved": 1.467,
+          "ci95": [
+            1.116,
+            1.815
+          ],
+          "wins": 170,
+          "ties": 25,
+          "losses": 64,
+          "sign_test_p": 2.83e-12
+        },
+        "clef_ln vs standard": {
+          "n": 259,
+          "mean_saved": 2.297,
+          "ci95": [
+            1.958,
+            2.629
+          ],
+          "wins": 195,
+          "ties": 18,
+          "losses": 46,
+          "sign_test_p": 5.07e-23
+        },
+        "clef_ln vs jev_ln": {
+          "n": 259,
+          "mean_saved": -0.915,
+          "ci95": [
+            -1.189,
+            -0.649
+          ],
+          "wins": 58,
+          "ties": 66,
+          "losses": 135,
+          "sign_test_p": 2.97e-08
+        },
+        "clef_rms vs fonte": {
+          "n": 259,
+          "mean_saved": 0.259,
+          "ci95": [
+            -0.116,
+            0.629
+          ],
+          "wins": 135,
+          "ties": 31,
+          "losses": 93,
+          "sign_test_p": 0.00649
+        },
+        "clef_rms vs jev": {
+          "n": 259,
+          "mean_saved": 1.398,
+          "ci95": [
+            1.035,
+            1.761
+          ],
+          "wins": 172,
+          "ties": 17,
+          "losses": 70,
+          "sign_test_p": 4.37e-11
+        },
+        "clef_rms vs standard": {
+          "n": 259,
+          "mean_saved": 2.228,
+          "ci95": [
+            1.861,
+            2.587
+          ],
+          "wins": 187,
+          "ties": 22,
+          "losses": 50,
+          "sign_test_p": 8.4e-20
+        },
+        "clef_rms vs jev_rms": {
+          "n": 259,
+          "mean_saved": -0.996,
+          "ci95": [
+            -1.32,
+            -0.676
+          ],
+          "wins": 64,
+          "ties": 65,
+          "losses": 130,
+          "sign_test_p": 2.48e-06
+        },
+        "clef_bm25 vs fonte": {
+          "n": 259,
+          "mean_saved": 1.027,
+          "ci95": [
+            0.734,
+            1.317
+          ],
+          "wins": 165,
+          "ties": 33,
+          "losses": 61,
+          "sign_test_p": 3.01e-12
+        },
+        "clef_bm25 vs jev": {
+          "n": 259,
+          "mean_saved": 2.166,
+          "ci95": [
+            1.861,
+            2.463
+          ],
+          "wins": 196,
+          "ties": 28,
+          "losses": 35,
+          "sign_test_p": 2.4e-28
+        },
+        "clef_bm25 vs standard": {
+          "n": 259,
+          "mean_saved": 2.996,
+          "ci95": [
+            2.703,
+            3.282
+          ],
+          "wins": 216,
+          "ties": 21,
+          "losses": 22,
+          "sign_test_p": 3.17e-41
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 259,
+          "mean_saved": -0.514,
+          "ci95": [
+            -0.703,
+            -0.328
+          ],
+          "wins": 58,
+          "ties": 87,
+          "losses": 114,
+          "sign_test_p": 2.35e-05
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 259,
+          "mean_saved": 0.32,
+          "ci95": [
+            0.224,
+            0.417
+          ],
+          "wins": 103,
+          "ties": 125,
+          "losses": 31,
+          "sign_test_p": 3.18e-10
+        },
+        "clef_x_fonte vs jev": {
+          "n": 259,
+          "mean_saved": 1.459,
+          "ci95": [
+            1.263,
+            1.66
+          ],
+          "wins": 195,
+          "ties": 38,
+          "losses": 26,
+          "sign_test_p": 3.3e-33
+        },
+        "clef_x_fonte vs standard": {
+          "n": 259,
+          "mean_saved": 2.29,
+          "ci95": [
+            2.085,
+            2.498
+          ],
+          "wins": 227,
+          "ties": 19,
+          "losses": 13,
+          "sign_test_p": 1.21e-51
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 259,
+          "mean_saved": -0.266,
+          "ci95": [
+            -0.367,
+            -0.162
+          ],
+          "wins": 36,
+          "ties": 137,
+          "losses": 86,
+          "sign_test_p": 6.91e-06
+        }
+      }
+    },
+    "heldout200": {
+      "bugs": 200,
+      "bic_in_set": 141,
+      "monotone": 106,
+      "median_N": 206.5,
+      "methods": {
+        "standard": {
+          "mean_tests": 7.2924528301886795,
+          "median_tests": 7.0,
+          "total_tests": 773,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 0.7669465389587545,
+          "found": 119
+        },
+        "recency": {
+          "mean_tests": 6.1415094339622645,
+          "median_tests": 6.0,
+          "total_tests": 651,
+          "mrr": 0.3193740101469027,
+          "top1": 32,
+          "bic_mass_pct": 5.758068794951754,
+          "found": 114
+        },
+        "fonte": {
+          "mean_tests": 5.462264150943396,
+          "median_tests": 5.0,
+          "total_tests": 579,
+          "mrr": 0.36533565861050693,
+          "top1": 34,
+          "bic_mass_pct": 5.144460686861545,
+          "found": 128
+        },
+        "jev": {
+          "mean_tests": 6.547169811320755,
+          "median_tests": 7.0,
+          "total_tests": 694,
+          "mrr": 0.3122591854664878,
+          "top1": 26,
+          "bic_mass_pct": 2.0399249736042604,
+          "found": 127
+        },
+        "jev_cubic": {
+          "mean_tests": 4.462264150943396,
+          "median_tests": 4.0,
+          "total_tests": 473,
+          "mrr": 0.4969568731955996,
+          "top1": 54,
+          "bic_mass_pct": 19.218476734376168,
+          "found": 124
+        },
+        "jev_ln": {
+          "mean_tests": 4.19811320754717,
+          "median_tests": 4.0,
+          "total_tests": 445,
+          "mrr": 0.5172274956096637,
+          "top1": 53,
+          "bic_mass_pct": 22.929543413121603,
+          "found": 128
+        },
+        "jev_rms": {
+          "mean_tests": 4.169811320754717,
+          "median_tests": 4.0,
+          "total_tests": 442,
+          "mrr": 0.4759859967244677,
+          "top1": 45,
+          "bic_mass_pct": 25.541378305139506,
+          "found": 128
+        },
+        "jev_bm25": {
+          "mean_tests": 3.981132075471698,
+          "median_tests": 4.0,
+          "total_tests": 422,
+          "mrr": 0.5287313279513544,
+          "top1": 54,
+          "bic_mass_pct": 23.23878350339082,
+          "found": 127
+        },
+        "jev_x_fonte": {
+          "mean_tests": 4.9245283018867925,
+          "median_tests": 5.0,
+          "total_tests": 522,
+          "mrr": 0.4550087049499061,
+          "top1": 44,
+          "bic_mass_pct": 9.363145127913363,
+          "found": 130
+        },
+        "clef": {
+          "mean_tests": 7.047169811320755,
+          "median_tests": 7.0,
+          "total_tests": 747,
+          "mrr": 0.2783961049419016,
+          "top1": 25,
+          "bic_mass_pct": 1.3048421928175773,
+          "found": 122
+        },
+        "clef_cubic": {
+          "mean_tests": 5.188679245283019,
+          "median_tests": 5.0,
+          "total_tests": 550,
+          "mrr": 0.38160227132519386,
+          "top1": 35,
+          "bic_mass_pct": 12.269870932508766,
+          "found": 128
+        },
+        "clef_ln": {
+          "mean_tests": 5.10377358490566,
+          "median_tests": 4.5,
+          "total_tests": 541,
+          "mrr": 0.38348714881701784,
+          "top1": 36,
+          "bic_mass_pct": 14.687292587343897,
+          "found": 130
+        },
+        "clef_rms": {
+          "mean_tests": 5.10377358490566,
+          "median_tests": 4.0,
+          "total_tests": 541,
+          "mrr": 0.3567250864756717,
+          "top1": 32,
+          "bic_mass_pct": 16.909938179519905,
+          "found": 131
+        },
+        "clef_bm25": {
+          "mean_tests": 4.5,
+          "median_tests": 4.0,
+          "total_tests": 477,
+          "mrr": 0.4286153982509343,
+          "top1": 36,
+          "bic_mass_pct": 17.185150533026594,
+          "found": 129
+        },
+        "clef_x_fonte": {
+          "mean_tests": 5.1415094339622645,
+          "median_tests": 5.0,
+          "total_tests": 545,
+          "mrr": 0.41986427701724716,
+          "top1": 40,
+          "bic_mass_pct": 8.022315279601287,
+          "found": 129
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 106,
+          "mean_saved": -1.83,
+          "ci95": [
+            -2.142,
+            -1.519
+          ],
+          "wins": 6,
+          "ties": 8,
+          "losses": 92,
+          "sign_test_p": 7.1e-21
+        },
+        "standard vs jev": {
+          "n": 106,
+          "mean_saved": -0.745,
+          "ci95": [
+            -0.906,
+            -0.575
+          ],
+          "wins": 9,
+          "ties": 28,
+          "losses": 69,
+          "sign_test_p": 1.38e-12
+        },
+        "recency vs fonte": {
+          "n": 106,
+          "mean_saved": -0.679,
+          "ci95": [
+            -1.245,
+            -0.113
+          ],
+          "wins": 43,
+          "ties": 9,
+          "losses": 54,
+          "sign_test_p": 0.31
+        },
+        "recency vs jev": {
+          "n": 106,
+          "mean_saved": 0.406,
+          "ci95": [
+            -0.17,
+            0.991
+          ],
+          "wins": 55,
+          "ties": 4,
+          "losses": 47,
+          "sign_test_p": 0.488
+        },
+        "recency vs standard": {
+          "n": 106,
+          "mean_saved": 1.151,
+          "ci95": [
+            0.632,
+            1.67
+          ],
+          "wins": 58,
+          "ties": 11,
+          "losses": 37,
+          "sign_test_p": 0.0396
+        },
+        "fonte vs jev": {
+          "n": 106,
+          "mean_saved": 1.085,
+          "ci95": [
+            0.774,
+            1.377
+          ],
+          "wins": 74,
+          "ties": 19,
+          "losses": 13,
+          "sign_test_p": 1.59e-11
+        },
+        "fonte vs standard": {
+          "n": 106,
+          "mean_saved": 1.83,
+          "ci95": [
+            1.519,
+            2.142
+          ],
+          "wins": 92,
+          "ties": 8,
+          "losses": 6,
+          "sign_test_p": 7.1e-21
+        },
+        "jev vs fonte": {
+          "n": 106,
+          "mean_saved": -1.085,
+          "ci95": [
+            -1.377,
+            -0.774
+          ],
+          "wins": 13,
+          "ties": 19,
+          "losses": 74,
+          "sign_test_p": 1.59e-11
+        },
+        "jev vs standard": {
+          "n": 106,
+          "mean_saved": 0.745,
+          "ci95": [
+            0.575,
+            0.906
+          ],
+          "wins": 69,
+          "ties": 28,
+          "losses": 9,
+          "sign_test_p": 1.38e-12
+        },
+        "jev_cubic vs fonte": {
+          "n": 106,
+          "mean_saved": 1.0,
+          "ci95": [
+            0.481,
+            1.491
+          ],
+          "wins": 63,
+          "ties": 16,
+          "losses": 27,
+          "sign_test_p": 0.000188
+        },
+        "jev_cubic vs jev": {
+          "n": 106,
+          "mean_saved": 2.085,
+          "ci95": [
+            1.594,
+            2.575
+          ],
+          "wins": 76,
+          "ties": 12,
+          "losses": 18,
+          "sign_test_p": 1.18e-09
+        },
+        "jev_cubic vs standard": {
+          "n": 106,
+          "mean_saved": 2.83,
+          "ci95": [
+            2.321,
+            3.311
+          ],
+          "wins": 87,
+          "ties": 10,
+          "losses": 9,
+          "sign_test_p": 3.64e-17
+        },
+        "jev_ln vs fonte": {
+          "n": 106,
+          "mean_saved": 1.264,
+          "ci95": [
+            0.755,
+            1.736
+          ],
+          "wins": 73,
+          "ties": 13,
+          "losses": 20,
+          "sign_test_p": 2.92e-08
+        },
+        "jev_ln vs jev": {
+          "n": 106,
+          "mean_saved": 2.349,
+          "ci95": [
+            1.887,
+            2.802
+          ],
+          "wins": 85,
+          "ties": 5,
+          "losses": 16,
+          "sign_test_p": 1.54e-12
+        },
+        "jev_ln vs standard": {
+          "n": 106,
+          "mean_saved": 3.094,
+          "ci95": [
+            2.604,
+            3.566
+          ],
+          "wins": 88,
+          "ties": 10,
+          "losses": 8,
+          "sign_test_p": 3.67e-18
+        },
+        "jev_rms vs fonte": {
+          "n": 106,
+          "mean_saved": 1.292,
+          "ci95": [
+            0.811,
+            1.745
+          ],
+          "wins": 71,
+          "ties": 17,
+          "losses": 18,
+          "sign_test_p": 1.3e-08
+        },
+        "jev_rms vs jev": {
+          "n": 106,
+          "mean_saved": 2.377,
+          "ci95": [
+            1.953,
+            2.792
+          ],
+          "wins": 86,
+          "ties": 7,
+          "losses": 13,
+          "sign_test_p": 2.29e-14
+        },
+        "jev_rms vs standard": {
+          "n": 106,
+          "mean_saved": 3.123,
+          "ci95": [
+            2.642,
+            3.585
+          ],
+          "wins": 90,
+          "ties": 8,
+          "losses": 8,
+          "sign_test_p": 1.09e-18
+        },
+        "jev_bm25 vs fonte": {
+          "n": 106,
+          "mean_saved": 1.481,
+          "ci95": [
+            1.019,
+            1.915
+          ],
+          "wins": 74,
+          "ties": 17,
+          "losses": 15,
+          "sign_test_p": 1.53e-10
+        },
+        "jev_bm25 vs jev": {
+          "n": 106,
+          "mean_saved": 2.566,
+          "ci95": [
+            2.132,
+            3.0
+          ],
+          "wins": 84,
+          "ties": 11,
+          "losses": 11,
+          "sign_test_p": 4.52e-15
+        },
+        "jev_bm25 vs standard": {
+          "n": 106,
+          "mean_saved": 3.311,
+          "ci95": [
+            2.858,
+            3.745
+          ],
+          "wins": 95,
+          "ties": 5,
+          "losses": 6,
+          "sign_test_p": 1.07e-21
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 106,
+          "mean_saved": 0.538,
+          "ci95": [
+            0.396,
+            0.67
+          ],
+          "wins": 56,
+          "ties": 45,
+          "losses": 5,
+          "sign_test_p": 5.65e-12
+        },
+        "jev_x_fonte vs jev": {
+          "n": 106,
+          "mean_saved": 1.623,
+          "ci95": [
+            1.302,
+            1.925
+          ],
+          "wins": 91,
+          "ties": 6,
+          "losses": 9,
+          "sign_test_p": 3.32e-18
+        },
+        "jev_x_fonte vs standard": {
+          "n": 106,
+          "mean_saved": 2.368,
+          "ci95": [
+            2.009,
+            2.708
+          ],
+          "wins": 96,
+          "ties": 6,
+          "losses": 4,
+          "sign_test_p": 6.45e-24
+        },
+        "clef vs fonte": {
+          "n": 106,
+          "mean_saved": -1.585,
+          "ci95": [
+            -1.906,
+            -1.255
+          ],
+          "wins": 10,
+          "ties": 10,
+          "losses": 86,
+          "sign_test_p": 3.21e-16
+        },
+        "clef vs jev": {
+          "n": 106,
+          "mean_saved": -0.5,
+          "ci95": [
+            -0.66,
+            -0.33
+          ],
+          "wins": 11,
+          "ties": 39,
+          "losses": 56,
+          "sign_test_p": 2.15e-08
+        },
+        "clef vs standard": {
+          "n": 106,
+          "mean_saved": 0.245,
+          "ci95": [
+            0.085,
+            0.406
+          ],
+          "wins": 39,
+          "ties": 51,
+          "losses": 16,
+          "sign_test_p": 0.00267
+        },
+        "clef_cubic vs fonte": {
+          "n": 106,
+          "mean_saved": 0.274,
+          "ci95": [
+            -0.245,
+            0.774
+          ],
+          "wins": 53,
+          "ties": 13,
+          "losses": 40,
+          "sign_test_p": 0.213
+        },
+        "clef_cubic vs jev": {
+          "n": 106,
+          "mean_saved": 1.358,
+          "ci95": [
+            0.849,
+            1.868
+          ],
+          "wins": 58,
+          "ties": 17,
+          "losses": 31,
+          "sign_test_p": 0.00554
+        },
+        "clef_cubic vs standard": {
+          "n": 106,
+          "mean_saved": 2.104,
+          "ci95": [
+            1.623,
+            2.575
+          ],
+          "wins": 76,
+          "ties": 14,
+          "losses": 16,
+          "sign_test_p": 1.6e-10
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 106,
+          "mean_saved": -0.726,
+          "ci95": [
+            -1.028,
+            -0.415
+          ],
+          "wins": 18,
+          "ties": 33,
+          "losses": 55,
+          "sign_test_p": 1.69e-05
+        },
+        "clef_ln vs fonte": {
+          "n": 106,
+          "mean_saved": 0.358,
+          "ci95": [
+            -0.17,
+            0.877
+          ],
+          "wins": 58,
+          "ties": 16,
+          "losses": 32,
+          "sign_test_p": 0.00805
+        },
+        "clef_ln vs jev": {
+          "n": 106,
+          "mean_saved": 1.443,
+          "ci95": [
+            0.934,
+            1.953
+          ],
+          "wins": 70,
+          "ties": 9,
+          "losses": 27,
+          "sign_test_p": 1.48e-05
+        },
+        "clef_ln vs standard": {
+          "n": 106,
+          "mean_saved": 2.189,
+          "ci95": [
+            1.679,
+            2.689
+          ],
+          "wins": 79,
+          "ties": 5,
+          "losses": 22,
+          "sign_test_p": 1.01e-08
+        },
+        "clef_ln vs jev_ln": {
+          "n": 106,
+          "mean_saved": -0.906,
+          "ci95": [
+            -1.321,
+            -0.481
+          ],
+          "wins": 22,
+          "ties": 27,
+          "losses": 57,
+          "sign_test_p": 0.000103
+        },
+        "clef_rms vs fonte": {
+          "n": 106,
+          "mean_saved": 0.358,
+          "ci95": [
+            -0.17,
+            0.877
+          ],
+          "wins": 55,
+          "ties": 15,
+          "losses": 36,
+          "sign_test_p": 0.0586
+        },
+        "clef_rms vs jev": {
+          "n": 106,
+          "mean_saved": 1.443,
+          "ci95": [
+            0.943,
+            1.943
+          ],
+          "wins": 72,
+          "ties": 7,
+          "losses": 27,
+          "sign_test_p": 6.9e-06
+        },
+        "clef_rms vs standard": {
+          "n": 106,
+          "mean_saved": 2.189,
+          "ci95": [
+            1.66,
+            2.717
+          ],
+          "wins": 76,
+          "ties": 8,
+          "losses": 22,
+          "sign_test_p": 3.9e-08
+        },
+        "clef_rms vs jev_rms": {
+          "n": 106,
+          "mean_saved": -0.934,
+          "ci95": [
+            -1.406,
+            -0.462
+          ],
+          "wins": 26,
+          "ties": 25,
+          "losses": 55,
+          "sign_test_p": 0.00169
+        },
+        "clef_bm25 vs fonte": {
+          "n": 106,
+          "mean_saved": 0.962,
+          "ci95": [
+            0.509,
+            1.396
+          ],
+          "wins": 67,
+          "ties": 15,
+          "losses": 24,
+          "sign_test_p": 7.35e-06
+        },
+        "clef_bm25 vs jev": {
+          "n": 106,
+          "mean_saved": 2.047,
+          "ci95": [
+            1.604,
+            2.5
+          ],
+          "wins": 79,
+          "ties": 10,
+          "losses": 17,
+          "sign_test_p": 9.94e-11
+        },
+        "clef_bm25 vs standard": {
+          "n": 106,
+          "mean_saved": 2.792,
+          "ci95": [
+            2.349,
+            3.226
+          ],
+          "wins": 86,
+          "ties": 10,
+          "losses": 10,
+          "sign_test_p": 3.21e-16
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 106,
+          "mean_saved": -0.519,
+          "ci95": [
+            -0.811,
+            -0.226
+          ],
+          "wins": 23,
+          "ties": 32,
+          "losses": 51,
+          "sign_test_p": 0.00152
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 106,
+          "mean_saved": 0.321,
+          "ci95": [
+            0.179,
+            0.462
+          ],
+          "wins": 41,
+          "ties": 54,
+          "losses": 11,
+          "sign_test_p": 3.59e-05
+        },
+        "clef_x_fonte vs jev": {
+          "n": 106,
+          "mean_saved": 1.406,
+          "ci95": [
+            1.094,
+            1.717
+          ],
+          "wins": 81,
+          "ties": 14,
+          "losses": 11,
+          "sign_test_p": 2.5e-14
+        },
+        "clef_x_fonte vs standard": {
+          "n": 106,
+          "mean_saved": 2.151,
+          "ci95": [
+            1.821,
+            2.481
+          ],
+          "wins": 93,
+          "ties": 8,
+          "losses": 5,
+          "sign_test_p": 4.52e-22
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 106,
+          "mean_saved": -0.217,
+          "ci95": [
+            -0.349,
+            -0.075
+          ],
+          "wins": 9,
+          "ties": 66,
+          "losses": 31,
+          "sign_test_p": 0.00068
+        }
+      }
+    },
+    "new215": {
+      "bugs": 215,
+      "bic_in_set": 152,
+      "monotone": 111,
+      "median_N": 218,
+      "methods": {
+        "standard": {
+          "mean_tests": 7.45945945945946,
+          "median_tests": 8,
+          "total_tests": 828,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 0.7468378467373841,
+          "found": 124
+        },
+        "recency": {
+          "mean_tests": 6.153153153153153,
+          "median_tests": 6,
+          "total_tests": 683,
+          "mrr": 0.27049787386970514,
+          "top1": 26,
+          "bic_mass_pct": 4.7800631820764,
+          "found": 126
+        },
+        "fonte": {
+          "mean_tests": 5.423423423423423,
+          "median_tests": 5,
+          "total_tests": 602,
+          "mrr": 0.3610542159647709,
+          "top1": 34,
+          "bic_mass_pct": 4.957926263649505,
+          "found": 134
+        },
+        "jev": {
+          "mean_tests": 6.576576576576577,
+          "median_tests": 7,
+          "total_tests": 730,
+          "mrr": 0.34062449474216006,
+          "top1": 32,
+          "bic_mass_pct": 1.7866492227024082,
+          "found": 134
+        },
+        "jev_cubic": {
+          "mean_tests": 4.495495495495495,
+          "median_tests": 4,
+          "total_tests": 499,
+          "mrr": 0.43583494881998464,
+          "top1": 44,
+          "bic_mass_pct": 17.470003498270298,
+          "found": 140
+        },
+        "jev_ln": {
+          "mean_tests": 4.27027027027027,
+          "median_tests": 4,
+          "total_tests": 474,
+          "mrr": 0.4959004706622777,
+          "top1": 52,
+          "bic_mass_pct": 22.525747015395968,
+          "found": 138
+        },
+        "jev_rms": {
+          "mean_tests": 4.2342342342342345,
+          "median_tests": 4,
+          "total_tests": 470,
+          "mrr": 0.46814853122463174,
+          "top1": 46,
+          "bic_mass_pct": 24.171433609060845,
+          "found": 137
+        },
+        "jev_bm25": {
+          "mean_tests": 3.9279279279279278,
+          "median_tests": 4,
+          "total_tests": 436,
+          "mrr": 0.5229493635775991,
+          "top1": 56,
+          "bic_mass_pct": 23.61869294677097,
+          "found": 138
+        },
+        "jev_x_fonte": {
+          "mean_tests": 4.8558558558558556,
+          "median_tests": 5,
+          "total_tests": 539,
+          "mrr": 0.4694964444665568,
+          "top1": 50,
+          "bic_mass_pct": 9.028155056791901,
+          "found": 138
+        },
+        "clef": {
+          "mean_tests": 7.063063063063063,
+          "median_tests": 7,
+          "total_tests": 784,
+          "mrr": 0.28563962126723547,
+          "top1": 25,
+          "bic_mass_pct": 1.2887674721443758,
+          "found": 132
+        },
+        "clef_cubic": {
+          "mean_tests": 5.198198198198198,
+          "median_tests": 5,
+          "total_tests": 577,
+          "mrr": 0.34994703002997574,
+          "top1": 35,
+          "bic_mass_pct": 11.348580206054537,
+          "found": 130
+        },
+        "clef_ln": {
+          "mean_tests": 5.09009009009009,
+          "median_tests": 5,
+          "total_tests": 565,
+          "mrr": 0.37059491652159643,
+          "top1": 39,
+          "bic_mass_pct": 14.761643387279536,
+          "found": 136
+        },
+        "clef_rms": {
+          "mean_tests": 5.243243243243243,
+          "median_tests": 5,
+          "total_tests": 582,
+          "mrr": 0.35642236673535416,
+          "top1": 37,
+          "bic_mass_pct": 18.722931624655594,
+          "found": 139
+        },
+        "clef_bm25": {
+          "mean_tests": 4.324324324324325,
+          "median_tests": 4,
+          "total_tests": 480,
+          "mrr": 0.47397178815764135,
+          "top1": 50,
+          "bic_mass_pct": 18.084119618022772,
+          "found": 134
+        },
+        "clef_x_fonte": {
+          "mean_tests": 5.081081081081081,
+          "median_tests": 5,
+          "total_tests": 564,
+          "mrr": 0.4278449092962598,
+          "top1": 44,
+          "bic_mass_pct": 7.605617770106292,
+          "found": 138
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 111,
+          "mean_saved": -2.036,
+          "ci95": [
+            -2.333,
+            -1.739
+          ],
+          "wins": 8,
+          "ties": 10,
+          "losses": 93,
+          "sign_test_p": 1.74e-19
+        },
+        "standard vs jev": {
+          "n": 111,
+          "mean_saved": -0.883,
+          "ci95": [
+            -1.009,
+            -0.748
+          ],
+          "wins": 3,
+          "ties": 26,
+          "losses": 82,
+          "sign_test_p": 5.3e-21
+        },
+        "recency vs fonte": {
+          "n": 111,
+          "mean_saved": -0.73,
+          "ci95": [
+            -1.243,
+            -0.225
+          ],
+          "wins": 40,
+          "ties": 13,
+          "losses": 58,
+          "sign_test_p": 0.0854
+        },
+        "recency vs jev": {
+          "n": 111,
+          "mean_saved": 0.423,
+          "ci95": [
+            -0.108,
+            0.973
+          ],
+          "wins": 53,
+          "ties": 9,
+          "losses": 49,
+          "sign_test_p": 0.767
+        },
+        "recency vs standard": {
+          "n": 111,
+          "mean_saved": 1.306,
+          "ci95": [
+            0.82,
+            1.802
+          ],
+          "wins": 62,
+          "ties": 10,
+          "losses": 39,
+          "sign_test_p": 0.0281
+        },
+        "fonte vs jev": {
+          "n": 111,
+          "mean_saved": 1.153,
+          "ci95": [
+            0.847,
+            1.45
+          ],
+          "wins": 77,
+          "ties": 20,
+          "losses": 14,
+          "sign_test_p": 1.05e-11
+        },
+        "fonte vs standard": {
+          "n": 111,
+          "mean_saved": 2.036,
+          "ci95": [
+            1.739,
+            2.333
+          ],
+          "wins": 93,
+          "ties": 10,
+          "losses": 8,
+          "sign_test_p": 1.74e-19
+        },
+        "jev vs fonte": {
+          "n": 111,
+          "mean_saved": -1.153,
+          "ci95": [
+            -1.45,
+            -0.847
+          ],
+          "wins": 14,
+          "ties": 20,
+          "losses": 77,
+          "sign_test_p": 1.05e-11
+        },
+        "jev vs standard": {
+          "n": 111,
+          "mean_saved": 0.883,
+          "ci95": [
+            0.748,
+            1.009
+          ],
+          "wins": 82,
+          "ties": 26,
+          "losses": 3,
+          "sign_test_p": 5.3e-21
+        },
+        "jev_cubic vs fonte": {
+          "n": 111,
+          "mean_saved": 0.928,
+          "ci95": [
+            0.459,
+            1.405
+          ],
+          "wins": 55,
+          "ties": 19,
+          "losses": 37,
+          "sign_test_p": 0.0758
+        },
+        "jev_cubic vs jev": {
+          "n": 111,
+          "mean_saved": 2.081,
+          "ci95": [
+            1.613,
+            2.55
+          ],
+          "wins": 76,
+          "ties": 13,
+          "losses": 22,
+          "sign_test_p": 3.9e-08
+        },
+        "jev_cubic vs standard": {
+          "n": 111,
+          "mean_saved": 2.964,
+          "ci95": [
+            2.505,
+            3.423
+          ],
+          "wins": 90,
+          "ties": 13,
+          "losses": 8,
+          "sign_test_p": 1.09e-18
+        },
+        "jev_ln vs fonte": {
+          "n": 111,
+          "mean_saved": 1.153,
+          "ci95": [
+            0.667,
+            1.64
+          ],
+          "wins": 67,
+          "ties": 15,
+          "losses": 29,
+          "sign_test_p": 0.000132
+        },
+        "jev_ln vs jev": {
+          "n": 111,
+          "mean_saved": 2.306,
+          "ci95": [
+            1.829,
+            2.784
+          ],
+          "wins": 81,
+          "ties": 12,
+          "losses": 18,
+          "sign_test_p": 1.01e-10
+        },
+        "jev_ln vs standard": {
+          "n": 111,
+          "mean_saved": 3.189,
+          "ci95": [
+            2.703,
+            3.667
+          ],
+          "wins": 95,
+          "ties": 5,
+          "losses": 11,
+          "sign_test_p": 7.73e-18
+        },
+        "jev_rms vs fonte": {
+          "n": 111,
+          "mean_saved": 1.189,
+          "ci95": [
+            0.694,
+            1.676
+          ],
+          "wins": 69,
+          "ties": 13,
+          "losses": 29,
+          "sign_test_p": 6.57e-05
+        },
+        "jev_rms vs jev": {
+          "n": 111,
+          "mean_saved": 2.342,
+          "ci95": [
+            1.865,
+            2.811
+          ],
+          "wins": 86,
+          "ties": 13,
+          "losses": 12,
+          "sign_test_p": 5.93e-15
+        },
+        "jev_rms vs standard": {
+          "n": 111,
+          "mean_saved": 3.225,
+          "ci95": [
+            2.721,
+            3.703
+          ],
+          "wins": 98,
+          "ties": 4,
+          "losses": 9,
+          "sign_test_p": 4.86e-20
+        },
+        "jev_bm25 vs fonte": {
+          "n": 111,
+          "mean_saved": 1.495,
+          "ci95": [
+            1.09,
+            1.91
+          ],
+          "wins": 76,
+          "ties": 12,
+          "losses": 23,
+          "sign_test_p": 8.53e-08
+        },
+        "jev_bm25 vs jev": {
+          "n": 111,
+          "mean_saved": 2.649,
+          "ci95": [
+            2.216,
+            3.081
+          ],
+          "wins": 85,
+          "ties": 18,
+          "losses": 8,
+          "sign_test_p": 2.26e-17
+        },
+        "jev_bm25 vs standard": {
+          "n": 111,
+          "mean_saved": 3.532,
+          "ci95": [
+            3.099,
+            3.964
+          ],
+          "wins": 101,
+          "ties": 4,
+          "losses": 6,
+          "sign_test_p": 2.37e-23
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 111,
+          "mean_saved": 0.568,
+          "ci95": [
+            0.432,
+            0.703
+          ],
+          "wins": 58,
+          "ties": 47,
+          "losses": 6,
+          "sign_test_p": 9.03e-12
+        },
+        "jev_x_fonte vs jev": {
+          "n": 111,
+          "mean_saved": 1.721,
+          "ci95": [
+            1.432,
+            2.0
+          ],
+          "wins": 91,
+          "ties": 12,
+          "losses": 8,
+          "sign_test_p": 5.91e-19
+        },
+        "jev_x_fonte vs standard": {
+          "n": 111,
+          "mean_saved": 2.604,
+          "ci95": [
+            2.297,
+            2.901
+          ],
+          "wins": 100,
+          "ties": 5,
+          "losses": 6,
+          "sign_test_p": 4.47e-23
+        },
+        "clef vs fonte": {
+          "n": 111,
+          "mean_saved": -1.64,
+          "ci95": [
+            -1.964,
+            -1.315
+          ],
+          "wins": 14,
+          "ties": 11,
+          "losses": 86,
+          "sign_test_p": 8.28e-14
+        },
+        "clef vs jev": {
+          "n": 111,
+          "mean_saved": -0.486,
+          "ci95": [
+            -0.622,
+            -0.351
+          ],
+          "wins": 6,
+          "ties": 55,
+          "losses": 50,
+          "sign_test_p": 1.02e-09
+        },
+        "clef vs standard": {
+          "n": 111,
+          "mean_saved": 0.396,
+          "ci95": [
+            0.243,
+            0.559
+          ],
+          "wins": 53,
+          "ties": 42,
+          "losses": 16,
+          "sign_test_p": 9.1e-06
+        },
+        "clef_cubic vs fonte": {
+          "n": 111,
+          "mean_saved": 0.225,
+          "ci95": [
+            -0.252,
+            0.694
+          ],
+          "wins": 50,
+          "ties": 20,
+          "losses": 41,
+          "sign_test_p": 0.402
+        },
+        "clef_cubic vs jev": {
+          "n": 111,
+          "mean_saved": 1.378,
+          "ci95": [
+            0.91,
+            1.847
+          ],
+          "wins": 67,
+          "ties": 19,
+          "losses": 25,
+          "sign_test_p": 1.38e-05
+        },
+        "clef_cubic vs standard": {
+          "n": 111,
+          "mean_saved": 2.261,
+          "ci95": [
+            1.811,
+            2.721
+          ],
+          "wins": 85,
+          "ties": 7,
+          "losses": 19,
+          "sign_test_p": 3.79e-11
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 111,
+          "mean_saved": -0.703,
+          "ci95": [
+            -1.0,
+            -0.405
+          ],
+          "wins": 22,
+          "ties": 33,
+          "losses": 56,
+          "sign_test_p": 0.000149
+        },
+        "clef_ln vs fonte": {
+          "n": 111,
+          "mean_saved": 0.333,
+          "ci95": [
+            -0.189,
+            0.847
+          ],
+          "wins": 57,
+          "ties": 17,
+          "losses": 37,
+          "sign_test_p": 0.0495
+        },
+        "clef_ln vs jev": {
+          "n": 111,
+          "mean_saved": 1.486,
+          "ci95": [
+            0.982,
+            1.982
+          ],
+          "wins": 71,
+          "ties": 14,
+          "losses": 26,
+          "sign_test_p": 5.46e-06
+        },
+        "clef_ln vs standard": {
+          "n": 111,
+          "mean_saved": 2.369,
+          "ci95": [
+            1.874,
+            2.874
+          ],
+          "wins": 83,
+          "ties": 13,
+          "losses": 15,
+          "sign_test_p": 1.4e-12
+        },
+        "clef_ln vs jev_ln": {
+          "n": 111,
+          "mean_saved": -0.82,
+          "ci95": [
+            -1.243,
+            -0.396
+          ],
+          "wins": 29,
+          "ties": 25,
+          "losses": 57,
+          "sign_test_p": 0.00335
+        },
+        "clef_rms vs fonte": {
+          "n": 111,
+          "mean_saved": 0.18,
+          "ci95": [
+            -0.414,
+            0.766
+          ],
+          "wins": 56,
+          "ties": 13,
+          "losses": 42,
+          "sign_test_p": 0.189
+        },
+        "clef_rms vs jev": {
+          "n": 111,
+          "mean_saved": 1.333,
+          "ci95": [
+            0.775,
+            1.883
+          ],
+          "wins": 72,
+          "ties": 8,
+          "losses": 31,
+          "sign_test_p": 6.6e-05
+        },
+        "clef_rms vs standard": {
+          "n": 111,
+          "mean_saved": 2.216,
+          "ci95": [
+            1.658,
+            2.775
+          ],
+          "wins": 79,
+          "ties": 12,
+          "losses": 20,
+          "sign_test_p": 1.79e-09
+        },
+        "clef_rms vs jev_rms": {
+          "n": 111,
+          "mean_saved": -1.009,
+          "ci95": [
+            -1.523,
+            -0.495
+          ],
+          "wins": 27,
+          "ties": 30,
+          "losses": 54,
+          "sign_test_p": 0.0036
+        },
+        "clef_bm25 vs fonte": {
+          "n": 111,
+          "mean_saved": 1.099,
+          "ci95": [
+            0.676,
+            1.532
+          ],
+          "wins": 69,
+          "ties": 15,
+          "losses": 27,
+          "sign_test_p": 2.15e-05
+        },
+        "clef_bm25 vs jev": {
+          "n": 111,
+          "mean_saved": 2.252,
+          "ci95": [
+            1.829,
+            2.694
+          ],
+          "wins": 86,
+          "ties": 15,
+          "losses": 10,
+          "sign_test_p": 3.21e-16
+        },
+        "clef_bm25 vs standard": {
+          "n": 111,
+          "mean_saved": 3.135,
+          "ci95": [
+            2.721,
+            3.568
+          ],
+          "wins": 95,
+          "ties": 10,
+          "losses": 6,
+          "sign_test_p": 1.07e-21
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 111,
+          "mean_saved": -0.396,
+          "ci95": [
+            -0.685,
+            -0.108
+          ],
+          "wins": 28,
+          "ties": 40,
+          "losses": 43,
+          "sign_test_p": 0.0959
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 111,
+          "mean_saved": 0.342,
+          "ci95": [
+            0.189,
+            0.495
+          ],
+          "wins": 46,
+          "ties": 52,
+          "losses": 13,
+          "sign_test_p": 1.92e-05
+        },
+        "clef_x_fonte vs jev": {
+          "n": 111,
+          "mean_saved": 1.495,
+          "ci95": [
+            1.207,
+            1.793
+          ],
+          "wins": 87,
+          "ties": 15,
+          "losses": 9,
+          "sign_test_p": 3.64e-17
+        },
+        "clef_x_fonte vs standard": {
+          "n": 111,
+          "mean_saved": 2.378,
+          "ci95": [
+            2.063,
+            2.685
+          ],
+          "wins": 98,
+          "ties": 7,
+          "losses": 6,
+          "sign_test_p": 1.59e-22
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 111,
+          "mean_saved": -0.225,
+          "ci95": [
+            -0.387,
+            -0.063
+          ],
+          "wins": 22,
+          "ties": 52,
+          "losses": 37,
+          "sign_test_p": 0.0674
+        }
+      }
+    },
+    "pilot100": {
+      "bugs": 100,
+      "bic_in_set": 63,
+      "monotone": 42,
+      "median_N": 226.0,
+      "methods": {
+        "standard": {
+          "mean_tests": 7.333333333333333,
+          "median_tests": 8.0,
+          "total_tests": 308,
+          "mrr": null,
+          "top1": null,
+          "bic_mass_pct": 0.6766756961028312,
+          "found": 48
+        },
+        "recency": {
+          "mean_tests": 6.0476190476190474,
+          "median_tests": 6.5,
+          "total_tests": 254,
+          "mrr": 0.3133170232736152,
+          "top1": 16,
+          "bic_mass_pct": 5.385242845914143,
+          "found": 47
+        },
+        "fonte": {
+          "mean_tests": 5.190476190476191,
+          "median_tests": 5.0,
+          "total_tests": 218,
+          "mrr": 0.32130994248526856,
+          "top1": 13,
+          "bic_mass_pct": 4.056664104505507,
+          "found": 53
+        },
+        "jev": {
+          "mean_tests": 6.428571428571429,
+          "median_tests": 6.5,
+          "total_tests": 270,
+          "mrr": 0.3513240244009058,
+          "top1": 15,
+          "bic_mass_pct": 1.6104405270483801,
+          "found": 52
+        },
+        "jev_cubic": {
+          "mean_tests": 4.095238095238095,
+          "median_tests": 3.5,
+          "total_tests": 172,
+          "mrr": 0.5196180451473588,
+          "top1": 27,
+          "bic_mass_pct": 18.314579470540377,
+          "found": 52
+        },
+        "jev_ln": {
+          "mean_tests": 3.761904761904762,
+          "median_tests": 3.5,
+          "total_tests": 158,
+          "mrr": 0.488769161187294,
+          "top1": 20,
+          "bic_mass_pct": 23.592277346514493,
+          "found": 54
+        },
+        "jev_rms": {
+          "mean_tests": 3.857142857142857,
+          "median_tests": 3.0,
+          "total_tests": 162,
+          "mrr": 0.45281122580323097,
+          "top1": 16,
+          "bic_mass_pct": 25.630695194120555,
+          "found": 54
+        },
+        "jev_bm25": {
+          "mean_tests": 3.380952380952381,
+          "median_tests": 3.0,
+          "total_tests": 142,
+          "mrr": 0.5491502134509836,
+          "top1": 26,
+          "bic_mass_pct": 26.360645871702104,
+          "found": 55
+        },
+        "jev_x_fonte": {
+          "mean_tests": 4.428571428571429,
+          "median_tests": 4.0,
+          "total_tests": 186,
+          "mrr": 0.3740085851576535,
+          "top1": 12,
+          "bic_mass_pct": 7.604554694899897,
+          "found": 52
+        },
+        "clef": {
+          "mean_tests": 7.0476190476190474,
+          "median_tests": 7.0,
+          "total_tests": 296,
+          "mrr": 0.2812598746505031,
+          "top1": 10,
+          "bic_mass_pct": 1.1528937466064009,
+          "found": 48
+        },
+        "clef_cubic": {
+          "mean_tests": 5.214285714285714,
+          "median_tests": 4.5,
+          "total_tests": 219,
+          "mrr": 0.38418675117677853,
+          "top1": 18,
+          "bic_mass_pct": 12.797241825273767,
+          "found": 51
+        },
+        "clef_ln": {
+          "mean_tests": 4.9523809523809526,
+          "median_tests": 4.0,
+          "total_tests": 208,
+          "mrr": 0.423206169927098,
+          "top1": 20,
+          "bic_mass_pct": 16.370120890908264,
+          "found": 55
+        },
+        "clef_rms": {
+          "mean_tests": 4.976190476190476,
+          "median_tests": 4.0,
+          "total_tests": 209,
+          "mrr": 0.3794055875200156,
+          "top1": 17,
+          "bic_mass_pct": 19.393785113034863,
+          "found": 52
+        },
+        "clef_bm25": {
+          "mean_tests": 4.190476190476191,
+          "median_tests": 3.0,
+          "total_tests": 176,
+          "mrr": 0.5201704262336115,
+          "top1": 25,
+          "bic_mass_pct": 19.925430933332418,
+          "found": 53
+        },
+        "clef_x_fonte": {
+          "mean_tests": 4.928571428571429,
+          "median_tests": 5.0,
+          "total_tests": 207,
+          "mrr": 0.34835295597652743,
+          "top1": 10,
+          "bic_mass_pct": 6.172664143518867,
+          "found": 52
+        }
+      },
+      "paired": {
+        "standard vs fonte": {
+          "n": 42,
+          "mean_saved": -2.143,
+          "ci95": [
+            -2.571,
+            -1.714
+          ],
+          "wins": 1,
+          "ties": 4,
+          "losses": 37,
+          "sign_test_p": 2.84e-10
+        },
+        "standard vs jev": {
+          "n": 42,
+          "mean_saved": -0.905,
+          "ci95": [
+            -1.143,
+            -0.667
+          ],
+          "wins": 2,
+          "ties": 9,
+          "losses": 31,
+          "sign_test_p": 1.31e-07
+        },
+        "recency vs fonte": {
+          "n": 42,
+          "mean_saved": -0.857,
+          "ci95": [
+            -1.762,
+            0.024
+          ],
+          "wins": 19,
+          "ties": 2,
+          "losses": 21,
+          "sign_test_p": 0.875
+        },
+        "recency vs jev": {
+          "n": 42,
+          "mean_saved": 0.381,
+          "ci95": [
+            -0.643,
+            1.405
+          ],
+          "wins": 20,
+          "ties": 2,
+          "losses": 20,
+          "sign_test_p": 1.0
+        },
+        "recency vs standard": {
+          "n": 42,
+          "mean_saved": 1.286,
+          "ci95": [
+            0.405,
+            2.167
+          ],
+          "wins": 22,
+          "ties": 2,
+          "losses": 18,
+          "sign_test_p": 0.636
+        },
+        "fonte vs jev": {
+          "n": 42,
+          "mean_saved": 1.238,
+          "ci95": [
+            0.762,
+            1.714
+          ],
+          "wins": 27,
+          "ties": 10,
+          "losses": 5,
+          "sign_test_p": 0.000113
+        },
+        "fonte vs standard": {
+          "n": 42,
+          "mean_saved": 2.143,
+          "ci95": [
+            1.714,
+            2.571
+          ],
+          "wins": 37,
+          "ties": 4,
+          "losses": 1,
+          "sign_test_p": 2.84e-10
+        },
+        "jev vs fonte": {
+          "n": 42,
+          "mean_saved": -1.238,
+          "ci95": [
+            -1.714,
+            -0.762
+          ],
+          "wins": 5,
+          "ties": 10,
+          "losses": 27,
+          "sign_test_p": 0.000113
+        },
+        "jev vs standard": {
+          "n": 42,
+          "mean_saved": 0.905,
+          "ci95": [
+            0.667,
+            1.143
+          ],
+          "wins": 31,
+          "ties": 9,
+          "losses": 2,
+          "sign_test_p": 1.31e-07
+        },
+        "jev_cubic vs fonte": {
+          "n": 42,
+          "mean_saved": 1.095,
+          "ci95": [
+            0.238,
+            1.905
+          ],
+          "wins": 27,
+          "ties": 4,
+          "losses": 11,
+          "sign_test_p": 0.0139
+        },
+        "jev_cubic vs jev": {
+          "n": 42,
+          "mean_saved": 2.333,
+          "ci95": [
+            1.476,
+            3.19
+          ],
+          "wins": 27,
+          "ties": 5,
+          "losses": 10,
+          "sign_test_p": 0.00763
+        },
+        "jev_cubic vs standard": {
+          "n": 42,
+          "mean_saved": 3.238,
+          "ci95": [
+            2.429,
+            4.048
+          ],
+          "wins": 34,
+          "ties": 6,
+          "losses": 2,
+          "sign_test_p": 1.94e-08
+        },
+        "jev_ln vs fonte": {
+          "n": 42,
+          "mean_saved": 1.429,
+          "ci95": [
+            0.571,
+            2.19
+          ],
+          "wins": 29,
+          "ties": 6,
+          "losses": 7,
+          "sign_test_p": 0.000313
+        },
+        "jev_ln vs jev": {
+          "n": 42,
+          "mean_saved": 2.667,
+          "ci95": [
+            1.857,
+            3.452
+          ],
+          "wins": 34,
+          "ties": 2,
+          "losses": 6,
+          "sign_test_p": 8.36e-06
+        },
+        "jev_ln vs standard": {
+          "n": 42,
+          "mean_saved": 3.571,
+          "ci95": [
+            2.786,
+            4.333
+          ],
+          "wins": 35,
+          "ties": 4,
+          "losses": 3,
+          "sign_test_p": 6.68e-08
+        },
+        "jev_rms vs fonte": {
+          "n": 42,
+          "mean_saved": 1.333,
+          "ci95": [
+            0.429,
+            2.167
+          ],
+          "wins": 29,
+          "ties": 4,
+          "losses": 9,
+          "sign_test_p": 0.00166
+        },
+        "jev_rms vs jev": {
+          "n": 42,
+          "mean_saved": 2.571,
+          "ci95": [
+            1.762,
+            3.31
+          ],
+          "wins": 33,
+          "ties": 4,
+          "losses": 5,
+          "sign_test_p": 4.26e-06
+        },
+        "jev_rms vs standard": {
+          "n": 42,
+          "mean_saved": 3.476,
+          "ci95": [
+            2.667,
+            4.238
+          ],
+          "wins": 36,
+          "ties": 1,
+          "losses": 5,
+          "sign_test_p": 7.84e-07
+        },
+        "jev_bm25 vs fonte": {
+          "n": 42,
+          "mean_saved": 1.81,
+          "ci95": [
+            1.071,
+            2.476
+          ],
+          "wins": 31,
+          "ties": 6,
+          "losses": 5,
+          "sign_test_p": 1.29e-05
+        },
+        "jev_bm25 vs jev": {
+          "n": 42,
+          "mean_saved": 3.048,
+          "ci95": [
+            2.262,
+            3.81
+          ],
+          "wins": 32,
+          "ties": 5,
+          "losses": 5,
+          "sign_test_p": 7.43e-06
+        },
+        "jev_bm25 vs standard": {
+          "n": 42,
+          "mean_saved": 3.952,
+          "ci95": [
+            3.214,
+            4.667
+          ],
+          "wins": 39,
+          "ties": 2,
+          "losses": 1,
+          "sign_test_p": 7.46e-11
+        },
+        "jev_x_fonte vs fonte": {
+          "n": 42,
+          "mean_saved": 0.762,
+          "ci95": [
+            0.524,
+            1.0
+          ],
+          "wins": 27,
+          "ties": 13,
+          "losses": 2,
+          "sign_test_p": 1.62e-06
+        },
+        "jev_x_fonte vs jev": {
+          "n": 42,
+          "mean_saved": 2.0,
+          "ci95": [
+            1.571,
+            2.452
+          ],
+          "wins": 36,
+          "ties": 4,
+          "losses": 2,
+          "sign_test_p": 5.4e-09
+        },
+        "jev_x_fonte vs standard": {
+          "n": 42,
+          "mean_saved": 2.905,
+          "ci95": [
+            2.452,
+            3.357
+          ],
+          "wins": 41,
+          "ties": 1,
+          "losses": 0,
+          "sign_test_p": 9.09e-13
+        },
+        "clef vs fonte": {
+          "n": 42,
+          "mean_saved": -1.857,
+          "ci95": [
+            -2.31,
+            -1.405
+          ],
+          "wins": 1,
+          "ties": 7,
+          "losses": 34,
+          "sign_test_p": 2.1e-09
+        },
+        "clef vs jev": {
+          "n": 42,
+          "mean_saved": -0.619,
+          "ci95": [
+            -0.857,
+            -0.381
+          ],
+          "wins": 3,
+          "ties": 15,
+          "losses": 24,
+          "sign_test_p": 4.92e-05
+        },
+        "clef vs standard": {
+          "n": 42,
+          "mean_saved": 0.286,
+          "ci95": [
+            0.048,
+            0.5
+          ],
+          "wins": 19,
+          "ties": 16,
+          "losses": 7,
+          "sign_test_p": 0.029
+        },
+        "clef_cubic vs fonte": {
+          "n": 42,
+          "mean_saved": -0.024,
+          "ci95": [
+            -1.024,
+            0.929
+          ],
+          "wins": 22,
+          "ties": 6,
+          "losses": 14,
+          "sign_test_p": 0.243
+        },
+        "clef_cubic vs jev": {
+          "n": 42,
+          "mean_saved": 1.214,
+          "ci95": [
+            0.143,
+            2.286
+          ],
+          "wins": 22,
+          "ties": 7,
+          "losses": 13,
+          "sign_test_p": 0.175
+        },
+        "clef_cubic vs standard": {
+          "n": 42,
+          "mean_saved": 2.119,
+          "ci95": [
+            1.167,
+            3.071
+          ],
+          "wins": 30,
+          "ties": 3,
+          "losses": 9,
+          "sign_test_p": 0.00107
+        },
+        "clef_cubic vs jev_cubic": {
+          "n": 42,
+          "mean_saved": -1.119,
+          "ci95": [
+            -1.619,
+            -0.619
+          ],
+          "wins": 5,
+          "ties": 15,
+          "losses": 22,
+          "sign_test_p": 0.00151
+        },
+        "clef_ln vs fonte": {
+          "n": 42,
+          "mean_saved": 0.238,
+          "ci95": [
+            -0.738,
+            1.167
+          ],
+          "wins": 23,
+          "ties": 4,
+          "losses": 15,
+          "sign_test_p": 0.256
+        },
+        "clef_ln vs jev": {
+          "n": 42,
+          "mean_saved": 1.476,
+          "ci95": [
+            0.429,
+            2.524
+          ],
+          "wins": 29,
+          "ties": 2,
+          "losses": 11,
+          "sign_test_p": 0.00643
+        },
+        "clef_ln vs standard": {
+          "n": 42,
+          "mean_saved": 2.381,
+          "ci95": [
+            1.429,
+            3.31
+          ],
+          "wins": 33,
+          "ties": 0,
+          "losses": 9,
+          "sign_test_p": 0.000272
+        },
+        "clef_ln vs jev_ln": {
+          "n": 42,
+          "mean_saved": -1.19,
+          "ci95": [
+            -1.81,
+            -0.571
+          ],
+          "wins": 7,
+          "ties": 14,
+          "losses": 21,
+          "sign_test_p": 0.0125
+        },
+        "clef_rms vs fonte": {
+          "n": 42,
+          "mean_saved": 0.214,
+          "ci95": [
+            -0.833,
+            1.238
+          ],
+          "wins": 24,
+          "ties": 3,
+          "losses": 15,
+          "sign_test_p": 0.2
+        },
+        "clef_rms vs jev": {
+          "n": 42,
+          "mean_saved": 1.452,
+          "ci95": [
+            0.381,
+            2.524
+          ],
+          "wins": 28,
+          "ties": 2,
+          "losses": 12,
+          "sign_test_p": 0.0166
+        },
+        "clef_rms vs standard": {
+          "n": 42,
+          "mean_saved": 2.357,
+          "ci95": [
+            1.357,
+            3.333
+          ],
+          "wins": 32,
+          "ties": 2,
+          "losses": 8,
+          "sign_test_p": 0.000182
+        },
+        "clef_rms vs jev_rms": {
+          "n": 42,
+          "mean_saved": -1.119,
+          "ci95": [
+            -1.905,
+            -0.357
+          ],
+          "wins": 11,
+          "ties": 10,
+          "losses": 21,
+          "sign_test_p": 0.11
+        },
+        "clef_bm25 vs fonte": {
+          "n": 42,
+          "mean_saved": 1.0,
+          "ci95": [
+            0.19,
+            1.762
+          ],
+          "wins": 29,
+          "ties": 3,
+          "losses": 10,
+          "sign_test_p": 0.00338
+        },
+        "clef_bm25 vs jev": {
+          "n": 42,
+          "mean_saved": 2.238,
+          "ci95": [
+            1.31,
+            3.119
+          ],
+          "wins": 31,
+          "ties": 3,
+          "losses": 8,
+          "sign_test_p": 0.000294
+        },
+        "clef_bm25 vs standard": {
+          "n": 42,
+          "mean_saved": 3.143,
+          "ci95": [
+            2.31,
+            3.952
+          ],
+          "wins": 35,
+          "ties": 1,
+          "losses": 6,
+          "sign_test_p": 4.87e-06
+        },
+        "clef_bm25 vs jev_bm25": {
+          "n": 42,
+          "mean_saved": -0.81,
+          "ci95": [
+            -1.286,
+            -0.381
+          ],
+          "wins": 7,
+          "ties": 15,
+          "losses": 20,
+          "sign_test_p": 0.0192
+        },
+        "clef_x_fonte vs fonte": {
+          "n": 42,
+          "mean_saved": 0.262,
+          "ci95": [
+            0.024,
+            0.5
+          ],
+          "wins": 16,
+          "ties": 19,
+          "losses": 7,
+          "sign_test_p": 0.0931
+        },
+        "clef_x_fonte vs jev": {
+          "n": 42,
+          "mean_saved": 1.5,
+          "ci95": [
+            0.952,
+            2.071
+          ],
+          "wins": 27,
+          "ties": 9,
+          "losses": 6,
+          "sign_test_p": 0.000324
+        },
+        "clef_x_fonte vs standard": {
+          "n": 42,
+          "mean_saved": 2.405,
+          "ci95": [
+            1.881,
+            2.929
+          ],
+          "wins": 36,
+          "ties": 4,
+          "losses": 2,
+          "sign_test_p": 5.4e-09
+        },
+        "clef_x_fonte vs jev_x_fonte": {
+          "n": 42,
+          "mean_saved": -0.5,
+          "ci95": [
+            -0.786,
+            -0.214
+          ],
+          "wins": 5,
+          "ties": 19,
+          "losses": 18,
+          "sign_test_p": 0.0106
+        }
+      }
+    }
+  },
+  "clef_status": {
+    "d4j": "real",
+    "kbench": "real"
+  }
+}

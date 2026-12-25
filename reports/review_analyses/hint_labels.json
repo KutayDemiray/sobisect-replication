@@ -1,0 +1,413 @@
+{
+ "about": "Hints in the 206 Defects4J issue reports. One pass by an AI assistant over every title and description (long ones partly cut), fixed before results by label were computed. Not double coded.",
+ "definitions": {
+  "change": "names or describes an earlier change that the reporter links to the failure",
+  "version": "names a version that worked, or from which it fails; the reporter's own version alone does not count",
+  "code": "points at the faulty statement or method, or says how to fix it"
+ },
+ "labels": {
+  "Cli-10b": [
+   "code"
+  ],
+  "Cli-17b": [],
+  "Cli-18b": [],
+  "Cli-24b": [],
+  "Cli-25b": [],
+  "Cli-26b": [],
+  "Cli-27b": [],
+  "Cli-28b": [
+   "code"
+  ],
+  "Cli-29b": [
+   "change",
+   "code"
+  ],
+  "Cli-2b": [],
+  "Cli-31b": [
+   "code"
+  ],
+  "Cli-35b": [
+   "version",
+   "code"
+  ],
+  "Cli-37b": [
+   "version"
+  ],
+  "Cli-38b": [
+   "version"
+  ],
+  "Cli-5b": [],
+  "Closure-104b": [
+   "code"
+  ],
+  "Closure-10b": [],
+  "Closure-113b": [
+   "code"
+  ],
+  "Closure-115b": [],
+  "Closure-120b": [],
+  "Closure-121b": [],
+  "Closure-128b": [],
+  "Closure-131b": [],
+  "Closure-133b": [],
+  "Closure-17b": [],
+  "Closure-21b": [],
+  "Closure-27b": [
+   "code"
+  ],
+  "Closure-2b": [],
+  "Closure-30b": [],
+  "Closure-31b": [],
+  "Closure-33b": [],
+  "Closure-48b": [],
+  "Closure-52b": [],
+  "Closure-59b": [],
+  "Closure-60b": [],
+  "Closure-61b": [],
+  "Closure-62b": [
+   "version"
+  ],
+  "Closure-64b": [],
+  "Closure-65b": [
+   "code"
+  ],
+  "Closure-66b": [],
+  "Closure-68b": [],
+  "Closure-73b": [],
+  "Closure-74b": [],
+  "Closure-76b": [],
+  "Closure-80b": [
+   "version"
+  ],
+  "Closure-82b": [],
+  "Closure-85b": [],
+  "Closure-8b": [],
+  "Closure-91b": [],
+  "Closure-92b": [],
+  "Closure-99b": [],
+  "Codec-10b": [
+   "code"
+  ],
+  "Codec-18b": [],
+  "Codec-3b": [
+   "code"
+  ],
+  "Collections-25b": [],
+  "Collections-26b": [
+   "change",
+   "code"
+  ],
+  "Compress-26b": [
+   "code"
+  ],
+  "Compress-39b": [],
+  "Compress-44b": [],
+  "Compress-7b": [
+   "code"
+  ],
+  "Compress-8b": [
+   "code"
+  ],
+  "Csv-11b": [],
+  "Csv-12b": [],
+  "Csv-14b": [
+   "code"
+  ],
+  "Csv-15b": [],
+  "Csv-1b": [
+   "code"
+  ],
+  "Csv-2b": [],
+  "Csv-3b": [],
+  "Csv-4b": [
+   "code"
+  ],
+  "Csv-5b": [],
+  "Csv-6b": [],
+  "Csv-7b": [],
+  "Csv-8b": [],
+  "Csv-9b": [],
+  "Gson-10b": [
+   "code"
+  ],
+  "Gson-15b": [
+   "code"
+  ],
+  "Gson-5b": [],
+  "Gson-6b": [
+   "version",
+   "code"
+  ],
+  "JacksonCore-14b": [],
+  "JacksonCore-4b": [
+   "code"
+  ],
+  "JacksonCore-5b": [
+   "code"
+  ],
+  "JacksonCore-6b": [],
+  "JacksonCore-8b": [],
+  "JacksonDatabind-13b": [],
+  "JacksonDatabind-16b": [
+   "version"
+  ],
+  "JacksonDatabind-17b": [],
+  "JacksonDatabind-1b": [
+   "code"
+  ],
+  "JacksonDatabind-3b": [
+   "version"
+  ],
+  "JacksonDatabind-7b": [
+   "code"
+  ],
+  "JacksonXml-3b": [
+   "change"
+  ],
+  "JacksonXml-5b": [
+   "change"
+  ],
+  "Jsoup-10b": [],
+  "Jsoup-15b": [
+   "version"
+  ],
+  "Jsoup-17b": [
+   "code"
+  ],
+  "Jsoup-19b": [],
+  "Jsoup-1b": [],
+  "Jsoup-24b": [],
+  "Jsoup-25b": [
+   "code"
+  ],
+  "Jsoup-26b": [
+   "code"
+  ],
+  "Jsoup-27b": [
+   "code"
+  ],
+  "Jsoup-2b": [],
+  "Jsoup-32b": [
+   "code"
+  ],
+  "Jsoup-33b": [],
+  "Jsoup-34b": [],
+  "Jsoup-35b": [],
+  "Jsoup-37b": [
+   "code"
+  ],
+  "Jsoup-38b": [
+   "code"
+  ],
+  "Jsoup-40b": [],
+  "Jsoup-41b": [],
+  "Jsoup-43b": [],
+  "Jsoup-46b": [
+   "version"
+  ],
+  "Jsoup-47b": [],
+  "Jsoup-48b": [
+   "code"
+  ],
+  "Jsoup-49b": [
+   "code"
+  ],
+  "Jsoup-4b": [
+   "version",
+   "code"
+  ],
+  "Jsoup-51b": [],
+  "Jsoup-54b": [
+   "code"
+  ],
+  "Jsoup-55b": [],
+  "Jsoup-57b": [
+   "code"
+  ],
+  "Jsoup-5b": [],
+  "Jsoup-61b": [],
+  "Jsoup-62b": [
+   "code"
+  ],
+  "Jsoup-64b": [
+   "code"
+  ],
+  "Jsoup-72b": [
+   "version"
+  ],
+  "Jsoup-85b": [
+   "code"
+  ],
+  "Jsoup-9b": [
+   "code"
+  ],
+  "JxPath-10b": [],
+  "JxPath-12b": [],
+  "JxPath-21b": [
+   "version"
+  ],
+  "JxPath-5b": [],
+  "Lang-13b": [
+   "code"
+  ],
+  "Lang-14b": [
+   "change",
+   "code"
+  ],
+  "Lang-19b": [],
+  "Lang-21b": [
+   "code"
+  ],
+  "Lang-22b": [],
+  "Lang-25b": [
+   "code"
+  ],
+  "Lang-26b": [],
+  "Lang-28b": [
+   "code"
+  ],
+  "Lang-31b": [],
+  "Lang-39b": [],
+  "Lang-40b": [],
+  "Lang-43b": [
+   "code"
+  ],
+  "Lang-44b": [],
+  "Lang-45b": [
+   "code"
+  ],
+  "Lang-46b": [
+   "change",
+   "version"
+  ],
+  "Lang-47b": [],
+  "Lang-48b": [
+   "code"
+  ],
+  "Lang-49b": [],
+  "Lang-4b": [
+   "code"
+  ],
+  "Lang-51b": [
+   "code"
+  ],
+  "Lang-52b": [],
+  "Lang-53b": [
+   "version"
+  ],
+  "Lang-54b": [],
+  "Lang-55b": [],
+  "Lang-57b": [
+   "code"
+  ],
+  "Lang-60b": [
+   "code"
+  ],
+  "Lang-61b": [],
+  "Lang-64b": [],
+  "Lang-6b": [
+   "code"
+  ],
+  "Math-101b": [
+   "code"
+  ],
+  "Math-103b": [],
+  "Math-104b": [
+   "code"
+  ],
+  "Math-105b": [],
+  "Math-106b": [],
+  "Math-10b": [],
+  "Math-14b": [],
+  "Math-15b": [
+   "code"
+  ],
+  "Math-17b": [],
+  "Math-23b": [],
+  "Math-24b": [],
+  "Math-25b": [],
+  "Math-26b": [],
+  "Math-28b": [],
+  "Math-2b": [
+   "version",
+   "code"
+  ],
+  "Math-35b": [
+   "code"
+  ],
+  "Math-3b": [
+   "code"
+  ],
+  "Math-42b": [],
+  "Math-45b": [
+   "code"
+  ],
+  "Math-46b": [],
+  "Math-48b": [],
+  "Math-50b": [],
+  "Math-53b": [
+   "version",
+   "code"
+  ],
+  "Math-54b": [
+   "code"
+  ],
+  "Math-55b": [
+   "code"
+  ],
+  "Math-60b": [
+   "version",
+   "code"
+  ],
+  "Math-63b": [],
+  "Math-64b": [],
+  "Math-70b": [
+   "code"
+  ],
+  "Math-75b": [
+   "version",
+   "code"
+  ],
+  "Math-79b": [],
+  "Math-87b": [
+   "change",
+   "code"
+  ],
+  "Math-88b": [],
+  "Math-89b": [
+   "code"
+  ],
+  "Math-92b": [],
+  "Math-93b": [
+   "code"
+  ],
+  "Math-94b": [
+   "code"
+  ],
+  "Math-96b": [],
+  "Math-97b": [
+   "code"
+  ],
+  "Math-9b": [
+   "code"
+  ],
+  "Mockito-8b": [
+   "change",
+   "version"
+  ],
+  "Time-11b": [
+   "code"
+  ],
+  "Time-15b": [],
+  "Time-16b": [
+   "change",
+   "version",
+   "code"
+  ],
+  "Time-1b": [],
+  "Time-2b": [],
+  "Time-7b": [
+   "change"
+  ]
+ }
+}

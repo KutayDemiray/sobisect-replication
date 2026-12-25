@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saved bisection traversal explorer</title>
+<style>
+*{box-sizing:border-box}body{font:14px system-ui,sans-serif;color:#172033;background:#f8fafc;margin:0;padding:22px}
+h1{font-size:23px;margin:0 0 6px}h2{font-size:17px;margin:0 0 12px}p{line-height:1.5;margin:8px 0}.muted{color:#64748b}
+.controls,.cards,.panels{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0}.controls{align-items:center}
+label{display:flex;gap:8px;align-items:center}select,button{font:inherit;padding:7px;border:1px solid #cbd5e1;border-radius:6px;background:white}
+input[type=range]{width:220px;accent-color:#2563eb}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}
+.card,.panel{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:16px}.card{flex:1;min-width:170px}.panel{flex:1;min-width:300px}
+.metric{font-size:27px;font-weight:650;margin:4px 0}.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:6px;padding:10px}
+svg{display:block;width:100%;height:auto}svg text{font:12px system-ui,sans-serif;fill:#475569}.table-wrap{overflow:auto;max-height:370px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:9px;text-align:left;border-bottom:1px solid #e2e8f0}th{position:sticky;top:0;background:#f1f5f9}.active{background:#fff7ed}
+@media(max-width:740px){body{padding:12px}.panel{min-width:100%}.controls{gap:10px}}
+</style></head><body>
+<h1 id="heading">Saved bisection comparisons</h1><p class="muted">Saved traversals · simulated monotone outcomes · no API calls</p>
+<div class="controls"><label>Show <select id="filter"><option value="all">All bugs</option><option value="complete">Complete comparisons</option><option value="wins">Scorer wins vs Fonte</option><option value="ties">Ties</option><option value="losses">Scorer losses vs Fonte</option><option value="incomplete">Incomplete</option></select></label>
+<label>Scorer <select id="scorer"></select></label>
+<label>Bug <select id="bug"></select></label><button id="previous">←</button><button id="next">→</button></div>
+<h2 id="title"></h2><p id="settings" class="muted"></p><p id="note" class="note" hidden></p>
+<div class="cards" id="cards"></div>
+<div class="controls"><label>Tests completed <input id="step" type="range" min="0" value="0" max="0"><strong id="step-label">0</strong></label><button id="back">Previous step</button><button id="forward">Next step</button><span class="muted">Each method advances one test; finished methods keep their final state.</span></div>
+<div class="panels" id="weights"></div>
+<div class="panels"><div class="panel"><h2>Remaining candidates after each test</h2><p class="muted">Bars are active intervals; dots mark tested pivots. Red star = isolated BIC. Candidate indices increase from newest to oldest.</p><div id="intervals"></div></div><div class="panel"><h2>Search progress</h2><p class="muted">All available methods, logarithmic candidate-count axis.</p><div id="progress"></div></div></div>
+<div class="panel"><h2>Traversal steps</h2><p class="muted">Candidate ranges include both endpoints. Hover a commit to read its message. The BIC can be inferred without testing that commit.</p><div class="table-wrap"><table><thead><tr><th>Method</th><th>Test</th><th>Pivot</th><th>Commit</th><th>Outcome</th><th>Before</th><th>After</th><th>Remaining</th></tr></thead><tbody id="steps"></tbody></table></div></div>
+<p class="muted">Incomplete bugs show only methods with complete scores and are excluded from paired aggregates. These simulations exclude initial boundary tests and do not measure real build/test runtime.</p>
+<script id="data" type="application/json">__BENCHMARK_DATA__</script>
+<script>
+"use strict";
+const payload=JSON.parse(document.getElementById("data").textContent), cases=payload.cases;
+const colors=payload.colors, red="#dc2626";
+const methods=payload.methods;
+document.getElementById("heading").textContent=methods.join(" / ");
+for(const name of methods.filter(m=>m!=="Standard"&&m!=="Fonte")){const option=document.createElement("option");option.value=name;option.textContent=name;document.getElementById("scorer").append(option);}
+const el=id=>document.getElementById(id), ns="http://www.w3.org/2000/svg";
+function element(tag,attrs={},text){const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);if(text!==undefined)node.textContent=text;return node;}
+function svg(target,w,h){const s=element("svg",{viewBox:`0 0 ${w} ${h}`,role:"img"});target.replaceChildren(s);return s;}
+function line(s,x1,y1,x2,y2,color,width=1,dash=""){s.append(element("line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,"stroke-dasharray":dash}));}
+function text(s,x,y,value,attrs={}){s.append(element("text",{x,y,...attrs},value));}
+function tooltip(node,label){node.append(element("title",{},label));return node;}
+function current(){return cases[el("bug").value];}
+function bounds(c,m,step){if(!step||!m.trace.length)return [0,c.candidate_count];const t=m.trace[Math.min(step,m.tests)-1];return [t.bad_after,t.good_after];}
+function fillBugs(){const old=el("bug").value||payload.initialBug,f=el("filter").value;el("bug").replaceChildren();
+ for(const c of Object.values(cases)){const a=c.methods.Fonte,b=c.methods[el("scorer").value],complete=c.status==="complete";
+ const include=f==="all"||(f==="complete"&&complete)||(f==="incomplete"&&!complete)||(f==="wins"&&a&&b&&b.tests<a.tests)||(f==="ties"&&a&&b&&b.tests===a.tests)||(f==="losses"&&a&&b&&b.tests>a.tests);
+ if(include){const option=document.createElement("option");option.value=c.bug;option.textContent=c.bug+(b?` · Fonte ${a.tests} / ${el("scorer").value} ${b.tests}`:" · incomplete");el("bug").append(option);}}
+ if([...el("bug").options].some(o=>o.value===old))el("bug").value=old;changeBug();}
+function changeBug(){const c=current();el("step").value=0;el("step").max=c?Math.max(0,...Object.values(c.methods).map(m=>m.tests)):0;render();}
+function weightPanel(c,name,step,maxWeight){const panel=document.createElement("div");panel.className="panel";const h=document.createElement("h2");h.textContent=name+" · normalized search weights";panel.append(h);const m=c.methods[name];
+ if(!m){const p=document.createElement("p");p.className="muted";p.textContent=`Complete compatible scores unavailable. ${c.note}`;panel.append(p);return panel;}
+ const host=document.createElement("div");panel.append(host);const s=svg(host,540,255),n=c.candidate_count,x=i=>42+(i+.5)*476/n,y=v=>205-v/maxWeight*117,[lo,hi]=bounds(c,m,step);
+ line(s,42,205,518,205,"#cbd5e1");
+ m.weights.forEach((v,i)=>{const rect=element("rect",{x:42+i*476/n,y:y(v),width:Math.max(.35,476/n-1),height:Math.max(.5,205-y(v)),fill:i===c.bic_index?red:colors[name],opacity:i>=lo&&i<hi?1:.12});s.append(tooltip(rect,`${i} · ${c.commits[i].slice(0,7)} · weight ${v.toPrecision(4)}\n${c.messages[i]}`));});
+ line(s,x(c.bic_index),25,x(c.bic_index),208,red,1,"3 3");
+ for(const t of m.trace){if(t.step>step)continue;const yy=38+((t.step-1)%3)*13;line(s,x(t.index),yy+4,x(t.index),y(m.weights[t.index])-2,colors[name],1);text(s,x(t.index),yy,`${t.step}:${t.outcome[0].toUpperCase()}`,{"text-anchor":"middle"});}
+ const ticks=[...new Set([0,Math.floor((n-1)/2),n-1])];for(const i of ticks)text(s,x(i),223,i,{"text-anchor":"middle"});text(s,280,248,"Candidate index · newest → oldest",{"text-anchor":"middle"});text(s,518,14,`Shared y-scale · max weight ${Math.max(...m.weights).toPrecision(3)}`,{"text-anchor":"end"});
+ const p=document.createElement("p");p.className="muted";const trace=m.trace[Math.min(step,m.tests)-1];p.textContent=`Remaining: ${lo}–${hi-1} (${hi-lo} commits). `+(trace?`Latest test: index ${trace.index}, ${trace.outcome}. `:"")+(step>=m.tests?`Finished: BIC ${c.bic.slice(0,7)}.`:"Faded bars have been eliminated.");panel.append(p);return panel;}
+function drawIntervals(c,step){const available=methods.filter(name=>c.methods[name]),height=55+available.reduce((sum,name)=>sum+54+(c.methods[name].tests+1)*27,0),s=svg(el("intervals"),560,height),n=c.candidate_count,x=i=>62+(i+.5)*474/n;let yy=25;
+ for(const name of available){const m=c.methods[name];text(s,10,yy,`${name} · ${m.tests} tests`,{"font-weight":"bold"});yy+=26;
+ for(let k=0;k<=m.tests;k++){const [lo,hi]=bounds(c,m,k),y=yy+k*27,opacity=k<=step?1:.22;text(s,8,y+4,k===0?"Start":k);s.append(element("rect",{x:62+lo*474/n,y:y-8,width:(hi-lo)*474/n,height:16,fill:colors[name],opacity:.3*opacity}));
+ line(s,x(c.bic_index),y-12,x(c.bic_index),y+12,red,1,"2 2");if(k){const t=m.trace[k-1];s.append(tooltip(element("circle",{cx:x(t.index),cy:y,r:4.5,fill:t.outcome==="good"?"#0f766e":red,opacity}),`Step ${k}: index ${t.index}, ${t.outcome}; ${hi-lo} remaining`));}
+ if(k===m.tests)text(s,x(c.bic_index),y+5,"★",{style:`fill:${red}`,"text-anchor":"middle",opacity});if(k===Math.min(step,m.tests))s.append(element("rect",{x:59,y:y-11,width:480,height:22,fill:"none",stroke:colors[name],"stroke-width":1}));}
+ yy+=27*(m.tests+1)+28;}
+ for(const i of [...new Set([0,Math.floor((n-1)/2),n-1])])text(s,x(i),height-8,i,{"text-anchor":"middle"});}
+function drawProgress(c,step){const s=svg(el("progress"),560,320),maxT=Math.max(1,...Object.values(c.methods).map(m=>m.tests)),logN=Math.log(Math.max(2,c.candidate_count)),x=k=>48+k/maxT*480,y=n=>250-Math.log(n)/logN*200;
+ for(const v of [...new Set([1,Math.max(1,Math.round(Math.sqrt(c.candidate_count))),c.candidate_count])]){line(s,48,y(v),528,y(v),"#e2e8f0");text(s,40,y(v)+4,v,{"text-anchor":"end"});}
+ for(let k=0;k<=maxT;k++)text(s,x(k),272,k,{"text-anchor":"middle"});text(s,290,299,"Tests completed",{"text-anchor":"middle"});line(s,x(step),30,x(step),252,"#94a3b8",1,"3 3");
+ Object.entries(c.methods).forEach(([name,m],i)=>{const values=[c.candidate_count,...m.trace.map(t=>t.remaining_after)];let d=`M ${x(0)} ${y(values[0])}`;for(let k=1;k<values.length;k++)d+=` H ${x(k)} V ${y(values[k])}`;s.append(element("path",{d,fill:"none",stroke:colors[name],"stroke-width":2,opacity:.8}));values.forEach((v,k)=>s.append(tooltip(element("circle",{cx:x(k),cy:y(v),r:k===Math.min(step,m.tests)?5:3,fill:colors[name]}),`${name}: ${k} tests, ${v} candidates`)));text(s,50+(i%2)*250,15+Math.floor(i/2)*18,name,{style:`fill:${colors[name]}`});});}
+function render(){const c=current(),step=Number(el("step").value);el("cards").replaceChildren();el("weights").replaceChildren();el("steps").replaceChildren();el("intervals").replaceChildren();el("progress").replaceChildren();el("step-label").textContent=step;
+ el("previous").disabled=el("bug").selectedIndex<=0;el("next").disabled=el("bug").selectedIndex>=el("bug").options.length-1;el("back").disabled=step===0;el("forward").disabled=step>=Number(el("step").max);
+ if(!c){el("title").textContent="No bugs match this filter";el("settings").textContent="";el("note").hidden=true;return;}
+ el("title").textContent=c.bug+(c.issue_title?` · ${c.issue_title}`:"");el("settings").textContent=`${Object.entries(payload.models).map(([name,model])=>`${name}: ${model}`).join(" / ")||payload.model} · saved η=${payload.eta} · ${c.candidate_count??0} candidates · BIC index ${c.bic_index??"unavailable"}`;
+ el("note").hidden=c.status==="complete";el("note").textContent=`Incomplete comparison: ${c.note}`;
+ for(const name of methods){const m=c.methods[name],card=document.createElement("div");card.className="card";const label=document.createElement("div");label.textContent=name;label.style.color=colors[name];const metric=document.createElement("div");metric.className="metric";metric.textContent=m?`${m.tests} tests`:"Unavailable";const rank=document.createElement("div");rank.className="muted";rank.textContent=m&&m.bic_rank!==null?`BIC rank ${m.bic_rank}`:m?"Uniform search":"Missing scores";card.append(label,metric,rank);el("cards").append(card);}
+ if(!Object.keys(c.methods).length)return;const maxWeight=Math.max(...methods.flatMap(name=>c.methods[name]?.weights??[]));for(const name of methods)el("weights").append(weightPanel(c,name,step,maxWeight));drawIntervals(c,step);drawProgress(c,step);
+ const rows=Object.entries(c.methods).flatMap(([name,m])=>m.trace.map(t=>({name,...t}))).sort((a,b)=>a.step-b.step||a.name.localeCompare(b.name));
+ for(const t of rows){const tr=document.createElement("tr");if(t.step===step)tr.className="active";const values=[t.name,t.step,t.index,t.sha.slice(0,7),t.outcome,`${t.bad_before}–${t.good_before-1}`,`${t.bad_after}–${t.good_after-1}`,t.remaining_after];values.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===3)td.title=c.messages[t.index];tr.append(td);});el("steps").append(tr);}}
+el("filter").addEventListener("change",fillBugs);el("scorer").addEventListener("change",fillBugs);el("bug").addEventListener("change",changeBug);el("step").addEventListener("input",render);
+for(const [id,delta] of [["previous",-1],["next",1]])el(id).addEventListener("click",()=>{el("bug").selectedIndex+=delta;changeBug();});
+for(const [id,delta] of [["back",-1],["forward",1]])el(id).addEventListener("click",()=>{el("step").value=Number(el("step").value)+delta;render();});
+fillBugs();
+</script></body></html>

@@ -1,0 +1,21 @@
+INDEX: 177
+BUG: Math-45b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Integer overflow in OpenMapRealMatrix
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+computeKey() has an integer overflow. Since it is a sparse matrix, this is quite easily encountered long before heap space is exhausted. The attached code demonstrates the problem, which could potentially be a security vulnerability (for example, if one was to use this matrix to store access control information).
+
+Workaround: never create an OpenMapRealMatrix with more cells than are addressable with an int.

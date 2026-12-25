@@ -1,0 +1,23 @@
+INDEX: 105
+BUG: Jsoup-37b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Whitespaces are discared in Element.html() method
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Hi,
+I'm trying to make an exact copy of a document (changing just a couple of attributes and appending a few nodes) and the trim() inside the Element.html() is killing me.
+I'm using Parsers.xml() and no prettyPrint.
+
+I think this trim should be enabled for prettyPrint only.

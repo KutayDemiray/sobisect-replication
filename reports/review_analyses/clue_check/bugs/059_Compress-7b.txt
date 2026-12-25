@@ -1,0 +1,31 @@
+INDEX: 59
+BUG: Compress-7b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+TarUtils.parseName does not properly handle characters outside the range 0-127
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+if a tarfile contains files with special characters, the names of the tar entries are wrong.
+
+example:
+correct name: 0302-0601-3±±±F06±W220±ZB±LALALA±±±±±±±±±±CAN±±DC±±±04±060302±MOE.model
+name resolved by TarUtils.parseName: 0302-0101-3ﾱﾱﾱF06ﾱW220ﾱZBﾱHECKMODULﾱﾱﾱﾱﾱﾱﾱﾱﾱﾱECEﾱﾱDCﾱﾱﾱ07ﾱ060302ﾱDOERN.model
+
+please use: 
+result.append(new String(new byte[] { buffer[i] }));
+
+instead of: 
+result.append((char) buffer[i]);
+
+to solve this encoding problem.

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Kernel results by the date of the fix commit. Counts in parentheses are bugs with exact test counts. MRR uses the bugs whose BIC is a candidate.}
+\label{tab:dates}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{MRR} & \multicolumn{3}{c}{Tests saved per bug [95\% CI]} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Fix date & Bugs & Jev & StackVote & Jev + BM25 vs StackVote & Jev + BM25 vs Control & Jev $\times$ StackVote vs StackVote \\
+\midrule
+before 2025-01 & 147 (78) & 0.300 & 0.332 & $+1.83$ [$+1.28$, $+2.36$] & $+0.41$ [$+0.09$, $+0.73$] & $+0.67$ [$+0.51$, $+0.82$] \\
+from 2025-01 & 368 (181) & 0.344 & 0.366 & $+1.41$ [$+1.09$, $+1.74$] & $+0.60$ [$+0.33$, $+0.87$] & $+0.55$ [$+0.44$, $+0.66$] \\
+before 2025-07 & 282 (154) & 0.325 & 0.346 & $+1.73$ [$+1.36$, $+2.10$] & $+0.40$ [$+0.15$, $+0.66$] & $+0.58$ [$+0.47$, $+0.70$] \\
+from 2025-07 & 233 (105) & 0.340 & 0.369 & $+1.26$ [$+0.83$, $+1.67$] & $+0.74$ [$+0.40$, $+1.10$] & $+0.59$ [$+0.45$, $+0.73$] \\
+before 2026-01 & 430 (214) & 0.332 & 0.359 & $+1.60$ [$+1.30$, $+1.91$] & $+0.53$ [$+0.29$, $+0.77$] & $+0.58$ [$+0.48$, $+0.69$] \\
+from 2026-01 & 85 (45) & 0.328 & 0.336 & $+1.24$ [$+0.62$, $+1.84$] & $+0.60$ [$+0.16$, $+1.07$] & $+0.60$ [$+0.40$, $+0.82$] \\
+\bottomrule
+\end{tabular}
+\end{table*}

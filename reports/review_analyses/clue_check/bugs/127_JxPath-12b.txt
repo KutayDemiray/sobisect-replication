@@ -1,0 +1,39 @@
+INDEX: 127
+BUG: JxPath-12b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Incomplete handling of undefined namespaces
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Mcduffey, Joe <jdmcduf@nsa.gov>
+
+Can someone tell me how to register namespaces so that attributes with namespaces does not cause the exception
+
+org.apache.common.ri.model.dom.DOMNodePointer.createAttribute
+unknown namespace prefix: xsi
+
+For example the following
+<ElementA  A:myAttr="Mytype">
+  <B:ElementB>MY VALUE</B:ElementB>
+</ElementA>
+
+Would result in the following exception:
+org.apache.common.ri.model.dom.DOMNodePointer.createAttribute
+unknown namespace prefix: A
+
+FYI: In this example there was a namespace decaration in the file and I also manually called the
+registerNamespace(A,"/http...");
+registerNamespace(B,"/http...");
+
+There was no problem encountered for elements. Only attributes. Can someone help? Thanks.

@@ -1,0 +1,45 @@
+INDEX: 109
+BUG: Jsoup-43b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Unexpected behavior in elementSiblingIndex
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The documentation for elementSiblingIndex states "Get the list index of this element in its element sibling list. I.e. if this is the first element sibling, returns 0".
+
+This would imply that if
+
+```
+n=myElem.elementSiblingIndex();
+```
+
+then
+
+```
+myElem.parent().children().get(n)==myElem.  
+```
+
+However, this is not how elementSiblingIndex behaves. What is guaranteed is that
+
+```
+myElem.parent().children().get(n).equals(myElem).  
+```
+
+For example, if both row 2 and row 5 of a table are
+
+```
+<tr><td>Cell1</td><td>Cell2</td></tr>
+```
+
+then the Element object associated with both rows will have the same `elementSiblingIndex()`.

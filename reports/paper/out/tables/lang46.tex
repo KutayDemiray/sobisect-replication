@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Candidate commits for Defects4J Lang-46 after filtering, newest first. The BIC is $c_3$. $s_i$ is the Noul score; weights are normalized per bug, and Jev (direct) uses $w_i=s_i/\sum_j s_j$ with $\sum_j s_j=1.80$.}
+\label{tab:lang46}
+\begin{tabular}{rlrrrrr}
+\toprule
+$i$ & Commit & Fonte score & Jev $s_i$ & Clef $s_i$ & Jev $w_i$ & Jev + BM25 $w_i$ \\
+\midrule
+0 & \texttt{670fa67} & 0.05 & 0.05 & 0.16 & 0.03 & 0.00 \\
+1 & \texttt{25cec7a} & 0.05 & 0.06 & 0.18 & 0.03 & 0.00 \\
+2 & \texttt{29a7fd5} & 0.04 & 0.05 & 0.11 & 0.03 & 0.00 \\
+\textbf{3} & \textbf{\texttt{868f697}} & \textbf{1.60} & \textbf{0.89} & \textbf{0.63} & \textbf{0.49} & \textbf{0.92} \\
+4 & \texttt{8588458} & 0.20 & 0.13 & 0.16 & 0.07 & 0.00 \\
+5 & \texttt{4d9bdc0} & 1.44 & 0.04 & 0.12 & 0.02 & 0.00 \\
+6 & \texttt{97dfb3a} & 1.48 & 0.05 & 0.14 & 0.03 & 0.00 \\
+7 & \texttt{fd38d2f} & 1.17 & 0.09 & 0.17 & 0.05 & 0.00 \\
+8 & \texttt{7eba6af} & 1.21 & 0.14 & 0.31 & 0.08 & 0.00 \\
+9 & \texttt{f03e83e} & 1.34 & 0.30 & 0.31 & 0.17 & 0.07 \\
+\bottomrule
+\end{tabular}
+\end{table*}

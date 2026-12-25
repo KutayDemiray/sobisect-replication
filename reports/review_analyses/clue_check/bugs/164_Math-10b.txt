@@ -1,0 +1,19 @@
+INDEX: 164
+BUG: Math-10b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+DerivativeStructure.atan2(y,x) does not handle special cases properly
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+The four special cases +/-0 for both x and y should give the same values as Math.atan2 and FastMath.atan2. However, they give NaN for the value in all cases.

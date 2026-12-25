@@ -1,0 +1,21 @@
+INDEX: 107
+BUG: Jsoup-40b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+"<!DOCTYPE>" IllegalArgumentException: String must not be empty
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+While this may be a contrived example, Jsoup.parse("<!DOCTYPE>") throws an exception, this was unexpected. Possibly related, a proper document with <!DOCTYPE> (no name) is generating corrupt html e.g. "<!DOCTYPE &lt;html&gt; ..." (missing right angle bracket on DOCTYPE.)
+
+Spec says "When a DOCTYPE token is created, its name, public identifier, and system identifier must be marked as missing (which is a distinct state from the empty string), [...]"

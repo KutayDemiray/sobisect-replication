@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{BIC recall and candidate-set size by the number of stack functions whose \texttt{git log -L} histories form the candidate set (516 valid bugs, before the size filter). Cost is the Jev input cost to score every candidate, at the held-out rate per call. The full evaluation uses the top 20.}
+\label{tab:kbench-recall}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Functions & BIC in set & Mean & Median & p90 & Max & >150 & Cost \\
+\midrule
+1 & 153 (30\%) & 11.6 & 5 & 30 & 109 & 0 & \$0.68 \\
+3 & 259 (50\%) & 38.7 & 26 & 80 & 457 & 11 & \$2.26 \\
+5 & 309 (60\%) & 74.4 & 59 & 145 & 481 & 43 & \$4.35 \\
+10 & 343 (66\%) & 148.6 & 131 & 274 & 617 & 215 & \$8.68 \\
+20 & 356 (69\%) & 235.9 & 218.5 & 424 & 690 & 366 & \$13.79 \\
+all & 364 (71\%) & 312.9 & 251 & 666 & 1977 & 375 & \$18.28 \\
+\bottomrule
+\end{tabular}
+\end{table}

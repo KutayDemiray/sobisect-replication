@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Simulated tests on the 259 of 515 kernel bugs with exact counts (BIC among the candidates, single transition). Control is the StackVote vote with the recency factor and the title match, without a model score.}
+\label{tab:commit-checks-kbench}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Mean & Median & p95 & Max.\ & Total \\
+\midrule
+Standard & 7.371 & 8 & 9.0 & 10 & 1909 \\
+Recency & 6.131 & 6 & 10.1 & 12 & 1588 \\
+StackVote & 5.402 & 5 & 8.0 & 12 & 1399 \\
+Control & 4.402 & 4 & 9.1 & 15 & 1140 \\
+\midrule
+Jev (direct) & 6.541 & 7 & 8.0 & 9 & 1694 \\
+Clef (direct) & 7.054 & 7 & 9.0 & 10 & 1827 \\
+\midrule
+Jev$^3/r$ & 4.417 & 4 & 9.0 & 12 & 1144 \\
+Jev ln-scaled & 4.158 & 4 & 10.0 & 13 & 1077 \\
+Jev RMS-scaled & 4.147 & 4 & 10.0 & 15 & 1074 \\
+Jev + BM25 & \textbf{3.861} & 3 & 9.0 & 11 & \textbf{1000} \\
+Jev $\times$ StackVote & 4.815 & 5 & 8.0 & 12 & 1247 \\
+\bottomrule
+\end{tabular}
+\end{table}

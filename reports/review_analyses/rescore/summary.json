@@ -1,0 +1,119 @@
+{
+  "repeat": {
+    "bugs": 40,
+    "candidates": 4924,
+    "runs": 4,
+    "identical_share": 0.26035743298131603,
+    "mean_range": 0.017420796100731113,
+    "max_range": 0.15000000000000002,
+    "tests": {
+      "jev": {
+        "totals": [
+          174,
+          177,
+          176,
+          175
+        ],
+        "bugs_that_change": 10
+      },
+      "jev_cubic": {
+        "totals": [
+          135,
+          134,
+          137,
+          134
+        ],
+        "bugs_that_change": 11
+      },
+      "jev_bm25": {
+        "totals": [
+          124,
+          128,
+          125,
+          126
+        ],
+        "bugs_that_change": 11
+      },
+      "jev_x_fonte": {
+        "totals": [
+          136,
+          137,
+          135,
+          135
+        ],
+        "bugs_that_change": 5
+      }
+    }
+  },
+  "no_bonus": {
+    "rescored": 932,
+    "mean_abs_change": 0.02119098712446352,
+    "max_change": 0.24,
+    "tests": {
+      "jev": {
+        "with": 866,
+        "without": 868,
+        "paired": {
+          "n": 206,
+          "mean_saved": 0.01,
+          "ci95": [
+            -0.015,
+            0.034
+          ],
+          "wins": 4,
+          "ties": 200,
+          "losses": 2,
+          "sign_test_p": 0.688
+        }
+      },
+      "jev_cubic": {
+        "with": 702,
+        "without": 701,
+        "paired": {
+          "n": 206,
+          "mean_saved": -0.005,
+          "ci95": [
+            -0.044,
+            0.034
+          ],
+          "wins": 6,
+          "ties": 192,
+          "losses": 8,
+          "sign_test_p": 0.791
+        }
+      },
+      "jev_bm25": {
+        "with": 636,
+        "without": 643,
+        "paired": {
+          "n": 206,
+          "mean_saved": 0.034,
+          "ci95": [
+            0.0,
+            0.073
+          ],
+          "wins": 11,
+          "ties": 191,
+          "losses": 4,
+          "sign_test_p": 0.118
+        }
+      },
+      "jev_x_fonte": {
+        "with": 677,
+        "without": 674,
+        "paired": {
+          "n": 206,
+          "mean_saved": -0.015,
+          "ci95": [
+            -0.044,
+            0.015
+          ],
+          "wins": 4,
+          "ties": 195,
+          "losses": 7,
+          "sign_test_p": 0.549
+        }
+      }
+    }
+  }
+}

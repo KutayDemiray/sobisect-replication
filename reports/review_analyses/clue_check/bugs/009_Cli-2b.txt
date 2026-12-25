@@ -1,0 +1,39 @@
+INDEX: 9
+BUG: Cli-2b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+[cli] Parameter value "-something" misinterpreted as a parameter
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+If a parameter value is passed that contains a hyphen as the (delimited) first 
+character, CLI parses this a parameter. For example using the call
+java myclass -t "-something"
+Results in the parser creating the invalid parameter -o (noting that it is 
+skipping the 's')
+
+My code is using the Posix parser as follows
+Options options = buildCommandLineOptions();
+CommandLineParser parser = new PosixParser();
+CommandLine commandLine = null;
+try {
+			
+	commandLine = parser.parse(options, args);
+}
+catch (ParseException e) {
+			
+	System.out.println("Invalid parameters. " + e.getMessage() + NEW_LINE);
+	System.exit(EXIT_CODE_ERROR);
+}
+
+This has been tested against the nightly build dated 20050503.

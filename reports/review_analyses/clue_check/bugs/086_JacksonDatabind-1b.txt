@@ -1,0 +1,81 @@
+INDEX: 86
+BUG: JacksonDatabind-1b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+NULL values are duplicated when serializing as array [via @JsonFormat(shape = JsonFormat.Shape.ARRAY)]
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Example:
+
+``` java
+public class TestOuter {
+
+    @JsonFormat(shape = JsonFormat.Shape.ARRAY)
+    public ArrayList<TestInner> array;
+
+    public TestOuter() {
+        this.array = new ArrayList<TestInner>();
+        this.array.add(new TestInner(1, "one"));
+        this.array.add(new TestInner(0, null));
+    }
+
+    private class TestInner {
+        public int i;
+        public String mayBeNull;
+
+        public TestInner(int i, String s) {
+            this.i = i;
+            this.mayBeNull = s;
+        }
+    }
+}
+```
+
+Serializing an instance of TestOuter will produce the following incorrect result (as of Jackson 2.2.1):
+
+``` json
+"array": [[1, "one"], [0, null, null]]
+```
+
+where the null value is duplicated. The expected result would be:
+
+``` json
+"array": [[1, "one"], [0, null]]
+```
+
+I tracked the issue down to:
+
+``` java
+package com.fasterxml.jackson.databind.ser;
+// ...
+public class BeanPropertyWriter {
+// ...
+    public void serializeAsColumn(Object bean, JsonGenerator jgen, SerializerProvider prov)
+        throws Exception
+    {
+        Object value = get(bean);
+        if (value == null) { // nulls need specialized handling
+            if (_nullSerializer != null) {
+                _nullSerializer.serialize(null, jgen, prov);
+            } else { // can NOT suppress entries in tabular output
+                jgen.writeNull();
+            }
+        }
+        // otherwise find serializer to use
+        JsonSerializer<Object> ser = _serializer;
+    // ... ...
+```
+
+where I suspect there is a missing "return", to exit the function once handling of the null value in the dedicated branch is done.
+As it is now, a null value is first serialized in the dedicated branch (jgen.writeNull()), and then execution continues on the "normal" (non-null) path and eventually the value is serialized once again.

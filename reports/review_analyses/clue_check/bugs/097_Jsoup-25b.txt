@@ -1,0 +1,24 @@
+INDEX: 97
+BUG: Jsoup-25b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+JSoup is not preserving whitespace for <textArea> tags
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+This tag may have been mistakenly left out of the array of preserveWhitespace tags in the Tag class:
+
+private static final String[] preserveWhitespaceTags = {"pre", "plaintext", "title"};
+
+There is a comment next to the preserveWhitespace  boolean that indicates this should have been added here.
+ private boolean preserveWhitespace = false; // for pre, textarea, script etc

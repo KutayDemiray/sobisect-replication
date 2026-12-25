@@ -1,0 +1,31 @@
+INDEX: 1
+BUG: Cli-17b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+PosixParser keeps bursting tokens even if a non option character is found
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+PosixParser doesn't stop the bursting process of a token if stopAtNonOption is enabled and a non option character is encountered.
+
+For example if the options a and b are defined, with stopAtNonOption=true the following command line:
+
+{code}-azb{code}
+
+is turned into:
+
+{code}-a zb -b{code}
+
+the right output should be:
+
+{code}-a zb{code}

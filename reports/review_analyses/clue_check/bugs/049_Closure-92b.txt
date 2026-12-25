@@ -1,0 +1,44 @@
+INDEX: 49
+BUG: Closure-92b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+bug with implicit namespaces across modules
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+If there are three modules, the latter two of which depend on the root module:
+
+// Module A
+goog.provide('apps');
+
+// Module B
+goog.provide('apps.foo.bar.B');
+
+// Module C
+goog.provide('apps.foo.bar.C');
+
+and this is compiled in SIMPLE_OPTIMIZATIONS mode, the following code will be produced:
+
+// Module A
+var apps={};apps.foo.bar={};apps.foo={};
+
+// Module B
+apps.foo.bar.B={};
+
+// Module C
+apps.foo.bar.C={};
+
+This will result in a runtime error in Module A because apps.foo.bar is assigned before apps.foo.
+
+The patch for the fix (with regression test) is available at:
+http://codereview.appspot.com/2416041

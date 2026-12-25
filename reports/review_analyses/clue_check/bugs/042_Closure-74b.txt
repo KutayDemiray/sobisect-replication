@@ -1,0 +1,38 @@
+INDEX: 42
+BUG: Closure-74b
+
+Does this report contain a clue about the culprit? Answer 1 if ANY of these holds, else 0:
+  a) it names or describes an earlier change that the reporter links to the failure
+  b) it names a version that worked, or from which it fails
+     (the reporter's own version alone does not count)
+  c) it points at the faulty statement or method, or says how to fix it
+     (a stack trace alone does not count)
+
+==============================================================================
+TITLE
+==============================================================================
+Obvious optimizations don't works in "inline if"
+
+==============================================================================
+DESCRIPTION (complete, as given to the model)
+==============================================================================
+Try it (advanced mode):
+    alert(true == null ? a() : b());
+
+EVER true != null, in this case, EVER will trigger b(), but we get:
+    alert(!0 == null ? a() : b());
+
+Same for:
+    alert(true == false ? a() : b());
+
+Real life use:
+    function sum(a, b){
+      return (a == true ? 2 : a) + b;
+    }
+    alert(sum(true, 1));
+
+Results in:
+    alert((!0 == !0 ? 2 : 1) + 1);
+
+But correct is:
+    alert(3);
