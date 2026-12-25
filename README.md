@@ -9,14 +9,21 @@ model, API key, GPU, Git checkout or network access after Python setup.
 
 ## Run the replication
 
-Use Linux with Python 3.11, Git, and about 5 GB of free space. Clone just
-this branch into a new directory. It contains the code and all data needed
-for the offline analysis. No Git LFS or separate downloads of study data
-are needed.
+Use Linux with Python 3.11 and about 5 GB of free space. This repository
+contains the code and all study data needed for the offline analysis.
+It requires no Git LFS, separate data downloads or access to the original
+development repository.
 
 ```bash
-git clone --single-branch --branch replication-package https://github.com/KutayDemiray/jevbisect.git jevbisect-replication
+git clone https://github.com/KutayDemiray/jevbisect-replication.git
 cd jevbisect-replication
+```
+
+You can also download the repository as a ZIP file and open a terminal in
+the extracted directory. In either case, run the following from the
+repository root.
+
+```bash
 python3.11 unpack.py
 python3.11 -m venv .venv
 source .venv/bin/activate
