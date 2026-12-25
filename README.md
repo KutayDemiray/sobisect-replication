@@ -1,3 +1,7 @@
+> [!NOTE]
+> You can find the paper with appendix in
+> `Group4_FinalProject_Round1_with_appendix.pdf` file.
+
 # SOBisect replication package
 
 SOBisect uses semantic scores to guide bisection in the search for
