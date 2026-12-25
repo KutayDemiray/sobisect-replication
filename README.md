@@ -1,11 +1,11 @@
-# JevBisect replication package
+# SOBisect replication package
 
-This package replays the extended experiments from commit
-`f0002c30ee2117c564708e0d860486bb9c98914a` of `KutayDemiray/jevbisect`.
-It includes the original Python analysis code, prepared candidate histories,
-labels, saved Jev and Clef Flash scores, reference results and an offline driver.
-All tests in the experiment are simulated commit checks. The replay needs no
-model, API key, GPU, Git checkout or network access after Python setup.
+SOBisect uses semantic scores to guide bisection in the search for
+bug-inducing commits. This package replays the Defects4J and Live-kBench
+experiments using prepared commit histories, labels, and saved Jev and
+Clef Flash scores. It simulates commit checks and compares the results
+with the original study. After Python setup, the replay needs no model,
+API key, GPU, or network access.
 
 ## Run the replication
 
@@ -15,13 +15,13 @@ It requires no Git LFS, separate data downloads or access to the original
 development repository.
 
 ```bash
-git clone https://github.com/KutayDemiray/jevbisect-replication.git
-cd jevbisect-replication
+git clone https://github.com/KutayDemiray/sobisect-replication.git
+cd sobisect-replication
 ```
 
-You can also download the repository as a ZIP file and open a terminal in
-the extracted directory. In either case, run the following from the
-repository root.
+You can also [download the ZIP](https://github.com/KutayDemiray/sobisect-replication/archive/refs/heads/main.zip)
+and open a terminal in the extracted `sobisect-replication-main` directory.
+In either case, run the following from the repository root.
 
 ```bash
 python3.11 unpack.py
@@ -116,6 +116,10 @@ size of generated figures. Font availability can affect their appearance.
 Original figures are available alongside the reference tables.
 
 ## Provenance and limits
+
+The analysis code comes from commit
+`f0002c30ee2117c564708e0d860486bb9c98914a` of `KutayDemiray/jevbisect`.
+The Python package and data paths retain the original `jevbisect` name.
 
 The Defects4J labels combine Wen et al.'s InduceBenchmark with manual
 labels from Fonte. The extended label set comes from `coinse/fonte`

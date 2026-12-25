@@ -1,4 +1,4 @@
-"""Offline replay for the extended JevBisect experiments. Run from the extracted package."""
+"""Replay the SOBisect experiments offline. Run from the repository root."""
 
 import argparse
 from contextlib import redirect_stdout
